@@ -494,6 +494,19 @@ window.addEventListener('DOMContentLoaded', () => {
                 intent_edit(event.target.parentElement)
             })
         }
+
+        var intents_prototype = document.getElementsByClassName("intent_edit");
+        for (i = 0; i < intents_prototype.length; i++) {
+            if (intents_prototype[i].getAttribute("data-aligned") == "true") { continue; }
+            else { intents_prototype[i].setAttribute("data-aligned", "true"); }
+            intents_prototype[i].addEventListener('click', function (event) {
+                intent_prototype(event.target.parentElement)
+            })
+        }
+    }
+
+    function intent_prototype(elem) {
+        console.log(elem)
     }
 
     function on_edit_intent(group_path) {
@@ -505,7 +518,6 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     function intent_edit(elem) {
-
         //Gettings group_path
         var a = elem;
         var els = [];
