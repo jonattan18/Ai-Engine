@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="img-src 'self' data:; default-src 'self'; script-src 'self'">
+  <meta http-equiv="X-Content-Security-Policy" content="img-src 'self' data:; default-src 'self'; script-src 'self'">
+  <link rel="stylesheet" href="./styles/index.css">
+  <title>Bot Creator</title>
+</head>
+
+<body>
+
+  <div id="title">
+    <p class="create_name">Create Project</p>
+    <div class="create_line"></div>
+  </div>
+
+  <div class="project_view" id="project_view">
+    <button class="create_btn" id="create_btn"><img src="./img/new-document.png" alt="Create New Project" width="90"
+        height="85">
+      <div>
+        <p>New Project</p>
+      </div>
+    </button>
+    &emsp;
+    <button class="open_btn" id="open_btn"><img src="./img/open-folder.png" alt="Open Project" width="90" height="85">
+      <div>
+        <p>Open Project</p>
+      </div>
+    </button>
+    <span id="dynamic_projects"></span>
+  </div>
+
+  <div class="popup-wrapper_wifi" id="popup-wrapper_wifi">
+    <div class="popup-box_wifi" id="popup-box_wifi">
+      <img class="wifi_gif" src="./gifs/wifi.gif" alt="Wifi" width="250" />
+      <br><br>
+      <h2 class="wifi_text_title">No Internet !</h2>
+      <p>Oops, please check your internet connection and try again.</p>
+      <button class="yes_button" id="wifi_yes">Try Again</button>
+      <button class="no_button" id="wifi_no">Close</button>
+    </div>
+  </div>
+
+  <div class="popup-wrapper_create" id="popup-wrapper_create">
+    <div class="popup-box_create" id="popup-box_create">
+      <h3 class="popup-box_create_title">Create an bot</h3><br>
+      <button id="profile_btn" class="profile_btn">
+        <p>Click to select image</p><img id="profile_viewer" class="create_profile" alt="Profile"
+          src="./img/robotic.png" width="150px" height="150px">
+      </button><br><br>
+      <input id="create_bot_name" type="text" placeholder="Bot name" />
+      <button class="randomize" id="randomize">
+        <img alt="Dice" src="./img/dice.png" width="35" height="35">
+      </button>
+      <br><br>
+      <input id="save_location_input" type="text" placeholder="Save Location" />
+      <button class="randomize" id="save_location_btn">
+        <img alt="Open Location" src="./img/folder.png" width="35" height="35">
+      </button><br><br>
+      <button class="yes_button" id="create_project_yes">Create</button>
+      <button class="no_button" id="create_project_no">Cancel</button>
+    </div>
+  </div>
+
+  <div class="project_contextmenu">
+    <ul>
+      <li><p id="open_project_menu">Open Project</p></li>
+      <li><p id="open_location_menu">Open Location</p></li>
+      <li><p id="remove_from_list_menu">Remove From List</p></li>
+    </ul>
+  </div>
+
+  <div id="message_box" class="message_box">
+    <p id="message_box_text"></p>
+  </div>
+
+  <script src="./renderer/index_renderer.js"></script>
+  <script src="./jquery.min.js"></script>
+</body>
+
+</html>

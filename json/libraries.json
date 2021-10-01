@@ -1,0 +1,8 @@
+{
+    "Compromise" : ["1.0.0", "link"],
+    "Tenser-Flow": ["1.0.0", "link", "true"],
+    "Keyword": ["1.0.0", "link"],
+    "nlp": ["1.0.0", "link"],
+    "sentiment": ["1.0.0", "link"],
+    "sentence-encoder": ["1.0.0", "link"]
+}

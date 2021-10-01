@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./styles/main.css">
+    <meta http-equiv="Content-Security-Policy" content="img-src 'self' data:; script-src 'self'">
+    <meta http-equiv="X-Content-Security-Policy" content="img-src 'self' data:; script-src 'self'">
+    <title>Bot Creator</title>
+</head>
+
+<body>
+
+    <div class="header">
+        <h2 id="project_title" class="project_title">Name</h2>
+        <img id="header_settings" class="header_settings" src="./img/settings.png" width="30px" height="30px">
+        <img id="header_help" class="header_help" src="./img/question.png" width="30px" height="30px">
+        <!--  <img id="header_theme" class="header_theme" src="./img/dark-mode.png" width="30px" height="30px"> -->
+        <img id="header_mail" class="header_mail" src="./img/email.png" width="30px" height="30px">
+        <div class="header_line"></div>
+    </div>
+
+    <div class="sidebar">
+        <div class="side_menu_container">
+            <div class="side_menu_wrapper">
+                <img style="margin-left:-3px;" src="./sidebar/logo.png" alt="Logo" width="70px" height="70px">
+                <br><br><br><br><br><br>
+                <div id="side_menu_selected" class="side_menu_selected"></div>
+                <img id="side_home" class="side_mid_button" src="./sidebar/home.png" alt="Home" width="30px"
+                    height="30px">
+                <br><br><br>
+                <img id="side_theme" class="side_mid_button" src="./sidebar/theme.png" alt="Theme" width="30px"
+                    height="30px">
+                <br><br><br>
+                <img id="side_plugin" class="side_mid_button" src="./sidebar/plugin.png" alt="Plugin" width="30px"
+                    height="30px">
+                <br><br><br>
+                <img id="side_teach" class="side_mid_button" src="./sidebar/teach.png" alt="Teach" width="30px"
+                    height="30px">
+                <br><br><br>
+                <img id="side_lab" class="side_mid_button" src="./sidebar/test.png" alt="Lab" width="30px"
+                    height="30px">
+                <br><br><br><br><br><br>
+                <img id="side_green_dot" class="side_green_dot" src="./sidebar/green_dot.png" alt="Green Dot"
+                    width="10px" height="10px">
+                <img id="side_update" class="side_mid_button" src="./sidebar/update.png" alt="Update" width="30px"
+                    height="30px">
+                <br><br>
+                <img id="side_menu" class="side_mid_button" src="./sidebar/menu.png" alt="Menu" width="30px"
+                    height="30px">
+                <br><br>
+                <img id="side_profile" class="side_profile_button profile" src="" alt="Profile" width="45px"
+                    height="45px">
+            </div>
+        </div>
+    </div>
+
+    <div class="main_body">
+        <span id="home" class="home">
+            <div class="body">
+                <button class="os_button" id="web_home"><img class="check_image" id="web_check"
+                        src="./img/check.png"><img class="main_image" src="./img/web.jpg" width="317px" height="170px">
+                    <div class="line"></div>
+                    <div class="text">Web</div>
+                </button>
+                <button class="os_button" id="react_home"><img class="check_image" id="react_check"
+                        src="./img/check.png"><img class="main_image" src="./img/react.png" width="317px"
+                        height="170px">
+                    <div class="line"></div>
+                    <div class="text">React</div>
+                </button>
+                <button class="os_button" id="linux_home"><img class="check_image" id="linux_check"
+                        src="./img/check.png"><img class="main_image" src="./img/linux.png" width="317px"
+                        height="170px">
+                    <div class="line"></div>
+                    <div class="text">Linux</div>
+                </button>
+                <button class="os_button" id="windows_home"><img class="check_image" id="windows_check"
+                        src="./img/check.png"><img class="main_image" src="./img/windows.png" width="317px"
+                        height="170px">
+                    <div class="line"></div>
+                    <div class="text">Windows</div>
+                </button>
+                <button class="os_button" id="mac_home"><img class="check_image" id="mac_check"
+                        src="./img/check.png"><img class="main_image" src="./img/mac.png" width="317px" height="170px">
+                    <div class="line"></div>
+                    <div class="text">Mac</div>
+                </button>
+                <button class="os_button" id="source_home"><img class="source_image" src="./img/source.jpg"
+                        width="110px" height="110px">
+                    <div class="line"></div>
+                    <div class="text">Source</div>
+                </button>
+                <button class="general_settings_home" id="general_settings_home">General Settings</button>
+                <button class="next_page_home" id="next_page_home">Next Page</button>
+            </div>
+            <div id="general_settings_home_wrapper" class="general_settings_home_wrapper">
+                <div id="general_settings_home_container" class="general_settings_home_container">
+                    <em>
+                        <div class="side_column"><br><br>
+                            <button id="general_general_settings">General</button>
+                            <button id="react_general_settings">React</button>
+                            <button id="mac_general_settings">Mac</button>
+                        </div>
+                        <div class="main_body_home_settings">
+                            <div id="main_body_general_settings" class="main_body_general_settings">
+                                <button id="profile_btn_general_settings" class="profile_btn_general_settings">
+                                    <p>Click to select image</p><img id="profile_viewer_general"
+                                        class="create_profile_general" alt="Profile" src="./img/robotic.png"
+                                        width="150px" height="150px">
+                                </button><br><br>
+                                <span>
+                                    <input id="change_bot_name_general" type="text" placeholder="Bot name" />
+                                    <button class="general_settings_randomize" id="general_settings_randomize">
+                                        <img alt="Dice" src="./img/dice.png" width="35" height="35">
+                                    </button>
+                                    <button id="name_save_button_general" class="name_save_button_general">Save</button>
+                                </span>
+                            </div>
+                            <div id="main_body_react_settings" class="main_body_react_settings">
+
+                            </div>
+                            <div id="main_body_mac_settings" class="main_body_mac_settings">
+
+                            </div>
+                        </div>
+                    </em>
+                    <img id="general_settings_home_close" class="general_settings_home_close" src="img/cancel.png"
+                        width="18px" height="17px">
+                </div>
+            </div>
+        </span>
+        <span id="theme" class="theme">
+            <div class="body">
+                <p id="no_platform_message" style="text-align: center;left: 33%; top: 50%; position: fixed;">No Platform
+                    has been selected. Please select one platform to continue.</p>
+                <div class="theme_switch_tab">
+                    <button id="web_theme" class="web_theme">Web</button>
+                    <button id="react_theme" class="react_theme">React</button>
+                    <button id="linux_theme" class="linux_theme">Linux</button>
+                    <button id="windows_theme" class="windows_theme">Windows</button>
+                    <button id="mac_theme" class="mac_theme">Mac</button>
+                </div>
+                <div id="slideshow_theme_preview" class="slideshow_theme_preview"><img id="slideshow_theme_preview_img"
+                        src=""></div>
+                <div id="slideshow_theme_select" class="slideshow_theme_select">
+                    <div id="web_theme_slideshow" class="web_theme_slideshow">
+                        <button id="full_web_theme" class="full_web_theme">
+                            <p>Full</p><img src="./img/theme/web_full_thumbnail.jpg">
+                        </button>
+                        <button id="popup_web_theme" class="popup_web_theme">
+                            <p>Popup</p><img src="./img/theme/web_popup_thumbnail.jpg">
+                        </button>
+                        <button id="custom_web_theme" class="custom_web_theme">
+                            <p>Custom</p><img src="./img/theme/custom.jpg">
+                        </button>
+                    </div>
+                    <div id="react_theme_slideshow" class="react_theme_slideshow">
+                        <button id="full_react_theme" class="full_react_theme">
+                            <p>Full</p><img src="./img/theme/web_full_thumbnail.jpg">
+                        </button>
+                        <button id="popup_react_theme" class="popup_react_theme">
+                            <p>Popup</p><img src="./img/theme/web_popup_thumbnail.jpg">
+                        </button>
+                        <button id="custom_react_theme" class="custom_react_theme">
+                            <p>Custom</p><img src="./img/theme/custom.jpg">
+                        </button>
+                    </div>
+                    <div id="linux_theme_slideshow" class="linux_theme_slideshow">
+                        <button id="full_linux_theme" class="full_linux_theme">
+                            <p>Full</p><img src="./img/theme/web_full_thumbnail.jpg">
+                        </button>
+                        <button id="popup_linux_theme" class="popup_linux_theme">
+                            <p>Popup</p><img src="./img/theme/web_popup_thumbnail.jpg">
+                        </button>
+                        <button id="custom_linux_theme" class="custom_linux_theme">
+                            <p>Custom</p><img src="./img/theme/custom.jpg">
+                        </button>
+                    </div>
+                    <div id="windows_theme_slideshow" class="windows_theme_slideshow">
+                        <button id="full_windows_theme" class="full_windows_theme">
+                            <p>Full</p><img src="./img/theme/web_full_thumbnail.jpg">
+                        </button>
+                        <button id="popup_windows_theme" class="popup_windows_theme">
+                            <p>Popup</p><img src="./img/theme/web_popup_thumbnail.jpg">
+                        </button>
+                        <button id="custom_windows_theme" class="custom_windows_theme">
+                            <p>Custom</p><img src="./img/theme/custom.jpg">
+                        </button>
+                    </div>
+                    <div id="mac_theme_slideshow" class="mac_theme_slideshow">
+                        <button id="full_mac_theme" class="full_mac_theme">
+                            <p>Full</p><img src="./img/theme/web_full_thumbnail.jpg">
+                        </button>
+                        <button id="popup_mac_theme" class="popup_mac_theme">
+                            <p>Popup</p><img src="./img/theme/web_popup_thumbnail.jpg">
+                        </button>
+                        <button id="custom_mac_theme" class="custom_mac_theme">
+                            <p>Custom</p><img src="./img/theme/custom.jpg">
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <button class="next_page_theme" id="next_page_theme">Next Page</button>
+        </span>
+        <span id="plugin" class="plugin">
+            <div class="body">
+                <div class="search_plugin" id="search_plugin"><input class="search_plugin_input"
+                        id="search_plugin_input" placeholder="Search Plugins" value=""></div>
+                <div class="plugins_body" id="plugins_body"></div>
+                <button class="manage_libraries_plugin" id="manage_libraries_plugin">Manage Libraries</button>
+                <button class="next_page_plugin" id="next_page_plugin">Next Page</button>
+
+                <div id="libraries_wrapper" class="libraries_wrapper">
+                    <div id="libraries_container" class="libraries_container">
+                        <div class="search_library" id="search_library"><input class="search_library_input"
+                                id="search_library_input" placeholder="Search Libraries" value=""></div>
+                        <div id="libraries_body" class="libraries_body"></div>
+                        <img id="libraries_close" class="libraries_close" src="img/cancel.png" width="18px"
+                            height="17px">
+                    </div>
+                </div>
+            </div>
+        </span>
+        <span id="teach" class="teach">
+            <div class="body">
+                <div class="search_teach" id="search_teach"><input class="search_teach_input" id="search_teach_input"
+                        placeholder="Search Commands" value=""></div>
+                <div class="teach_body" id="teach_body">
+                    <button class="teach_create_group_default" id="teach_create_group_default">Create Group</button>
+                    <button class="teach_create_intent_default" id="teach_create_intent_default">Create Intent</button>
+                    <div class="teach_command_body" id="teach_command_body">
+                        <!--  <div class="teach_groups" id="alpha">
+                            <div class="group_inside"><img class="arrow collapse" src="./img/arrow.png">
+                                <div class="group_name" id="alpha">alpha</div><button class="group_button group_delete"><img
+                                        src="./img/delete.png"></button><button class="group_button group_edit"><img
+                                        src="./img/pencil.png"></button><button class="group_button group_add"><img
+                                        src="./img/group.png"></button><button class="group_button intent_add"><img
+                                        src="./img/plus.png"></button>
+                            </div>
+                            <div class="inner_body">
+                                <div class="teach_groups">
+                                    <div class="group_inside"><img class="arrow collapse" src="./img/arrow.png">
+                                        <div class="group_name">beta</div><button class="group_button group_delete"><img
+                                                src="./img/delete.png"></button><button class="group_button group_edit"><img
+                                                src="./img/pencil.png"></button><button class="group_button group_add"><img
+                                                src="./img/group.png"></button><button class="group_button intent_add"><img
+                                                src="./img/plus.png"></button>
+                                    </div>
+                                </div>
+                                <div class="teach_intents">
+                                    <div class="intents_inside">
+                                        <div class="intent_name">Good [Morning]</div><button class="intent_delete"><img
+                                                src="./img/delete-red.png"></button><button
+                                            class="intent_prototype"><img src="./img/tree-view.png"></button><button
+                                            class="intent_edit"><img src="./img/maximize.png"></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+                    </div>
+                    <button class="next_page_teach" id="next_page_teach">Next Page</button>
+                </div>
+        </span>
+        <span id="lab" class="lab">
+
+        </span>
+    </div>
+
+    <div id="create_intent_wrapper" class="create_intent_wrapper">
+        <div id="create_intent_container" class="create_intent_container">
+            <div class="create_intent_title">Create Intent</div>
+            <img id="create_intent_close" class="create_intent_close" src="img/cancel.png" width="18px" height="17px">
+            <div class="create_intent_body"><br>
+                <em>Intent Name :<input id="create_intent_name" type="text"
+                        placeholder="grettings.morning"></em><br><br>
+                <em>Utterances :<textarea id="create_intent_utterances" class="create_intent_utterances"
+                        placeholder="Seperate with comma" spellcheck="false"></textarea></em><br><br>
+                <em>Answers :<textarea id="create_intent_answers" class="create_intent_answers"
+                        placeholder="Seperate with comma" spellcheck="false"></textarea></em>
+                <button class="create_intent_save" id="create_intent_save">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="edit_intent_wrapper" class="create_intent_wrapper">
+        <div id="edit_intent_container" class="create_intent_container">
+            <div class="create_intent_title">Edit Intent</div>
+            <img id="edit_intent_close" class="create_intent_close" src="img/cancel.png" width="18px" height="17px">
+            <div class="create_intent_body"><br>
+                <em>Intent Name :<input id="edit_intent_name" type="text"
+                        placeholder="grettings.morning"></em><br><br>
+                <em>Utterances :<textarea id="edit_intent_utterances" class="create_intent_utterances"
+                        placeholder="Seperate with comma" spellcheck="false"></textarea></em><br><br>
+                <em>Answers :<textarea id="edit_intent_answers" class="create_intent_answers"
+                        placeholder="Seperate with comma" spellcheck="false"></textarea></em>
+                <button class="create_intent_save" id="edit_intent_save">Update</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="edit_group_wrapper" class="edit_group_wrapper">
+        <div id="edit_group_container" class="edit_group_container">
+            <div class="edit_group_title">Edit Group</div>
+            <img id="edit_group_close" class="edit_group_close" src="img/cancel.png" width="18px" height="17px">
+            <div class="edit_group_body"><br>
+                <em>Group Name :<input id="edit_group_name" type="text" placeholder=""></em>
+                <button class="edit_group_save" id="edit_group_save">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="settings_wrapper" id="settings_wrapper">
+        <div class="settings_box" id="settings_box">
+            <h3 class="settings_title">Settings</h3><br>
+            <img id="settings_close" class="settings_close" src="img/cancel.png" width="15px" height="14px">
+            <p id="settings_app_version">Version: 1.0.0.1</p>
+            <p id="settings_os_version">OS Type: Windows 11</p>
+            <button id="visit_website">Visit Website</button>
+            <button id="report_bug">Report Bug</button>
+            <button id="clear_data">Clear Data</button>
+        </div>
+    </div>
+
+    <div id="help_wrapper" class="help_wrapper">
+        <div id="help_container" class="help_container">
+            <webview class="help_webview" src=""></webview>
+            <img id="help_close" class="help_close" src="img/cancel.png" width="18px" height="17px">
+        </div>
+    </div>
+
+    <div id="update_wrapper" class="update_wrapper">
+        <div id="update_container" class="update_container">
+            <webview id="update_webview" class="update_webview" src="https://omega-2bc0a.web.app/"></webview>
+            <img id="update_close" class="update_close" src="img/cancel.png" width="18px" height="17px">
+        </div>
+    </div>
+
+    <div id="show_confirmation_wrapper" class="show_confirmation_wrapper">
+        <div id="show_confirmation_container" class="show_confirmation_container">
+            <h2 id="show_confirmation_title" class="show_confirmation_title">Warning</h2>
+            <p id="show_confirmation_message" class="show_confirmation_message">Would you like to continue ?</p>
+            <button class="show_confirmation_yes" id="show_confirmation_yes">Ok</button>
+            <button class="show_confirmation_no" id="show_confirmation_no">Cancel</button>
+        </div>
+    </div>
+
+    <div id="message_box" class="message_box">
+        <p id="message_box_text"></p>
+    </div>
+</body>
+<script src="./renderer/main_renderer.js"></script>
+<script src="./jquery.min.js"></script>
+
+</html>

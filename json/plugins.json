@@ -1,0 +1,27 @@
+{
+    "Translation":{
+        "Google Translate":{
+            "api_key":"true",
+            "libraries":["nlp","Tensor-Flow"],
+            "description":["Quick response and accurate", "Supports more languages", "Api Key needed"]
+        },
+        "Libre Translate":{
+            "api_key":"false",
+            "libraries":["Tensor-Flow"],
+            "description":["Supports less languages", "Second most reliable", "Free to use"]
+        }
+    },
+    "Search Engine":{
+        "Google":{
+            "api_key":"true",
+            "libraries":["nlp"],
+            "description":["Quick response and accurate", "Most used engine", "Api Key needed"]
+        },
+        "Duck Duck Go":{
+            "api_key":"false",
+            "libraries":["sentiment"],
+            "description":["Quick response and accurate", "Second most reliable", "Free to use"]
+        }
+    }
+    
+}
