@@ -495,7 +495,7 @@ window.addEventListener('DOMContentLoaded', () => {
             })
         }
 
-        var intents_prototype = document.getElementsByClassName("intent_edit");
+        var intents_prototype = document.getElementsByClassName("intent_prototype");
         for (i = 0; i < intents_prototype.length; i++) {
             if (intents_prototype[i].getAttribute("data-aligned") == "true") { continue; }
             else { intents_prototype[i].setAttribute("data-aligned", "true"); }
