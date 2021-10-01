@@ -359,6 +359,10 @@ window.addEventListener('DOMContentLoaded', () => {
         document.getElementById("side_lab").click();
     })
     //#endregion
+
+    //#region Prototype
+   
+    //#endregion
 })
 
 function generateName() {
