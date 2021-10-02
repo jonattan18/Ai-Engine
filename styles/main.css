@@ -1572,3 +1572,46 @@ transition: 0.2s;
   font-size: 16px;
   margin-right: 10px;
 }
+
+.teach_functions {
+  float: right;
+  text-align: center;
+  border: 0px;
+  line-height: 45px;
+  position: relative;
+  border-radius: 7px;
+  height: 50px;
+  width: 120px;
+  font-size: 17px;
+  font-weight: 200px;
+  background-color: #3DB2FF;
+  color: rgb(255, 255, 255);
+  transition: 0.5s;
+}
+
+.teach_functions:hover {
+  background-color: #FF2442;
+}
+
+.teach_prototypes {
+  margin-right: 135px;
+  margin-left: 10px;
+  text-align: center;
+  float: right;
+  border: 0px;
+  line-height: 45px;
+  position: relative;
+  border-radius: 7px;
+  height: 50px;
+  width: 120px;
+  font-size: 17px;
+  font-weight: 200px;
+  background-color: #FFB830;
+  color: white;
+  transition: 0.5s;
+}
+
+.teach_prototypes:hover {
+  background-color: #FFEDDA;
+  color: black;
+}

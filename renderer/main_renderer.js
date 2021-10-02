@@ -361,7 +361,7 @@ window.addEventListener('DOMContentLoaded', () => {
     //#endregion
 
     //#region Prototype
-   
+    
     //#endregion
 })
 
