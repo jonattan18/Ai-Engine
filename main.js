@@ -5,10 +5,6 @@ const fs = require('fs');
 const path = require('path')
 const Store = require('electron-store');
 var os = require('os');
-const { get } = require('jquery');
-const { data } = require('@tensorflow/tfjs');
-const { group } = require('console');
-const { load } = require('@tensorflow-models/toxicity');
 const store = new Store();
 var path_for_save;
 
@@ -606,6 +602,30 @@ function createWindow() {
     event.reply("show_error_message", "Intent Created")
   })
   //#endregion
+  //#region Prototype
+  ipcMain.on("open_prototype", (event, name, path) => {
+    mainWindow.hide();
+    path = require('path')
+    const prototype_window = new BrowserWindow({
+      width: 1150,
+      height: 650,
+      minWidth: 1150,
+      minHeight: 650,
+      autoHideMenuBar: true,
+      contextIsolation: true,
+      webPreferences: {
+        preload: path.join(__dirname, 'preload.js')
+      }
+    })
+    prototype_window.loadFile('prototype.html')
+    prototype_window.maximize();
+
+    prototype_window.on('close', (event) => {
+      mainWindow.show();
+    })
+  })
+  //#endregion
+
   //#endregion
 
 }

@@ -66,6 +66,7 @@ window.addEventListener('DOMContentLoaded', () => {
             create_intent: (intent_name, utterances, answers, group_name) => { ipcRenderer.send('create_intent', intent_name, utterances, answers, group_name) },
             update_group_name: (user_input, group_path) => { ipcRenderer.send('update_group_name', user_input, group_path); delete_path(group_path); },
             edit_intent: (intent_name, utterances, answers, prototype, group_path) => { ipcRenderer.send('edit_intent', intent_name, utterances, answers, prototype, group_path); on_edit_intent(group_path); },
+            open_prototype: (name, path) => { ipcRenderer.send('open_prototype', name, path) },
             //#endregion
             //#endregion
         })
@@ -681,6 +682,9 @@ window.addEventListener('DOMContentLoaded', () => {
             return (final_document)
         } catch (ame) { return null; }
     }
+    //#endregion
+    //#region Prototype
+    
     //#endregion
     //#endregion
 
