@@ -355,6 +355,30 @@ window.addEventListener('DOMContentLoaded', () => {
         document.getElementById("create_intent_wrapper").setAttribute("data-group_name", null);
     })
 
+    document.getElementById("teach_functions").addEventListener('click', () => {
+        document.getElementById("teach_body_container").style.display = "none";
+        document.getElementById("prototypes_body_container").style.display = "none";
+        document.getElementById("functions_body_container").style.display = "block";
+    })
+
+    document.getElementById("teach_prototypes").addEventListener('click', () => {
+        document.getElementById("teach_body_container").style.display = "none";
+        document.getElementById("functions_body_container").style.display = "none";
+        document.getElementById("prototypes_body_container").style.display = "block";
+    })
+
+    document.getElementById("back_to_teach_functions").addEventListener('click', () => {
+        document.getElementById("functions_body_container").style.display = "none";
+        document.getElementById("prototypes_body_container").style.display = "none";
+        document.getElementById("teach_body_container").style.display = "block";
+    })
+
+    document.getElementById("back_to_teach_prototypes").addEventListener('click', () => {
+        document.getElementById("functions_body_container").style.display = "none";
+        document.getElementById("prototypes_body_container").style.display = "none";
+        document.getElementById("teach_body_container").style.display = "block";
+    })
+
     document.getElementById("next_page_teach").addEventListener('click', () => {
         document.getElementById("side_lab").click();
     })

@@ -1615,3 +1615,11 @@ transition: 0.2s;
   background-color: #FFEDDA;
   color: black;
 }
+
+.functions_body_container {
+  display: none;
+}
+
+.prototypes_body_container {
+  display: none;
+}
