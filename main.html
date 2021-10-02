@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="./styles/main.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/alyssaxuu/flowy/flowy.min.css">
     <meta http-equiv="Content-Security-Policy" content="img-src 'self' data:; script-src 'self'">
     <meta http-equiv="X-Content-Security-Policy" content="img-src 'self' data:; script-src 'self'">
     <title>Bot Creator</title>
@@ -267,8 +266,8 @@
             </div>
 
             <div id="functions_body_container" class="functions_body_container">
-                <div class="search_teach" id="search_functions"><input class="search_teach_input" id="search_functions_input"
-                        placeholder="Search Functions" value=""></div>
+                <div class="search_teach" id="search_functions"><input class="search_teach_input"
+                        id="search_functions_input" placeholder="Search Functions" value=""></div>
                 <div class="functions_body" id="functions_body">
                     <button class="next_page_teach" id="back_to_teach_functions">Back</button>
                 </div>
@@ -276,7 +275,19 @@
 
             <div id="prototypes_body_container" class="prototypes_body_container">
                 <div class="prototypes_body" id="prototypes_body">
-                    
+                    <div id="leftcard">
+                        <p id="header">Functions</p>
+                        <div id="search"><img src="./img/search.svg"><input id="search_blocks" type="text"
+                                placeholder="Search blocks"></div>
+                        <div id="subnav">
+                            <div id="built_in" class="navactive side">Built-In</div>
+                            <div id="plugin" class="navdisabled side">Plugin</div>
+                            <div id="custom" class="navdisabled side">Custom</div>
+                        </div>
+                        <div id="blocklist"></div>
+                    </div>
+                    <div id="canvas" oncontextmenu="return!1">
+                    </div>
                     <button class="next_page_teach" id="back_to_teach_prototypes">Back</button>
                 </div>
             </div>
@@ -307,8 +318,7 @@
             <div class="create_intent_title">Edit Intent</div>
             <img id="edit_intent_close" class="create_intent_close" src="img/cancel.png" width="18px" height="17px">
             <div class="create_intent_body"><br>
-                <em>Intent Name :<input id="edit_intent_name" type="text"
-                        placeholder="grettings.morning"></em><br><br>
+                <em>Intent Name :<input id="edit_intent_name" type="text" placeholder="grettings.morning"></em><br><br>
                 <em>Utterances :<textarea id="edit_intent_utterances" class="create_intent_utterances"
                         placeholder="Seperate with comma" spellcheck="false"></textarea></em><br><br>
                 <em>Answers :<textarea id="edit_intent_answers" class="create_intent_answers"
@@ -370,6 +380,7 @@
 </body>
 <script src="./renderer/main_renderer.js"></script>
 <script src="./jquery.min.js"></script>
-<script src="./flowy.min.js"></script>
+<script src="./flowy.mod.js"></script>
+<script src="./materialize.min.js"></script>
 
 </html>

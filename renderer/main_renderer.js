@@ -385,7 +385,134 @@ window.addEventListener('DOMContentLoaded', () => {
     //#endregion
 
     //#region Prototype
-    
+
+    //Programming Variables
+    var tempblock;
+
+    //Blocks
+    var built_in = "";
+    var plugin = "";
+    var custom = "";
+
+    //Create elements
+    //Built in
+    create(0, "Translate", "Translates the language to English.")
+    create(0, "Spell Check", "Corrects the spelling mistakes.")
+    create(0, "Wikipedia", "Wikipedia Search")
+    //Plugin
+    create(1, "DDG", "Duck Duck Go Search Engine")
+    create(1, "Spotify", "Searches music for you.")
+    create(1, "Games", "Will search game details for you.")
+    //Custom
+    create(2, "Random Number", "Translates the language to English.")
+    create(2, "Order Food", "Will order foods for you.")
+    create(2, "Send Notification", "Will send notifications")
+
+    //Creates blocks with types
+    function create(type, name, description, icon) {
+        if (type == 0) {
+            built_in += '<div class="blockelem create-flowy noselect" id="' + name + '"> <input type="hidden" name= "blockelemtype" class="blockelemtype"> <div class="grabme"> <img src="./img/grabme.svg"> </div> <div class="blockin"> <div class="blockico"> <span></span> <img src="./img/eye.svg"> </div> <div class="blocktext"> <p class="blocktitle">' + name + '</p> <p class="blockdesc">' + description + '</p> </div> </div> </div>'
+        }
+        if (type == 1) {
+            plugin += '<div class="blockelem create-flowy noselect" id="' + name + '"> <input type="hidden" name= "blockelemtype" class="blockelemtype"> <div class="grabme"> <img src="./img/grabme.svg"> </div> <div class="blockin"> <div class="blockico"> <span></span> <img src="./img/eye.svg"> </div> <div class="blocktext"> <p class="blocktitle">' + name + '</p> <p class="blockdesc">' + description + '</p> </div> </div> </div>'
+        }
+        if (type == 2) {
+            custom += '<div class="blockelem create-flowy noselect" id="' + name + '"> <input type="hidden" name= "blockelemtype" class="blockelemtype"> <div class="grabme"> <img src="./img/grabme.svg"> </div> <div class="blockin"> <div class="blockico"> <span></span> <img src="./img/eye.svg"> </div> <div class="blocktext"> <p class="blocktitle">' + name + '</p> <p class="blockdesc">' + description + '</p> </div> </div> </div>'
+        }
+    }
+
+    //Initialization
+    flowy(document.getElementById("canvas"), onDrag, onRelease, onSnap, onRearrange);
+
+    //Adding Event Listeners
+    function addEventListenerMulti(type, listener, capture, selector) {
+        var nodes = document.querySelectorAll(selector);
+        for (var i = 0; i < nodes.length; i++) {
+            nodes[i].addEventListener(type, listener, capture);
+        }
+    }
+
+    // When a block snaps with another one
+    function onSnap(drag) {
+        var grab = drag.querySelector(".grabme");
+        grab.parentNode.removeChild(grab);
+        var blockin = drag.querySelector(".blockin");
+        blockin.parentNode.removeChild(blockin);
+        var title = blockin.querySelector(".blocktitle").innerHTML;
+        var description = blockin.querySelector(".blockdesc").innerHTML;
+        drag.innerHTML += "<div class='blockyleft'><img src='./img/eyeblue.svg' ><p class='blockyname'>" + title + "</p></div><div class='blockydiv'></div><div class='blockyinfo'>" + description + "</div>";
+        Materialize.toast('Added ' + title, 3000);
+        return true;
+    }
+
+    //On Element Started dragging.
+    function onDrag(block) {
+        block.classList.add("blockdisabled");
+        tempblock = block;
+    }
+
+    //On Element dropped in panel.
+    function onRelease() {
+        if (tempblock) {
+            tempblock.classList.remove("blockdisabled");
+        }
+    }
+
+    // When a block is rearranged
+    function onRearrange(block, parent) {
+        return true;
+    }
+
+    //Disabled click view
+    var disabledClick = function () {
+        document.querySelector(".navactive").classList.add("navdisabled");
+        document.querySelector(".navactive").classList.remove("navactive");
+        this.classList.add("navactive");
+        this.classList.remove("navdisabled");
+        if (this.getAttribute("id") == "built_in") {
+            document.getElementById("blocklist").innerHTML = built_in;
+        } else if (this.getAttribute("id") == "plugin") {
+            document.getElementById("blocklist").innerHTML = plugin;
+        } else if (this.getAttribute("id") == "custom") {
+            document.getElementById("blocklist").innerHTML = custom;
+        }
+    }
+
+    //Search Block
+    document.getElementById("search_blocks").addEventListener('input', () => {
+        var blocks = document.getElementById("blocklist").querySelectorAll(".blockelem");
+        for(i=0;i<blocks.length;i++)
+        {
+            if(blocks[i].id.toLowerCase().includes(document.getElementById("search_blocks").value.toLowerCase()))
+            {
+                blocks[i].style.display = "block";
+            }
+            else {
+                blocks[i].style.display = "none";
+            }
+        }
+    })
+
+    //Set Event Listeners
+    addEventListenerMulti("click", disabledClick, false, ".side");
+
+    //Right Click event listener
+    var remove_element = function (event) {
+        switch (event.which) {
+            case 3:
+                if (event.target.className.includes("blockelem")) {
+                    flowy.deleteBlock(event.target.querySelector(".blockid").getAttribute("value"))
+                    Materialize.toast('Deleted ' + event.target.id, 3000);
+                }
+        }
+    }
+
+    //Event Listeners
+    addEventListener("mousedown", remove_element, false);
+
+    //Default Block Tab
+    document.querySelector("#built_in").click();
+
     //#endregion
 })
 
