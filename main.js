@@ -400,9 +400,11 @@ function createWindow() {
   function load_plugins(event) {
     if (!check_if_file_exists(path_for_save)) { event.reply("show_error_message", "Cannot find save file, please check your file.") }
     const file = get_file(path_for_save).toString();
+    var plugins_file = fs.readFileSync("./json/plugins.json").toString();
+    plugins_file = JSON.parse(plugins_file);
     const data = JSON.parse(file);
     var plugins = data["plugins"];
-    event.reply('received_load_plugins', JSON.stringify(plugins))
+    event.reply('received_load_plugins', JSON.stringify(plugins), plugins_file)
   }
   ipcMain.on("plugin_selected", (event, arg, arg2, arg3) => {
     if (!check_if_file_exists(path_for_save)) { event.reply("show_error_message", "Cannot find save file, please check your file.") }
@@ -625,7 +627,14 @@ function createWindow() {
     })
   })
   //#endregion
-
+  //#region Functions
+  ipcMain.on("get_plugin_function", (event, plugin_name, plugin_link) => {
+    try{
+    var file = fs.readFileSync(plugin_link).toString();
+    event.reply("received_get_plugin_function", plugin_name, file);
+    }catch(e){}
+  })
+  //#endregion
   //#endregion
 
 }

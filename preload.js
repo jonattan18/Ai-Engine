@@ -217,12 +217,14 @@ window.addEventListener('DOMContentLoaded', () => {
             }
         }
     }
-    ipcRenderer.on('received_load_plugins', (event, arg) => {
+    ipcRenderer.on('received_load_plugins', (event, arg, plugins_file) => {
         var plugins = JSON.parse(arg);
         for (i = 0; i < Object.keys(plugins).length; i++) {
             var selected_heading = plugins[Object.keys(plugins)[i]];
             var selected_plugin = Object.keys(selected_heading)[0];
             var selected_content = plugins[Object.keys(plugins)[i]][selected_plugin];
+            var link = plugins_file[Object.keys(plugins)[i]][selected_plugin]["link"];
+            load_functions_from_plugin(selected_plugin, link)
             var element = document.getElementById(Object.keys(plugins)[i] + "_plugin").findId(selected_plugin + "_inner_body")
             if (selected_content.length > 1) { element.querySelector("input").value = selected_content[1]; element.querySelector("button").innerHTML = "Selected" }
             else { element.querySelector("button").innerHTML = "Selected" }
@@ -684,7 +686,16 @@ window.addEventListener('DOMContentLoaded', () => {
     }
     //#endregion
     //#region Prototype
-    
+    //#endregion
+    //#region Functions
+    function load_functions_from_plugin(plugin_name, plugin_link) {
+        ipcRenderer.send("get_plugin_function", plugin_name, plugin_link);
+    }
+
+    ipcRenderer.on("received_get_plugin_function", (event, plugin_name, file) => {
+        console.log(plugin_name)
+        console.log(file)
+    })
     //#endregion
     //#endregion
 
