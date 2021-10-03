@@ -3,11 +3,13 @@
         "Google Translate":{
             "api_key":"true",
             "libraries":["nlp","Tensor-Flow"],
+            "link":"",
             "description":["Quick response and accurate", "Supports more languages", "Api Key needed"]
         },
         "Libre Translate":{
             "api_key":"false",
             "libraries":["Tensor-Flow"],
+            "link":"./assets/plugins/libre_translator-translation.json",
             "description":["Supports less languages", "Second most reliable", "Free to use"]
         }
     },
@@ -15,11 +17,13 @@
         "Google":{
             "api_key":"true",
             "libraries":["nlp"],
+            "link":"",
             "description":["Quick response and accurate", "Most used engine", "Api Key needed"]
         },
         "Duck Duck Go":{
             "api_key":"false",
             "libraries":["sentiment"],
+            "link":"",
             "description":["Quick response and accurate", "Second most reliable", "Free to use"]
         }
     }
