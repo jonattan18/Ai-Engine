@@ -357,7 +357,6 @@ window.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById("teach_functions").addEventListener('click', () => {
         document.getElementById("teach_body_container").style.display = "none";
-        document.getElementById("prototypes_body_container").style.display = "none";
         document.getElementById("functions_body_container").style.display = "block";
     })
 
@@ -367,7 +366,6 @@ window.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById("back_to_teach_functions").addEventListener('click', () => {
         document.getElementById("functions_body_container").style.display = "none";
-        document.getElementById("prototypes_body_container").style.display = "none";
         document.getElementById("teach_body_container").style.display = "block";
     })
 
