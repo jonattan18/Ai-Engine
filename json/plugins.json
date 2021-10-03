@@ -3,7 +3,7 @@
         "Google Translate":{
             "api_key":"true",
             "libraries":["nlp","Tensor-Flow"],
-            "link":"",
+            "link":"./assets/plugins/google_translator-translation.json",
             "description":["Quick response and accurate", "Supports more languages", "Api Key needed"]
         },
         "Libre Translate":{
