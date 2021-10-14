@@ -10,7 +10,7 @@
     "start": "electron ."
   },
   "devDependencies": {
-    "electron": "^13.5.2"
+    "electron": "^15.1.2"
   },
   "dependencies": {
     "electron-store": "^8.0.0",
