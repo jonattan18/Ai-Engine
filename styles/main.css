@@ -13,8 +13,14 @@
       to {opacity: 0;}
   }
 
+  html {
+    overflow-x: hidden;
+  }
+
   body{
-      top: 0%;
+      height: 100%;
+      width: 100%;
+      margin: 0%;
       font-family: RobotoSlab;
   }
 
@@ -303,7 +309,7 @@ a[href^="ftp://"] {
   animation: fadein 0.5s;
   left: 0%;
   position: fixed;
-  bottom: 0%;
+  bottom: -50px;
   width: 100%;
   z-index: 999;
   background-color: #3838386b;
