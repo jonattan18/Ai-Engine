@@ -82,8 +82,8 @@ border: 1px solid #363636;
 }
 
 .project_view .create_btn div {
-  margin-top: 28px;
-  margin-left: -8.5px;
+  margin-top: 32px;
+  margin-left: -8.3px;
   width: 240px;
   height: 50px;
   background-color: #363636;
@@ -123,8 +123,8 @@ border: 1px solid #363636;
 }
 
 .project_view .open_btn div {
-  margin-top: 28px;
-  margin-left: -8.5px;
+  margin-top: 32px;
+  margin-left: -8.3px;
   width: 240px;
   height: 50px;
   background-color: #363636;
@@ -169,8 +169,8 @@ border: 1px solid #363636;
 
 .project_view button div {
   pointer-events: none;
-  margin-top: 28px;
-  margin-left: -8.5px;
+  margin-top: 32px;
+  margin-left: -8.3px;
   width: 240px;
   height: 50px;
   background-color: #363636;

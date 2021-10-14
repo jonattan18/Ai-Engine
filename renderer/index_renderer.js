@@ -57,15 +57,18 @@ window.addEventListener('DOMContentLoaded', () => {
     });
 
     document.addEventListener('click', function (e) {
-        if (e.target && e.target.className == 'project_button') {
-            window.electron.open_project(e.target.id);
+        try {
+            if (e.target && e.target.className == 'project_button') {
+                window.electron.open_project(e.target.id);
+            }
+            else if (e.target && e.target.parentElement.parentElement.parentElement.className == 'project_contextmenu') {
+                var target_id = e.target.id;
+                if (target_id == "open_project_menu") { window.electron.open_project(last_context_element); }
+                else if (target_id == "open_location_menu") { window.electron.reveal_in_explorer(last_context_element); }
+                else if (target_id == "remove_from_list_menu") { window.electron.remove_from_list(last_context_element) }
+            }
         }
-        else if (e.target && e.target.parentElement.parentElement.parentElement.className == 'project_contextmenu') {
-            var target_id = e.target.id;
-            if (target_id == "open_project_menu") { window.electron.open_project(last_context_element); }
-            else if (target_id == "open_location_menu") { window.electron.reveal_in_explorer(last_context_element); }
-            else if (target_id == "remove_from_list_menu") { window.electron.remove_from_list(last_context_element) }
-        }
+        catch (e) { }
     });
 
     document.getElementById("wifi_yes").addEventListener('click', () => {
