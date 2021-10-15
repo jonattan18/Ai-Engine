@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path')
 const Store = require('electron-store');
 var os = require('os');
+require('v8-compile-cache');
 const store = new Store();
 var path_for_save;
 
