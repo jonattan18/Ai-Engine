@@ -1013,7 +1013,7 @@ transition: 0.2s;
 
 .manage_libraries_plugin {
   position: fixed;
-  bottom: 0px;
+  bottom: 10px;
   width: 250px;
   height: 60px;
   right: 280px;
@@ -1027,7 +1027,7 @@ transition: 0.2s;
 
 .next_page_plugin {
   position: fixed;
-  bottom: 0px;
+  bottom: 10px;
   right: 20px;
   width: 250px;
   height: 60px;
@@ -1146,7 +1146,7 @@ transition: 0.2s;
 
 .next_page_teach {
   position: fixed;
-  bottom: 0px;
+  bottom: 10px;
   right: 20px;
   width: 250px;
   height: 60px;
