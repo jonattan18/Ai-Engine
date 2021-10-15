@@ -635,6 +635,11 @@ function createWindow() {
       event.reply("received_get_plugin_function", plugin_name, file);
     } catch (e) { }
   })
+
+  ipcMain.on("load_builtin_functions", (event) => {
+    var file = fs.readFileSync("./json/builtin-functions.json").toString();
+    event.reply("received_load_builtin_functions", file);
+  })
   //#endregion
   //#endregion
 

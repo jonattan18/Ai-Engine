@@ -692,6 +692,25 @@ window.addEventListener('DOMContentLoaded', () => {
     //#region Prototype
     //#endregion
     //#region Functions
+
+    //Load prebuilt functions from ./json/builtin-functions.json.
+    ipcRenderer.send("load_builtin_functions")
+
+    //On Receive json data from load_builtin_functions.
+    ipcRenderer.on("received_load_builtin_functions", (event, file) => {
+        file = JSON.parse(file);
+        functions = file["functions"];
+        var plugin_body = document.getElementById("built_in_function_body");
+        var style_white = false;
+        for(i=0;i<Object.keys(functions).length;i++)
+        {
+            var myclass = "functions_button"
+            if(style_white){style_white = false; myclass+=" white"}else{style_white = true;}
+            plugin_body.insertAdjacentHTML('beforeend', '<button class="'+myclass+'">'+functions[i]+'</button>')
+        }
+    })
+
+    //Load functions from all plugin.
     function load_functions_from_plugin(plugin_name, plugin_link) {
         ipcRenderer.send("get_plugin_function", plugin_name, plugin_link);
     }
@@ -728,7 +747,7 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     function clear_plugin_functions() {
-        var elements = document.querySelectorAll(".functions_button"); //Selects all elements created by plugins.
+        var elements = document.querySelectorAll(".plugin_function_body > .functions_button"); //Selects all elements created by plugins.
         for (i = 0; i < elements.length; i++) {
             elements[i].remove(); //Removes all old functions created by plugin.
         }
