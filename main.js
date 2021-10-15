@@ -136,7 +136,7 @@ function createWindow() {
   function open_project_from_file(args, event) {
     if (fs.existsSync(args)) {
       path_for_save = args;
-      mainWindow.loadFile('main.html')
+      mainWindow.loadFile('main.html');
     }
     else {
       event.reply("show_error_message", "Looks like the file is deleted. Please create new project.");
@@ -630,10 +630,10 @@ function createWindow() {
   //#endregion
   //#region Functions
   ipcMain.on("get_plugin_function", (event, plugin_name, plugin_link) => {
-    try{
-    var file = fs.readFileSync(plugin_link).toString();
-    event.reply("received_get_plugin_function", plugin_name, file);
-    }catch(e){}
+    try {
+      var file = fs.readFileSync(plugin_link).toString();
+      event.reply("received_get_plugin_function", plugin_name, file);
+    } catch (e) { }
   })
   //#endregion
   //#endregion
