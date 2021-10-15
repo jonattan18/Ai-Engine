@@ -638,7 +638,9 @@ function createWindow() {
 
   ipcMain.on("load_builtin_functions", (event) => {
     var file = fs.readFileSync("./json/builtin-functions.json").toString();
-    event.reply("received_load_builtin_functions", file);
+    file = JSON.parse(file);
+    var functions_data = file["data"];
+    event.reply("received_load_builtin_functions", file, functions_data);
   })
   //#endregion
   //#endregion

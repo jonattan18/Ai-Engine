@@ -435,6 +435,7 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     document.getElementById("built_in_function").click();
+    window.electron.load_builtin_functions(); //Load prebuilt functions from ./json/builtin-functions.json.
     //#endregion
 })
 

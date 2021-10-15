@@ -67,6 +67,9 @@ window.addEventListener('DOMContentLoaded', () => {
             edit_intent: (intent_name, utterances, answers, prototype, group_path) => { ipcRenderer.send('edit_intent', intent_name, utterances, answers, prototype, group_path); on_edit_intent(group_path); },
             open_prototype: (name, path) => { ipcRenderer.send('open_prototype', name, path) },
             //#endregion
+            //#region Functions
+            load_builtin_functions: () => { ipcRenderer.send("load_builtin_functions"); },
+            //#endregion
             //#endregion
         })
 
@@ -693,20 +696,20 @@ window.addEventListener('DOMContentLoaded', () => {
     //#endregion
     //#region Functions
 
-    //Load prebuilt functions from ./json/builtin-functions.json.
-    ipcRenderer.send("load_builtin_functions")
-
     //On Receive json data from load_builtin_functions.
-    ipcRenderer.on("received_load_builtin_functions", (event, file) => {
-        file = JSON.parse(file);
+    ipcRenderer.on("received_load_builtin_functions", (event, file, function_data) => {
         functions = file["functions"];
         var plugin_body = document.getElementById("built_in_function_body");
         var style_white = false;
         for(i=0;i<Object.keys(functions).length;i++)
         {
-            var myclass = "functions_button"
-            if(style_white){style_white = false; myclass+=" white"}else{style_white = true;}
-            plugin_body.insertAdjacentHTML('beforeend', '<button class="'+myclass+'">'+functions[i]+'</button>')
+            var myclass = "functions_button" //Set element class.
+            var parameters = function_data[functions[i]]["parameters"]; //Get parameters of selected plugin.
+            var _return = function_data[functions[i]]["return"]; //Get return of selected plugin.
+            var description = function_data[functions[i]]["description"]; //Get Description of selected plugin.
+            var _async = function_data[functions[i]]["async"]; //Get async state of selected plugin.
+            if(style_white){style_white = false; myclass+=" white"}else{style_white = true;} //Set black-white black-white pattern for element.
+            plugin_body.insertAdjacentHTML('beforeend', '<button class="'+myclass+'" data-parameters="'+parameters+'" data-return="'+_return+'" data-description="'+description+'" data-async="'+_async+'">'+functions[i]+'</button>') //Insert the element in html body.
         }
     })
 
@@ -719,23 +722,28 @@ window.addEventListener('DOMContentLoaded', () => {
         file = JSON.parse(file); //Parses the file.
         datasets = file["data-set"]; //Get datasets from file JSON.
         functions = file["functions"]; //Get functions from file JSON.
+        function_data = file["data"]; //Get function's data from file JSON.
         //Datasets from plugin
         clear_plugin_dataset(); //Clear old plugin dataset.
         group_it_plugin(datasets); //Starts inserting datasets from plugin file.
         add_listeners_teach(); //Add listeners for all arrow button for expanding and collapsing.
         //Functions from plugin
         clear_plugin_functions(); //Clear old plugin functions.
-        function_it_plugin(functions); //Starts inserting functions from plugin file.
+        function_it_plugin(functions, function_data); //Starts inserting functions from plugin file.
     })
 
-    function function_it_plugin (functions) {
+    function function_it_plugin (functions, function_data) {
         var plugin_body = document.getElementById("plugin_function_body");
         var style_white = false;
         for(i=0;i<Object.keys(functions).length;i++)
         {
-            var myclass = "functions_button"
-            if(style_white){style_white = false; myclass+=" white"}else{style_white = true;}
-            plugin_body.insertAdjacentHTML('beforeend', '<button class="'+myclass+'">'+functions[i]+'</button>')
+            var myclass = "functions_button" //Set element class.
+            var parameters = function_data[functions[i]]["parameters"]; //Get parameters of selected plugin.
+            var _return = function_data[functions[i]]["return"]; //Get return of selected plugin.
+            var description = function_data[functions[i]]["description"]; //Get Description of selected plugin.
+            var _async = function_data[functions[i]]["async"]; //Get async state of selected plugin.
+            if(style_white){style_white = false; myclass+=" white"}else{style_white = true;} //Set black-white black-white pattern for element.
+            plugin_body.insertAdjacentHTML('beforeend', '<button class="'+myclass+'" data-parameters="'+parameters+'" data-return="'+_return+'" data-description="'+description+'" data-async="'+_async+'">'+functions[i]+'</button>') //Insert the element in html body.
         }
     }
 
