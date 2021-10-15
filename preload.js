@@ -722,10 +722,10 @@ window.addEventListener('DOMContentLoaded', () => {
             if (document.querySelector("#" + arg[0])) { return; }
             if (document.querySelector("#" + arg[0] + "_intent")) { return; }
             if (Object.keys(obj[arg[0]])[0] === "prototype") {
-                document.getElementById("teach_command_body").insertAdjacentHTML('beforeend', '<div class="teach_intents" id="' + arg[0] + '_intent"><div class="intents_inside outer_intent_fix"><div class="intent_name">' + arg[0] + '</div></div></div>')
+                document.getElementById("teach_command_body").insertAdjacentHTML('beforeend', '<div class="teach_intents" id="' + arg[0] + '_intent"><div class="intents_inside outer_intent_fix"><div class="intent_name">' + arg[0] + '</div><div class="left_title">Plugin</div></div></div>')
             } else {
                 if (document.getElementById("teach_command_body").querySelector(":scope > #" + arg[0] + "") == null) {
-                    document.getElementById("teach_command_body").insertAdjacentHTML('afterbegin', '<div class="teach_groups" id="' + arg[0] + '"> <div class="group_inside"><img class="arrow collapse" src="./img/arrow.png"><div class="group_name">' + arg[0] + '</div></div><div class="inner_body"></div></div>')
+                    document.getElementById("teach_command_body").insertAdjacentHTML('afterbegin', '<div class="teach_groups" id="' + arg[0] + '"> <div class="group_inside"><img class="arrow collapse" src="./img/arrow.png"><div class="group_name">' + arg[0] + '</div><div class="left_title">[Plugin]</div></div><div class="inner_body"></div></div>')
                 }
             }
         }
@@ -746,13 +746,13 @@ window.addEventListener('DOMContentLoaded', () => {
 
                         //Create an intent
                         var group_it_arr = group_iterator_arr.slice(0, -1);
-                        iterate_document(group_it_arr).querySelector(".inner_body").insertAdjacentHTML('beforeend', '<div class="teach_intents" id="' + arg[j] + '_intent"><div class="intents_inside"><div class="intent_name">' + arg[j] + '</div></div></div>')
+                        iterate_document(group_it_arr).querySelector(".inner_body").insertAdjacentHTML('beforeend', '<div class="teach_intents" id="' + arg[j] + '_intent"><div class="intents_inside"><div class="intent_name">' + arg[j] + '</div><div class="left_title">[Plugin]</div></div></div>')
                     }
                     else {
 
                         //Create an group
                         var group_it_arr = group_iterator_arr.slice(0, -1);
-                        iterate_document(group_it_arr).querySelector(".inner_body").insertAdjacentHTML('afterbegin', '<div class="teach_groups" id="' + arg[j] + '"> <div class="group_inside"><img class="arrow collapse" src="./img/arrow.png"><div class="group_name">' + arg[j] + '</div></div><div class="inner_body"></div></div>')
+                        iterate_document(group_it_arr).querySelector(".inner_body").insertAdjacentHTML('afterbegin', '<div class="teach_groups" id="' + arg[j] + '"> <div class="group_inside"><img class="arrow collapse" src="./img/arrow.png"><div class="group_name">' + arg[j] + '</div><div class="left_title">[Plugin]</div></div><div class="inner_body"></div></div>')
                     }
                 }
             }

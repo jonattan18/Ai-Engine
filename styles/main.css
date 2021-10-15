@@ -1273,6 +1273,12 @@ transition: 0.2s;
   margin-left: 5px;
 }
 
+.teach_groups .left_title {
+  float: right;
+  margin-top: 14px;
+  margin-right: 15px;
+}
+
 .teach_groups .group_edit {
   float: right;
 }
@@ -1374,6 +1380,12 @@ transition: 0.2s;
 
 .teach_intents button:hover {
   background-color: transparent;
+}
+
+.teach_intents .left_title {
+  float: right;
+  margin-top: 14px;
+  margin-right: 15px;
 }
 
 .outer_intent_fix button{
