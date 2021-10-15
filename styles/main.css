@@ -1679,7 +1679,6 @@ transition: 0.2s;
   color: white;
 }
 
-
 .function_switch_tab .plugin_function {
   margin-left: -5px;
   border-width: 1px;
@@ -1712,4 +1711,20 @@ transition: 0.2s;
 .function_switch_tab .custom_function:hover {
   background-color: #3d3d3d;
   color: white;
+}
+
+.built_in_function_body {
+  display: none;
+}
+
+.plugin_function_body {
+  display: none;
+}
+
+.library_function_body {
+  display: none;
+}
+
+.custom_function_body {
+  display: none;
 }

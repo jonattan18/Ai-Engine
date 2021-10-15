@@ -374,6 +374,60 @@ window.addEventListener('DOMContentLoaded', () => {
     })
     //#endregion
 
+    //#region Functions
+    document.getElementById("built_in_function").addEventListener('click', () => {
+        clear_function_switch_theme();
+        hide_all_function_body();
+        document.getElementById("built_in_function").style.backgroundColor = "#3d3d3d";
+        document.getElementById("built_in_function").style.color = "#ffffff";
+        document.getElementById("built_in_function_body").style.display = 'block';
+    })
+
+    document.getElementById("plugin_function").addEventListener('click', () => {
+        clear_function_switch_theme();
+        hide_all_function_body();
+        document.getElementById("plugin_function").style.backgroundColor = "#3d3d3d";
+        document.getElementById("plugin_function").style.color = "#ffffff";
+        document.getElementById("plugin_function_body").style.display = 'block';
+    })
+
+    document.getElementById("library_function").addEventListener('click', () => {
+        clear_function_switch_theme();
+        hide_all_function_body();
+        document.getElementById("library_function").style.backgroundColor = "#3d3d3d";
+        document.getElementById("library_function").style.color = "#ffffff";
+        document.getElementById("library_function_body").style.display = 'block';
+    })
+
+    document.getElementById("custom_function").addEventListener('click', () => {
+        clear_function_switch_theme();
+        hide_all_function_body();
+        document.getElementById("custom_function").style.backgroundColor = "#3d3d3d";
+        document.getElementById("custom_function").style.color = "#ffffff";
+        document.getElementById("custom_function_body").style.display = 'block';
+    })
+
+    function hide_all_function_body() {
+        document.getElementById("built_in_function_body").style.display = 'none';
+        document.getElementById("plugin_function_body").style.display = 'none';
+        document.getElementById("library_function_body").style.display = 'none';
+        document.getElementById("custom_function_body").style.display = 'none';
+    }
+
+    function clear_function_switch_theme () {
+        document.getElementById("built_in_function").style.backgroundColor = "#ffffff";
+        document.getElementById("plugin_function").style.backgroundColor = "#ffffff";
+        document.getElementById("library_function").style.backgroundColor = "#ffffff";
+        document.getElementById("custom_function").style.backgroundColor = "#ffffff";
+
+        document.getElementById("built_in_function").style.color = "#000000";
+        document.getElementById("plugin_function").style.color = "#000000";
+        document.getElementById("library_function").style.color = "#000000";
+        document.getElementById("custom_function").style.color = "#000000";
+    }
+
+    document.getElementById("built_in_function").click();
+    //#endregion
 })
 
 function generateName() {
