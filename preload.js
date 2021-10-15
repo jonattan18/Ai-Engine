@@ -517,7 +517,7 @@ window.addEventListener('DOMContentLoaded', () => {
         group_path = group_path.split(",");
         var intent_name = group_path[group_path.length - 1];
         group_path = group_path.slice(0, -1);
-        iterate_document(group_path).querySelector("#"+intent_name + "_intent").remove();
+        iterate_document(group_path).querySelector("#" + intent_name + "_intent").remove();
     }
 
     function intent_edit(elem) {
@@ -538,7 +538,7 @@ window.addEventListener('DOMContentLoaded', () => {
         ipcRenderer.send("load_edit_intent", groups);
     }
 
-    ipcRenderer.on('received_load_edit_intent', (event, name, utterances, answers, prototype ,group_path) => {
+    ipcRenderer.on('received_load_edit_intent', (event, name, utterances, answers, prototype, group_path) => {
         document.getElementById("edit_intent_wrapper").style.display = "block";
         document.getElementById("edit_intent_wrapper").setAttribute("data-group_path", group_path);
         document.getElementById("edit_intent_wrapper").setAttribute("data-prototype", JSON.stringify(prototype));
@@ -693,9 +693,72 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     ipcRenderer.on("received_get_plugin_function", (event, plugin_name, file) => {
-        console.log(plugin_name)
-        console.log(file)
+        file = JSON.parse(file);
+        datasets = file["data-set"];
+        group_it_plugin(datasets)
+        add_listeners_teach();
     })
+
+    function group_it_plugin(obj) {
+        var tot_group = [];
+        objectScan(['**'], {
+            reverse: false,
+            filterFn: ({ key }) => {
+                if (key[key.length - 1] === "prototype" || key[key.length - 1] === "utterances" || key[key.length - 1] === "answers") { }
+                else {
+                    if (key.length == 1) { tot_group.unshift(key) } else {
+                        tot_group.push(key);
+                    }
+                }
+            }
+        })(obj);
+        for (i = 0; i < tot_group.length; i++) {
+            group_iterate_plugin(tot_group[i], obj);
+        }
+    }
+
+    function group_iterate_plugin(arg, obj) {
+        if (arg.length == 1) {
+            if (document.querySelector("#" + arg[0])) { return; }
+            if (document.querySelector("#" + arg[0] + "_intent")) { return; }
+            if (Object.keys(obj[arg[0]])[0] === "prototype") {
+                document.getElementById("teach_command_body").insertAdjacentHTML('beforeend', '<div class="teach_intents" id="' + arg[0] + '_intent"><div class="intents_inside outer_intent_fix"><div class="intent_name">' + arg[0] + '</div></div></div>')
+            } else {
+                if (document.getElementById("teach_command_body").querySelector(":scope > #" + arg[0] + "") == null) {
+                    document.getElementById("teach_command_body").insertAdjacentHTML('afterbegin', '<div class="teach_groups" id="' + arg[0] + '"> <div class="group_inside"><img class="arrow collapse" src="./img/arrow.png"><div class="group_name">' + arg[0] + '</div></div><div class="inner_body"></div></div>')
+                }
+            }
+        }
+        else {
+            var group_iterator_arr = [];
+            var group_element_itr = "";
+            var element_iterator_arr = "obj";
+            for (j = 0; j < arg.length; j++) {
+                group_iterator_arr.push(arg[j]);
+                element_iterator_arr += "['" + arg[j] + "']";
+                group_element_itr += " > #" + arg[j] + " ";
+                if (iterate_document(group_iterator_arr) == null) {
+                    if (Object.keys(eval(element_iterator_arr))[0] === "prototype") {
+                        //Check if already exists
+                        var group_iterator_already_exists = group_iterator_arr.slice(0, -1);
+                        group_iterator_already_exists.push(group_iterator_arr[group_iterator_arr.length - 1] += "_intent");
+                        if (iterate_document(group_iterator_arr)) { continue; }
+
+                        //Create an intent
+                        var group_it_arr = group_iterator_arr.slice(0, -1);
+                        iterate_document(group_it_arr).querySelector(".inner_body").insertAdjacentHTML('beforeend', '<div class="teach_intents" id="' + arg[j] + '_intent"><div class="intents_inside"><div class="intent_name">' + arg[j] + '</div></div></div>')
+                    }
+                    else {
+
+                        //Create an group
+                        var group_it_arr = group_iterator_arr.slice(0, -1);
+                        iterate_document(group_it_arr).querySelector(".inner_body").insertAdjacentHTML('afterbegin', '<div class="teach_groups" id="' + arg[j] + '"> <div class="group_inside"><img class="arrow collapse" src="./img/arrow.png"><div class="group_name">' + arg[j] + '</div></div><div class="inner_body"></div></div>')
+                    }
+                }
+            }
+        }
+    }
+
     //#endregion
     //#endregion
 

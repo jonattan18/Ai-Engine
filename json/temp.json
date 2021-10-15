@@ -1,14 +1,1 @@
-{
-    "Greetings_Libre": {
-        "greetings.translator": {
-            "prototype": "",
-            "utterances": "Welcome,Hi,Hello",
-            "answers": "Hello there, I am translator from libre office"
-        },
-        "greetings.detect": {
-            "prototype": "",
-            "utterances": "Detect this language, Language me, Find Language",
-            "answers": "Yea sure, Working on it, Hello find the language, Please wait for me to research"
-        }
-    }
-}
+{"Hello":{}}
