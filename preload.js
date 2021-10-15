@@ -1,7 +1,6 @@
 // All of the Node.js APIs are available in the preload process.
 // It has the same sandbox as a Chrome extension.
 const { contextBridge, ipcRenderer } = require('electron');
-const { conformsTo } = require('lodash');
 const objectScan = require('object-scan');
 
 window.addEventListener('DOMContentLoaded', () => {
@@ -217,8 +216,10 @@ window.addEventListener('DOMContentLoaded', () => {
             }
         }
     }
+
     ipcRenderer.on('received_load_plugins', (event, arg, plugins_file) => {
         var plugins = JSON.parse(arg);
+        clear_plugin_dataset(); //Found in functions section.
         for (i = 0; i < Object.keys(plugins).length; i++) {
             var selected_heading = plugins[Object.keys(plugins)[i]];
             var selected_plugin = Object.keys(selected_heading)[0];
@@ -230,6 +231,7 @@ window.addEventListener('DOMContentLoaded', () => {
             else { element.querySelector("button").innerHTML = "Selected" }
         }
     })
+
     function library_selected(e) {
         e = e || window.event;
         e = e.target || e.srcElement;
@@ -239,6 +241,7 @@ window.addEventListener('DOMContentLoaded', () => {
             }
         }
     }
+
     ipcRenderer.on('received_load_plugins_database', (event, arg) => {
         var plugins = JSON.parse(arg);
         var titles = Object.keys(plugins);
@@ -695,9 +698,18 @@ window.addEventListener('DOMContentLoaded', () => {
     ipcRenderer.on("received_get_plugin_function", (event, plugin_name, file) => {
         file = JSON.parse(file);
         datasets = file["data-set"];
-        group_it_plugin(datasets)
-        add_listeners_teach();
+        functions = file["functions"];
+        clear_plugin_dataset(); //Clear old plugin dataset.
+        group_it_plugin(datasets); //Starts inserting datasets from plugin file.
+        add_listeners_teach(); //Add listeners for all arrow button for expanding and collapsing.
     })
+
+    function clear_plugin_dataset(){
+        var elements = document.querySelectorAll(".plugin_dataset_teach");
+        for(i=0; i<elements.length; i++){
+            elements[i].remove();
+        }
+    }
 
     function group_it_plugin(obj) {
         var tot_group = [];
@@ -722,10 +734,10 @@ window.addEventListener('DOMContentLoaded', () => {
             if (document.querySelector("#" + arg[0])) { return; }
             if (document.querySelector("#" + arg[0] + "_intent")) { return; }
             if (Object.keys(obj[arg[0]])[0] === "prototype") {
-                document.getElementById("teach_command_body").insertAdjacentHTML('beforeend', '<div class="teach_intents" id="' + arg[0] + '_intent"><div class="intents_inside outer_intent_fix"><div class="intent_name">' + arg[0] + '</div><div class="left_title">Plugin</div></div></div>')
+                document.getElementById("teach_command_body").insertAdjacentHTML('beforeend', '<div class="teach_intents plugin_dataset_teach" id="' + arg[0] + '_intent"><div class="intents_inside outer_intent_fix"><div class="intent_name">' + arg[0] + '</div><div class="left_title">Plugin</div></div></div>')
             } else {
                 if (document.getElementById("teach_command_body").querySelector(":scope > #" + arg[0] + "") == null) {
-                    document.getElementById("teach_command_body").insertAdjacentHTML('afterbegin', '<div class="teach_groups" id="' + arg[0] + '"> <div class="group_inside"><img class="arrow collapse" src="./img/arrow.png"><div class="group_name">' + arg[0] + '</div><div class="left_title">[Plugin]</div></div><div class="inner_body"></div></div>')
+                    document.getElementById("teach_command_body").insertAdjacentHTML('afterbegin', '<div class="teach_groups plugin_dataset_teach" id="' + arg[0] + '"> <div class="group_inside"><img class="arrow collapse" src="./img/arrow.png"><div class="group_name">' + arg[0] + '</div><div class="left_title">[Plugin]</div></div><div class="inner_body"></div></div>')
                 }
             }
         }
@@ -746,13 +758,12 @@ window.addEventListener('DOMContentLoaded', () => {
 
                         //Create an intent
                         var group_it_arr = group_iterator_arr.slice(0, -1);
-                        iterate_document(group_it_arr).querySelector(".inner_body").insertAdjacentHTML('beforeend', '<div class="teach_intents" id="' + arg[j] + '_intent"><div class="intents_inside"><div class="intent_name">' + arg[j] + '</div><div class="left_title">[Plugin]</div></div></div>')
+                        iterate_document(group_it_arr).querySelector(".inner_body").insertAdjacentHTML('beforeend', '<div class="teach_intents plugin_dataset_teach" id="' + arg[j] + '_intent"><div class="intents_inside"><div class="intent_name">' + arg[j] + '</div><div class="left_title">[Plugin]</div></div></div>')
                     }
                     else {
-
                         //Create an group
                         var group_it_arr = group_iterator_arr.slice(0, -1);
-                        iterate_document(group_it_arr).querySelector(".inner_body").insertAdjacentHTML('afterbegin', '<div class="teach_groups" id="' + arg[j] + '"> <div class="group_inside"><img class="arrow collapse" src="./img/arrow.png"><div class="group_name">' + arg[j] + '</div><div class="left_title">[Plugin]</div></div><div class="inner_body"></div></div>')
+                        iterate_document(group_it_arr).querySelector(".inner_body").insertAdjacentHTML('afterbegin', '<div class="teach_groups plugin_dataset_teach" id="' + arg[j] + '"> <div class="group_inside"><img class="arrow collapse" src="./img/arrow.png"><div class="group_name">' + arg[j] + '</div><div class="left_title">[Plugin]</div></div><div class="inner_body"></div></div>')
                     }
                 }
             }
