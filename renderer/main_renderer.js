@@ -375,6 +375,14 @@ window.addEventListener('DOMContentLoaded', () => {
     //#endregion
 
     //#region Functions
+    document.getElementById("functions_close").addEventListener('click', () => {
+        document.getElementById("functions_wrapper").style.display = "none";
+    })
+
+    document.getElementById("functions_wrapper").addEventListener('click', () => {
+        document.getElementById("functions_wrapper").style.display = "none";
+    })
+
     document.getElementById("built_in_function").addEventListener('click', () => {
         clear_function_switch_theme();
         hide_all_function_body();

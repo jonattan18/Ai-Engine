@@ -1713,18 +1713,86 @@ transition: 0.2s;
   color: white;
 }
 
+.functions_body_container .functions_button {
+  min-width: 140px;
+  margin-top: 10px;
+  margin-right: 10px;
+  width: auto;
+  border-radius: 7px;
+  height: 45px;
+  border-width: 0px;
+  font-weight: 510;
+  background-color: #3f3f3f;
+  color: white;
+  letter-spacing: 1px;
+}
+
+.functions_body_container .white {
+  background-color: #acacac;
+  color: rgb(10, 10, 10);
+}
+
 .built_in_function_body {
   display: none;
+  position: absolute;
+  margin-top: 150px;
+  margin-left: 50px;
 }
 
 .plugin_function_body {
   display: none;
+  position: absolute;
+  margin-top: 150px;
+  margin-left: 50px;
 }
 
 .library_function_body {
   display: none;
+  position: absolute;
+  margin-top: 150px;
+  margin-left: 50px;
 }
 
 .custom_function_body {
   display: none;
+  position: absolute;
+  margin-top: 150px;
+  margin-left: 50px;
+}
+
+.functions_wrapper {
+  display: none;
+  top: 0%;
+  animation: fadein 0.5s;
+  left: 0%;
+  position: fixed;
+  bottom: -50px;
+  width: 100%;
+  z-index: 999;
+  background-color: #3838386b;
+  transition-duration: 0.5s;
+}
+
+.functions_container {
+  border-radius: 7px !important;
+  background: rgb(255, 255, 255);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.377);
+  width: 800px;
+  height: 500px;
+  position: absolute;
+  top:  50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+}
+
+.functions_container .functions_close {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+}
+
+.functions_container .functions_close:hover {
+  width: 20px;
+  height: 20px;
+  transition: 0.2s;
 }

@@ -220,6 +220,7 @@ window.addEventListener('DOMContentLoaded', () => {
     ipcRenderer.on('received_load_plugins', (event, arg, plugins_file) => {
         var plugins = JSON.parse(arg);
         clear_plugin_dataset(); //Found in functions section.
+        clear_plugin_functions(); //Found in functions section.
         for (i = 0; i < Object.keys(plugins).length; i++) {
             var selected_heading = plugins[Object.keys(plugins)[i]];
             var selected_plugin = Object.keys(selected_heading)[0];
@@ -699,15 +700,37 @@ window.addEventListener('DOMContentLoaded', () => {
         file = JSON.parse(file); //Parses the file.
         datasets = file["data-set"]; //Get datasets from file JSON.
         functions = file["functions"]; //Get functions from file JSON.
+        //Datasets from plugin
         clear_plugin_dataset(); //Clear old plugin dataset.
         group_it_plugin(datasets); //Starts inserting datasets from plugin file.
         add_listeners_teach(); //Add listeners for all arrow button for expanding and collapsing.
+        //Functions from plugin
+        clear_plugin_functions(); //Clear old plugin functions.
+        function_it_plugin(functions); //Starts inserting functions from plugin file.
     })
+
+    function function_it_plugin (functions) {
+        var plugin_body = document.getElementById("plugin_function_body");
+        var style_white = false;
+        for(i=0;i<Object.keys(functions).length;i++)
+        {
+            var myclass = "functions_button"
+            if(style_white){style_white = false; myclass+=" white"}else{style_white = true;}
+            plugin_body.insertAdjacentHTML('beforeend', '<button class="'+myclass+'">'+functions[i]+'</button>')
+        }
+    }
 
     function clear_plugin_dataset() {
         var elements = document.querySelectorAll(".plugin_dataset_teach"); //Selects all elements created by plugins.
         for (i = 0; i < elements.length; i++) {
             elements[i].remove(); //Removes all old plugin intent and groups by class name.
+        }
+    }
+
+    function clear_plugin_functions() {
+        var elements = document.querySelectorAll(".functions_button"); //Selects all elements created by plugins.
+        for (i = 0; i < elements.length; i++) {
+            elements[i].remove(); //Removes all old functions created by plugin.
         }
     }
 
