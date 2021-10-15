@@ -696,18 +696,18 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     ipcRenderer.on("received_get_plugin_function", (event, plugin_name, file) => {
-        file = JSON.parse(file);
-        datasets = file["data-set"];
-        functions = file["functions"];
+        file = JSON.parse(file); //Parses the file.
+        datasets = file["data-set"]; //Get datasets from file JSON.
+        functions = file["functions"]; //Get functions from file JSON.
         clear_plugin_dataset(); //Clear old plugin dataset.
         group_it_plugin(datasets); //Starts inserting datasets from plugin file.
         add_listeners_teach(); //Add listeners for all arrow button for expanding and collapsing.
     })
 
-    function clear_plugin_dataset(){
-        var elements = document.querySelectorAll(".plugin_dataset_teach");
-        for(i=0; i<elements.length; i++){
-            elements[i].remove();
+    function clear_plugin_dataset() {
+        var elements = document.querySelectorAll(".plugin_dataset_teach"); //Selects all elements created by plugins.
+        for (i = 0; i < elements.length; i++) {
+            elements[i].remove(); //Removes all old plugin intent and groups by class name.
         }
     }
 
