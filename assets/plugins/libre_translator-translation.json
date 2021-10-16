@@ -8,15 +8,13 @@
             "parameters": "(Message String)",
             "return": "(Detected Language)",
             "description": "Find the language of given string.",
-            "async": "true",
-            "code": "async function Translate(message){ const res = await fetch('https://libretranslate.de/detect', { method: 'POST', body: JSON.stringify({ q: message, }), headers: { 'Content-Type': 'application/json' } }); json_response = await res.json(); return JSON.parse(JSON.stringify(json_response))[0]['language']; }"
+            "async": "true"
         },
         "Translate": {
             "parameters": "(Message String) [Language to change]",
             "return": "(Translated Language)",
             "description": "Translates the given message string to specified language. Default : English.",
-            "async": "true",
-            "code": "async function Translate(message, detected_language) { const res = await fetch('https://libretranslate.de/translate', { method: 'POST', body: JSON.stringify({ q: message, source: detected_language, target: 'en' }), headers: { 'Content-Type': 'application/json' } }); json_response = await res.json(); return JSON.parse(JSON.stringify(json_response))['translatedText']; }"
+            "async": "true"
         }
     },
     "data-set": {
@@ -34,5 +32,6 @@
                 }
             }
         }
-    }
+    },
+    "code" : "async function Translate(message){ const res = await fetch('https://libretranslate.de/detect', { method: 'POST', body: JSON.stringify({ q: message, }), headers: { 'Content-Type': 'application/json' } }); json_response = await res.json(); return JSON.parse(JSON.stringify(json_response))[0]['language']; }async function Translate(message, detected_language) { const res = await fetch('https://libretranslate.de/translate', { method: 'POST', body: JSON.stringify({ q: message, source: detected_language, target: 'en' }), headers: { 'Content-Type': 'application/json' } }); json_response = await res.json(); return JSON.parse(JSON.stringify(json_response))['translatedText']; }"
 }
