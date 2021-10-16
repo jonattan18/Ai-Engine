@@ -433,7 +433,7 @@ window.addEventListener('DOMContentLoaded', () => {
         document.getElementById("library_function").style.color = "#000000";
         document.getElementById("custom_function").style.color = "#000000";
     }
-
+    
     document.getElementById("built_in_function").click();
     window.electron.load_builtin_functions(); //Load prebuilt functions from ./json/builtin-functions.json.
     //#endregion

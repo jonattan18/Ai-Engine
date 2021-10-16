@@ -711,13 +711,33 @@ window.addEventListener('DOMContentLoaded', () => {
             if(style_white){style_white = false; myclass+=" white"}else{style_white = true;} //Set black-white black-white pattern for element.
             plugin_body.insertAdjacentHTML('beforeend', '<button class="'+myclass+'" data-parameters="'+parameters+'" data-return="'+_return+'" data-description="'+description+'" data-async="'+_async+'">'+functions[i]+'</button>') //Insert the element in html body.
         }
+        add_functions_event_listeners(); //Add event listeners for plugin buttons.
     })
+
+    //Add function listeners.
+    function add_functions_event_listeners() {
+        var elements = document.querySelectorAll(".functions_button");
+        for(i=0;i<elements.length;i++) {
+            elements[i].addEventListener('click', function (event) {
+                var parameters = event.target.getAttribute('data-parameters');
+                var _return = event.target.getAttribute("data-return");
+                var description = event.target.getAttribute('data-description');
+                var _async = event.target.getAttribute('data-async');
+                document.getElementById("functions_parameters").innerHTML = parameters;
+                document.getElementById("functions_return").innerHTML = _return;
+                document.getElementById("functions_description").innerHTML = description;
+                document.getElementById("functions_async").innerHTML = _async;
+                document.getElementById("functions_wrapper").style.display = "block";
+            })
+        }
+    }
 
     //Load functions from all plugin.
     function load_functions_from_plugin(plugin_name, plugin_link) {
         ipcRenderer.send("get_plugin_function", plugin_name, plugin_link);
     }
 
+    //On Receoved get_plugin_function
     ipcRenderer.on("received_get_plugin_function", (event, plugin_name, file) => {
         file = JSON.parse(file); //Parses the file.
         datasets = file["data-set"]; //Get datasets from file JSON.
@@ -745,6 +765,7 @@ window.addEventListener('DOMContentLoaded', () => {
             if(style_white){style_white = false; myclass+=" white"}else{style_white = true;} //Set black-white black-white pattern for element.
             plugin_body.insertAdjacentHTML('beforeend', '<button class="'+myclass+'" data-parameters="'+parameters+'" data-return="'+_return+'" data-description="'+description+'" data-async="'+_async+'">'+functions[i]+'</button>') //Insert the element in html body.
         }
+        add_functions_event_listeners(); //Add event listeners for plugin buttons.
     }
 
     function clear_plugin_dataset() {
