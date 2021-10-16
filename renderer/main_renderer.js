@@ -386,6 +386,9 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById("built_in_function").addEventListener('click', () => {
         clear_function_switch_theme();
         hide_all_function_body();
+        show_all_functions("built_in_function_body");
+        document.getElementById("search_functions_input").value = "";
+        document.getElementById("function_switch_tab").setAttribute("data-selected", "built_in_function_body");
         document.getElementById("built_in_function").style.backgroundColor = "#3d3d3d";
         document.getElementById("built_in_function").style.color = "#ffffff";
         document.getElementById("built_in_function_body").style.display = 'block';
@@ -394,6 +397,9 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById("plugin_function").addEventListener('click', () => {
         clear_function_switch_theme();
         hide_all_function_body();
+        show_all_functions("plugin_function_body");
+        document.getElementById("search_functions_input").value = "";
+        document.getElementById("function_switch_tab").setAttribute("data-selected", "plugin_function_body");
         document.getElementById("plugin_function").style.backgroundColor = "#3d3d3d";
         document.getElementById("plugin_function").style.color = "#ffffff";
         document.getElementById("plugin_function_body").style.display = 'block';
@@ -402,6 +408,9 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById("library_function").addEventListener('click', () => {
         clear_function_switch_theme();
         hide_all_function_body();
+        show_all_functions("library_function_body");
+        document.getElementById("search_functions_input").value = "";
+        document.getElementById("function_switch_tab").setAttribute("data-selected", "library_function_body");
         document.getElementById("library_function").style.backgroundColor = "#3d3d3d";
         document.getElementById("library_function").style.color = "#ffffff";
         document.getElementById("library_function_body").style.display = 'block';
@@ -410,6 +419,9 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById("custom_function").addEventListener('click', () => {
         clear_function_switch_theme();
         hide_all_function_body();
+        show_all_functions("custom_function_body");
+        document.getElementById("search_functions_input").value = "";
+        document.getElementById("function_switch_tab").setAttribute("data-selected", "custom_function_body");
         document.getElementById("custom_function").style.backgroundColor = "#3d3d3d";
         document.getElementById("custom_function").style.color = "#ffffff";
         document.getElementById("custom_function_body").style.display = 'block';
@@ -432,6 +444,28 @@ window.addEventListener('DOMContentLoaded', () => {
         document.getElementById("plugin_function").style.color = "#000000";
         document.getElementById("library_function").style.color = "#000000";
         document.getElementById("custom_function").style.color = "#000000";
+    }
+
+    document.getElementById("search_functions_input").addEventListener('input', () => {
+        var elem_id = document.getElementById("function_switch_tab").getAttribute("data-selected");
+        var user_input = document.getElementById("search_functions_input").value;
+        var functions_button = document.getElementById(elem_id).childNodes;
+        show_all_functions(elem_id);
+        for(i=0; i<functions_button.length; i++)
+        {
+            if(!functions_button[i].innerHTML.toLowerCase().includes(user_input.toLowerCase()))
+            {
+                functions_button[i].style.display = "none";
+            }
+        }
+    })
+
+    function show_all_functions(elem_id) {
+        var elements = document.getElementById(elem_id).childNodes;
+        for(i=0;i<elements.length; i++)
+        { 
+            elements[i].style.display = "inline-block";
+        }
     }
     
     document.getElementById("built_in_function").click();
