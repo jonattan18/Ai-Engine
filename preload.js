@@ -278,7 +278,8 @@ window.addEventListener('DOMContentLoaded', () => {
             var library_version = libraries[Object.keys(libraries)[i]][0];
             var library_link = libraries[Object.keys(libraries)[i]][1];
             document.getElementById("libraries_body").insertAdjacentHTML('beforeend', '<div> <input id="' + library_name + '" type="checkbox">' + library_name + ' v' + library_version + '</div>');
-            if (libraries[Object.keys(libraries)[i]][2]) {
+            if (libraries[Object.keys(libraries)[i]][2] == "true") {
+                console.log(libraries[Object.keys(libraries)[i]][2])
                 document.getElementById(library_name).style.opacity = 0.5;
                 document.getElementById(library_name).checked = true;
                 document.getElementById(library_name).addEventListener('click', (event) => {
