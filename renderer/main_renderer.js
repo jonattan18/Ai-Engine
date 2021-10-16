@@ -405,7 +405,7 @@ window.addEventListener('DOMContentLoaded', () => {
         document.getElementById("plugin_function_body").style.display = 'block';
     })
 
-    document.getElementById("library_function").addEventListener('click', () => {
+   /* document.getElementById("library_function").addEventListener('click', () => {
         clear_function_switch_theme();
         hide_all_function_body();
         show_all_functions("library_function_body");
@@ -415,7 +415,7 @@ window.addEventListener('DOMContentLoaded', () => {
         document.getElementById("library_function").style.color = "#ffffff";
         document.getElementById("library_function_body").style.display = 'block';
     })
-
+    */
     document.getElementById("custom_function").addEventListener('click', () => {
         clear_function_switch_theme();
         hide_all_function_body();
@@ -430,19 +430,19 @@ window.addEventListener('DOMContentLoaded', () => {
     function hide_all_function_body() {
         document.getElementById("built_in_function_body").style.display = 'none';
         document.getElementById("plugin_function_body").style.display = 'none';
-        document.getElementById("library_function_body").style.display = 'none';
+        //document.getElementById("library_function_body").style.display = 'none';
         document.getElementById("custom_function_body").style.display = 'none';
     }
 
     function clear_function_switch_theme () {
         document.getElementById("built_in_function").style.backgroundColor = "#ffffff";
         document.getElementById("plugin_function").style.backgroundColor = "#ffffff";
-        document.getElementById("library_function").style.backgroundColor = "#ffffff";
+        //document.getElementById("library_function").style.backgroundColor = "#ffffff";
         document.getElementById("custom_function").style.backgroundColor = "#ffffff";
 
         document.getElementById("built_in_function").style.color = "#000000";
         document.getElementById("plugin_function").style.color = "#000000";
-        document.getElementById("library_function").style.color = "#000000";
+        //document.getElementById("library_function").style.color = "#000000";
         document.getElementById("custom_function").style.color = "#000000";
     }
 
