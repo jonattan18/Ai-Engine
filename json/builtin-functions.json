@@ -1,0 +1,28 @@
+{
+    "functions": [
+        "Start",
+        "Wake",
+        "Disconnect"
+    ],
+    "data": {
+        "Start": {
+            "parameters": "None",
+            "return": "None",
+            "description": "Starts your Ai.",
+            "async": "false"
+        },
+        "Wake": {
+            "parameters": "None",
+            "return": "None",
+            "description": "Wake your Ai if its in sleep state.",
+            "async": "false"
+        },
+        "Disconnect": {
+            "parameters": "None",
+            "return": "None",
+            "description": "Disconnect the user from the Ai.",
+            "async": "false"
+        }
+    },
+    "code" : "function Start(){return null;}function Wake(){return null;}function Disconnect(){return null;}"
+}

@@ -1,0 +1,8 @@
+{
+    "Compromise" : ["1.0.0", "link", "false"],
+    "Tenser-Flow": ["1.0.0", "link", "true", ["npm i @tensorflow/tfjs"]],
+    "Keyword": ["1.0.0", "link", "false"],
+    "nlp": ["1.0.0", "link", "false"],
+    "sentiment": ["1.0.0", "link", "false"],
+    "sentence-encoder": ["1.0.0", "link", "false"]
+}

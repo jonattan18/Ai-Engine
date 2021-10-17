@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./styles/prototype.css">
+    <link rel="stylesheet" href="./styles/flowy.min.css">
+    <meta http-equiv="Content-Security-Policy" content="img-src 'self' data:; script-src 'self'">
+    <meta http-equiv="X-Content-Security-Policy" content="img-src 'self' data:; script-src 'self'">
+    <title>Prototype Editor</title>
+</head>
+
+<body>
+    <div id="leftcard">
+        <p id="header">Functions</p>
+        <div id="search"><img src="./img/search.svg"><input id="search_blocks" type="text" placeholder="Search blocks">
+        </div>
+        <div id="subnav">
+            <div id="built_in" class="navactive side">Built-In</div>
+            <div id="plugin" class="navdisabled side">Plugin</div>
+            <div id="custom" class="navdisabled side">Custom</div>
+        </div>
+        <div id="blocklist"></div>
+    </div>
+    <div id="canvas" oncontextmenu="return!1">
+    </div>
+</body>
+<script src="./jquery.min.js"></script>
+<script src="./flowy.mod.js"></script>
+<script src="./renderer/prototype_renderer.js"></script>
+<script src="./materialize.min.js"></script>
+</html>
