@@ -1820,3 +1820,38 @@ transition: 0.2s;
   border-radius: 3px;
   padding:3px;
 }
+
+.teach_create_function_custom {
+  text-align: center;
+  border: 0px;
+  line-height: 40px;
+  position: relative;
+  border-radius: 7px;
+  height: 40px;
+  width: 120px;
+  background-color: rgb(56, 56, 56);
+  color: white;
+  transition: 0.5s;
+  top: -70px;
+  margin-left: 220px;
+}
+
+.teach_create_function_custom:hover {
+  background-color: rgb(185, 185, 185);
+  color: black;
+  transition: 0.5s;
+}
+
+@media (max-width:1500px){
+  .teach_create_function_custom{
+    margin-left: 60px;
+  }
+
+}
+
+@media (max-height:750px){
+  .teach_create_function_custom{
+    margin-left: 40px;
+  }
+
+}

@@ -1,5 +1,10 @@
 window.addEventListener('DOMContentLoaded', () => {
 
+    //Prevent Aux Click
+    document.addEventListener('auxclick', (e) => {
+        e.preventDefault();
+    })
+
     //#region Update
     var update_webview = document.getElementById("update_webview")
     var update_reloaded = null;
@@ -385,7 +390,7 @@ window.addEventListener('DOMContentLoaded', () => {
     })
 
     document.getElementById("teach_prototypes").addEventListener('click', () => {
-        window.electron.open_prototype(null,null);
+        window.electron.open_prototype(null, null);
     })
 
     document.getElementById("back_to_teach_functions").addEventListener('click', () => {
@@ -429,17 +434,17 @@ window.addEventListener('DOMContentLoaded', () => {
         document.getElementById("plugin_function_body").style.display = 'block';
     })
 
-   /* document.getElementById("library_function").addEventListener('click', () => {
-        clear_function_switch_theme();
-        hide_all_function_body();
-        show_all_functions("library_function_body");
-        document.getElementById("search_functions_input").value = "";
-        document.getElementById("function_switch_tab").setAttribute("data-selected", "library_function_body");
-        document.getElementById("library_function").style.backgroundColor = "#3d3d3d";
-        document.getElementById("library_function").style.color = "#ffffff";
-        document.getElementById("library_function_body").style.display = 'block';
-    })
-    */
+    /* document.getElementById("library_function").addEventListener('click', () => {
+         clear_function_switch_theme();
+         hide_all_function_body();
+         show_all_functions("library_function_body");
+         document.getElementById("search_functions_input").value = "";
+         document.getElementById("function_switch_tab").setAttribute("data-selected", "library_function_body");
+         document.getElementById("library_function").style.backgroundColor = "#3d3d3d";
+         document.getElementById("library_function").style.color = "#ffffff";
+         document.getElementById("library_function_body").style.display = 'block';
+     })
+     */
     document.getElementById("custom_function").addEventListener('click', () => {
         clear_function_switch_theme();
         hide_all_function_body();
@@ -458,7 +463,7 @@ window.addEventListener('DOMContentLoaded', () => {
         document.getElementById("custom_function_body").style.display = 'none';
     }
 
-    function clear_function_switch_theme () {
+    function clear_function_switch_theme() {
         document.getElementById("built_in_function").style.backgroundColor = "#ffffff";
         document.getElementById("plugin_function").style.backgroundColor = "#ffffff";
         //document.getElementById("library_function").style.backgroundColor = "#ffffff";
@@ -475,23 +480,24 @@ window.addEventListener('DOMContentLoaded', () => {
         var user_input = document.getElementById("search_functions_input").value;
         var functions_button = document.getElementById(elem_id).childNodes;
         show_all_functions(elem_id);
-        for(i=0; i<functions_button.length; i++)
-        {
-            if(!functions_button[i].innerHTML.toLowerCase().includes(user_input.toLowerCase()))
-            {
-                functions_button[i].style.display = "none";
+        try {
+            for (i = 0; i < functions_button.length; i++) {
+                if (!functions_button[i].innerHTML.toLowerCase().includes(user_input.toLowerCase())) {
+                    functions_button[i].style.display = "none";
+                }
             }
-        }
+        } catch (e) { }
     })
 
     function show_all_functions(elem_id) {
         var elements = document.getElementById(elem_id).childNodes;
-        for(i=0;i<elements.length; i++)
-        { 
-            elements[i].style.display = "inline-block";
+        for (i = 0; i < elements.length; i++) {
+            try {
+                elements[i].style.display = "inline-block";
+            } catch (e) { }
         }
     }
-    
+
     document.getElementById("built_in_function").click();
     window.electron.load_builtin_functions(); //Load prebuilt functions from ./json/builtin-functions.json.
     //#endregion
