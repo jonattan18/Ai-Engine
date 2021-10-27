@@ -2,6 +2,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     //Programming Variables
     var tempblock;
+    var total_cards = [];
 
     //Blocks
     var built_in = "";
@@ -10,17 +11,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
     //Create elements
     //Built in
-    create(0, "Translate", "Translates the language to English.")
-    create(0, "Spell Check", "Corrects the spelling mistakes.")
-    create(0, "Wikipedia", "Wikipedia Search")
+    createcard(0, "Translate", "Translates the language to English.")
+    createcard(0, "Spell Check", "Corrects the spelling mistakes.")
+    createcard(0, "Wikipedia", "Wikipedia Search")
     //Plugin
-    create(1, "DDG", "Duck Duck Go Search Engine")
-    create(1, "Spotify", "Searches music for you.")
-    create(1, "Games", "Will search game details for you.")
+    createcard(1, "DDG", "Duck Duck Go Search Engine")
+    createcard(1, "Spotify", "Searches music for you.")
+    createcard(1, "Games", "Will search game details for you.")
     //Custom
-    create(2, "Random Number", "Translates the language to English.")
-    create(2, "Order Food", "Will order foods for you.")
-    create(2, "Send Notification", "Will send notifications")
+    createcard(2, "Random Number", "Translates the language to English.")
+    createcard(2, "Order Food", "Will order foods for you.")
+    createcard(2, "Send Notification", "Will send notifications")
+
+    //Create card with array configuration
+    function createcard(type,name,description)
+    {
+        total_cards.push(name);
+        create(type,name,description);
+    }
 
     //Creates blocks with types
     function create(type, name, description, icon) {
