@@ -24,10 +24,9 @@ document.addEventListener("DOMContentLoaded", function () {
     createcard(2, "Send Notification", "Will send notifications")
 
     //Create card with array configuration
-    function createcard(type,name,description)
-    {
+    function createcard(type, name, description) {
         total_cards.push(name);
-        create(type,name,description);
+        create(type, name, description);
     }
 
     //Creates blocks with types
@@ -135,17 +134,40 @@ document.addEventListener("DOMContentLoaded", function () {
 
     var import_json = { "html": "\n    <div class=\"blockelem noselect block\" id=\"Translate\" style=\"left: 358px; top: 115.4px;\"> <input type=\"hidden\" name=\"blockelemtype\" class=\"blockelemtype\">   <input type=\"hidden\" name=\"blockid\" class=\"blockid\" value=\"0\"><div class=\"blockyleft\"><img src=\"./img/eyeblue.svg\"><p class=\"blockyname\">Translate</p></div><div class=\"blockydiv\"></div><div class=\"blockyinfo\">Translates the language to English.</div></div><div class=\"blockelem noselect block\" id=\"Translate\" style=\"left: 0px; top: 310.4px;\"> <input type=\"hidden\" name=\"blockelemtype\" class=\"blockelemtype\">   <input type=\"hidden\" name=\"blockid\" class=\"blockid\" value=\"1\"><div class=\"blockyleft\"><img src=\"./img/eyeblue.svg\"><p class=\"blockyname\">Translate</p></div><div class=\"blockydiv\"></div><div class=\"blockyinfo\">Translates the language to English.</div></div><div class=\"arrowblock\" style=\"left: 154px; top: 230.4px;\"><input type=\"hidden\" class=\"arrowid\" value=\"1\"><svg preserveAspectRatio=\"none\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M343 0L343 40L5 40L5 80\" stroke=\"#C5CCD0\" stroke-width=\"2px\"></path><path d=\"M0 75H10L5 80L0 75Z\" fill=\"#C5CCD0\"></path></svg></div><div class=\"blockelem noselect block\" id=\"Spell Check\" style=\"left: 338px; top: 310.4px;\"> <input type=\"hidden\" name=\"blockelemtype\" class=\"blockelemtype\">   <input type=\"hidden\" name=\"blockid\" class=\"blockid\" value=\"2\"><div class=\"blockyleft\"><img src=\"./img/eyeblue.svg\"><p class=\"blockyname\">Spell Check</p></div><div class=\"blockydiv\"></div><div class=\"blockyinfo\">Corrects the spelling mistakes.</div><div class=\"indicator invisible\" style=\"left: 154px; top: 115px;\"></div></div><div class=\"arrowblock\" style=\"left: 477px; top: 230.4px;\"><input type=\"hidden\" class=\"arrowid\" value=\"2\"><svg preserveAspectRatio=\"none\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M20 0L20 40L20 40L20 80\" stroke=\"#C5CCD0\" stroke-width=\"2px\"></path><path d=\"M15 75H25L20 80L15 75Z\" fill=\"#C5CCD0\"></path></svg></div><div class=\"blockelem noselect block\" id=\"Spell Check\" style=\"left: 676px; top: 310.4px;\"> <input type=\"hidden\" name=\"blockelemtype\" class=\"blockelemtype\">   <input type=\"hidden\" name=\"blockid\" class=\"blockid\" value=\"3\"><div class=\"blockyleft\"><img src=\"./img/eyeblue.svg\"><p class=\"blockyname\">Spell Check</p></div><div class=\"blockydiv\"></div><div class=\"blockyinfo\">Corrects the spelling mistakes.</div></div><div class=\"arrowblock\" style=\"left: 477px; top: 230.4px;\"><input type=\"hidden\" class=\"arrowid\" value=\"3\"><svg preserveAspectRatio=\"none\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M20 0L20 40L358 40L358 80\" stroke=\"#C5CCD0\" stroke-width=\"2px\"></path><path d=\"M353 75H363L358 80L353 75Z\" fill=\"#C5CCD0\"></path></svg></div><div class=\"blockelem noselect block\" id=\"Translate\" style=\"left: 338px; top: 505.4px;\"> <input type=\"hidden\" name=\"blockelemtype\" class=\"blockelemtype\">   <input type=\"hidden\" name=\"blockid\" class=\"blockid\" value=\"4\"><div class=\"blockyleft\"><img src=\"./img/eyeblue.svg\"><p class=\"blockyname\">Translate</p></div><div class=\"blockydiv\"></div><div class=\"blockyinfo\">Translates the language to English.</div></div><div class=\"arrowblock\" style=\"left: 477px; top: 425.4px;\"><input type=\"hidden\" class=\"arrowid\" value=\"4\"><svg preserveAspectRatio=\"none\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M20 0L20 40L20 40L20 80\" stroke=\"#C5CCD0\" stroke-width=\"2px\"></path><path d=\"M15 75H25L20 80L15 75Z\" fill=\"#C5CCD0\"></path></svg></div>", "blockarr": [{ "childwidth": 994, "parent": -1, "id": 0, "x": 497, "y": 172.90000915527344, "width": 318, "height": 115 }, { "childwidth": 0, "parent": 0, "id": 1, "x": 159, "y": 367.8999938964844, "width": 318, "height": 115 }, { "childwidth": 318, "parent": 0, "id": 2, "x": 497, "y": 367.8999938964844, "width": 318, "height": 115 }, { "childwidth": 0, "parent": 0, "id": 3, "x": 835, "y": 367.8999938964844, "width": 318, "height": 115 }, { "childwidth": 0, "parent": 2, "id": 4, "x": 497, "y": 562.9000244140625, "width": 318, "height": 115 }], "blocks": [{ "id": 0, "parent": -1, "data": [{ "name": "blockelemtype", "value": "" }, { "name": "blockid", "value": "0" }], "attr": [{ "class": "blockelem noselect block" }, { "id": "Translate" }, { "style": "left: 358px; top: 115.4px;" }] }, { "id": 1, "parent": 0, "data": [{ "name": "blockelemtype", "value": "" }, { "name": "blockid", "value": "1" }], "attr": [{ "class": "blockelem noselect block" }, { "id": "Translate" }, { "style": "left: 0px; top: 310.4px;" }] }, { "id": 2, "parent": 0, "data": [{ "name": "blockelemtype", "value": "" }, { "name": "blockid", "value": "2" }], "attr": [{ "class": "blockelem noselect block" }, { "id": "Spell Check" }, { "style": "left: 338px; top: 310.4px;" }] }, { "id": 3, "parent": 0, "data": [{ "name": "blockelemtype", "value": "" }, { "name": "blockid", "value": "3" }], "attr": [{ "class": "blockelem noselect block" }, { "id": "Spell Check" }, { "style": "left: 676px; top: 310.4px;" }] }, { "id": 4, "parent": 2, "data": [{ "name": "blockelemtype", "value": "" }, { "name": "blockid", "value": "4" }], "attr": [{ "class": "blockelem noselect block" }, { "id": "Translate" }, { "style": "left: 338px; top: 505.4px;" }] }] }
     flowy.import(import_json)
-    
-    //Looping to warn deleted plugin
-    current_blocks = flowy.output()["blocks"];
-    for(i=0;i<current_blocks.length;i++)
-    {
-        if(!total_cards.includes(current_blocks[i]["attr"][1]["id"])){
-            var card_id = current_blocks[i]["id"]
-            document.querySelector('input[value="'+card_id+'"]').parentElement.style.backgroundColor = "#fd6b6b"
-            document.querySelector('input[value="'+card_id+'"]').parentElement.querySelector('p.blockyname').style.color = "#ffffff"
-            document.querySelector('input[value="'+card_id+'"]').parentElement.querySelector('div.blockyinfo').style.color = "#ffffff"
-        }
 
+    //Check for deleted function.
+    deleted_functions();
+
+    //Functions to check deleted functions to remove cards.
+    function deleted_functions() {
+        //Looping to warn deleted plugin
+        current_blocks = flowy.output()["blocks"];
+        for (i = 0; i < current_blocks.length; i++) {
+            if (!total_cards.includes(current_blocks[i]["attr"][1]["id"])) {
+                var card_id = current_blocks[i]["id"]
+                document.querySelector('input[value="' + card_id + '"]').parentElement.style.backgroundColor = "#fd6b6b"
+                document.querySelector('input[value="' + card_id + '"]').parentElement.querySelector('p.blockyname').style.color = "#ffffff"
+                document.querySelector('input[value="' + card_id + '"]').parentElement.querySelector('div.blockyinfo').style.color = "#ffffff"
+            }
+        }
+        document.getElementById("show_card_warning_wrapper").style.display = "block";
     }
+
+    //Adding button event listeners for warning wrapper for yes button.
+    document.getElementById("show_card_warning_yes").addEventListener('click' , () => {
+        current_blocks = flowy.output()["blocks"];
+        for (i = 0; i < current_blocks.length; i++) {
+            if (!total_cards.includes(current_blocks[i]["attr"][1]["id"])) {
+                var card_id = current_blocks[i]["id"]
+                flowy.deleteBlock(card_id)
+            }
+        }
+        document.getElementById("show_card_warning_wrapper").style.display = "none";
+    })
+
+    //Adding button event listeners for warning wrapper for no button.
+    document.getElementById("show_card_warning_no").addEventListener('click' , () => {
+        document.getElementById("show_card_warning_wrapper").style.display = "none";
+    })
+
 });

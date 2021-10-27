@@ -477,3 +477,91 @@ body, html {
     background: #555; 
   }
 
+  .show_card_warning_wrapper {
+    display: none;
+    top: 0%;
+    animation: fadein 0.5s;
+    left: 0%;
+    position: fixed;
+    bottom: 0%;
+    width: 100%;
+    background-color: #3838386b;
+    transition-duration: 0.5s;
+    z-index: 999;
+}
+
+.show_card_warning_container {
+    border-radius: 7px;
+    background: rgb(255, 255, 255);
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.377);
+    width: 400px;
+    height: 180px;
+    position: absolute;
+    top:  50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+}
+
+.show_card_warning_title {
+    text-align: center;
+    color: gray;
+}
+
+.show_card_warning_message {
+    margin-top: 10px;
+    margin-left: 20px;
+    color: gray;
+}
+
+.show_card_warning_yes {
+    position: absolute;
+    margin-left: 28%;
+    margin-top: 10px;
+    background-color: #0276FF;
+    border-radius: 8px;
+    border: none;
+    box-shadow: rgba(255, 255, 255, 0.26) 0 1px 2px inset;
+    color: #fff;
+    font-size: 100%;
+    line-height: 1.15;
+    padding: 10px 21px;
+    text-align: center;
+    cursor: pointer;
+    animation: fadein 2s;
+    transition: color .13s ease-in-out,background .13s ease-in-out,opacity .13s ease-in-out,box-shadow .13s ease-in-out;
+  }
+  
+  .show_card_warning_yes:active {
+    background-color: #006AE8;
+  }
+  
+  .show_card_warning_yes:hover {
+    background-color: #1C84FF;
+  }
+  
+  .show_card_warning_no {
+    position: absolute;
+    margin-left: 50%;
+    margin-top: 10px;
+    background: rgb(187, 187, 187);
+    border-radius: 8px;
+    border: none;
+    box-shadow: rgba(255, 255, 255, 0.26) 0 1px 2px inset;
+    color: gray;
+    font-size: 100%;
+    line-height: 1.15;
+    padding: 10px 21px;
+    text-align: center;
+    cursor: pointer;
+    animation: fadein 2s;
+    transition: color .13s ease-in-out,background .13s ease-in-out,opacity .13s ease-in-out,box-shadow .13s ease-in-out;
+  }
+  
+  .show_card_warning_no:active {
+    background-color: rgb(230, 230, 230);
+  }
+  
+  .show_card_warning_no:hover {
+    background-color: rgb(230, 230, 230);
+  }
+
