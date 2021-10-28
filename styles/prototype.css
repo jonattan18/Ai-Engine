@@ -565,3 +565,27 @@ body, html {
     background-color: rgb(230, 230, 230);
   }
 
+  .delete_warning_button {
+      display: none;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      font-weight: 500;
+      font-size: 18px;
+      align-items: center;
+      color: #393C44;
+      position: fixed;
+      width: 320px;
+      height: 50px;
+      margin-top: -20px;
+      background-color: #ffffff;
+      border-color: black;
+      border-width: 1.5px;
+      border-radius: 7px;
+      box-shadow: 0 3px 10px rgb(0 0 0 / 0.2);
+      transition: 0.5s;
+  }
+
+  .delete_warning_button:hover {
+      transition: 0.5s;
+      box-shadow: none;
+  }
+

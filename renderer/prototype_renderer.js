@@ -151,6 +151,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
         document.getElementById("show_card_warning_wrapper").style.display = "block";
+        document.getElementById("delete_warning_button").style.display = "block";
     }
 
     //Adding button event listeners for warning wrapper for yes button.
@@ -163,11 +164,17 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
         document.getElementById("show_card_warning_wrapper").style.display = "none";
+        document.getElementById("delete_warning_button").style.display = "none";
     })
 
     //Adding button event listeners for warning wrapper for no button.
     document.getElementById("show_card_warning_no").addEventListener('click' , () => {
         document.getElementById("show_card_warning_wrapper").style.display = "none";
+    })
+
+    //Adding button even listeners for delete_warning_button.
+    document.getElementById("delete_warning_button").addEventListener('click' , () => {
+        document.getElementById("show_card_warning_wrapper").style.display = "block";
     })
 
 });
