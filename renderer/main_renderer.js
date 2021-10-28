@@ -501,6 +501,17 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById("built_in_function").click();
     window.electron.load_builtin_functions(); //Load prebuilt functions from ./json/builtin-functions.json.
     //#endregion
+
+    //#region Monoco Editor
+    require.config({ paths: { vs: './node_modules/monaco-editor/min/vs' } });
+	require(['vs/editor/editor.main'], function () {
+		const editor = monaco.editor.create(document.getElementById('monoco-editor_container'), {
+			value: ['function your_function_name() {', '\tconsole.log("Hello world!");', '}'].join('\n'),
+			language: 'javascript'
+		});
+	});
+    //#endregion
+
 })
 
 function generateName() {

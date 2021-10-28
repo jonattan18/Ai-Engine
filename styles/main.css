@@ -1855,3 +1855,56 @@ transition: 0.2s;
   }
 
 }
+
+.monoco-editor_container {
+  position:fixed;
+  margin-top: 30px;
+  margin-left: 0px;
+  width: 800px;
+  height: calc(100% - 70px);
+  cursor:text;
+}
+
+.monoco_wrapper {
+  top: 0%;
+  animation: fadein 0.5s;
+  left: 0%;
+  position: fixed;
+  bottom: -50px;
+  width: 100%;
+  z-index: 999;
+  background-color: #3838386b;
+  transition-duration: 0.5s;
+}
+
+.monoco_container {
+  border-radius: 7px !important;
+  background: rgb(255, 255, 255);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.377);
+  width: 800px;
+  height: 500px;
+  position: absolute;
+  top:  50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+}
+
+.monoco_container .monoco_close {
+  width: 15px;
+  height: 15px;
+  position: absolute;
+  right: 15px;
+  top: 15px;
+}
+
+.monoco_container .monoco_close:hover {
+  width: 18px;
+  height: 18px;
+  transition: 0.2s;
+}
+
+.monoco-title {
+  position: absolute;
+  margin-top: 15px;
+  margin-left: 20px;
+}
