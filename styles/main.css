@@ -1866,6 +1866,7 @@ transition: 0.2s;
 }
 
 .monoco_wrapper {
+  display: none;
   top: 0%;
   animation: fadein 0.5s;
   left: 0%;
