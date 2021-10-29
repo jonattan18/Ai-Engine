@@ -1861,7 +1861,7 @@ transition: 0.2s;
   margin-top: 30px;
   margin-left: 0px;
   width: 800px;
-  height: calc(100% - 70px);
+  height: calc(100% - 110px);
   cursor:text;
 }
 
@@ -1883,7 +1883,7 @@ transition: 0.2s;
   background: rgb(255, 255, 255);
   box-shadow: 0 0 6px rgba(0, 0, 0, 0.377);
   width: 800px;
-  height: 500px;
+  height: 540px;
   position: absolute;
   top:  50%;
   left: 50%;
@@ -1908,4 +1908,23 @@ transition: 0.2s;
   position: absolute;
   margin-top: 15px;
   margin-left: 20px;
+}
+
+.monoco-editor_save {
+  position: absolute;
+  bottom: 10px;
+  right: 15px;
+  border-radius: 7px;
+  height: 40px;
+  width: 100px;
+  border-width: 0px;
+  background-color: rgb(56, 56, 56);
+  color: white;
+  transition: 0.5s;
+}
+
+.monoco-editor_save:hover {
+  background-color: rgb(185, 185, 185);
+  color: black;
+  transition: 0.5s;
 }

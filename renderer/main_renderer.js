@@ -503,11 +503,12 @@ window.addEventListener('DOMContentLoaded', () => {
     //#endregion
 
     //#region Monoco Editor
+    var monoco_editor;
     document.getElementById("teach_create_function_custom").addEventListener('click', () => {
         document.getElementById("monoco_wrapper").style.display = 'block';
         require.config({ paths: { vs: './node_modules/monaco-editor/min/vs' } }); //Monoco Initialization
         require(['vs/editor/editor.main'], function () {
-            const editor = monaco.editor.create(document.getElementById('monoco-editor_container'), {
+            monoco_editor = monaco.editor.create(document.getElementById('monoco-editor_container'), {
                 value: ['function your_function_name() {', '\tconsole.log("Hello world!");', '}'].join('\n'),
                 language: 'javascript'
             });
