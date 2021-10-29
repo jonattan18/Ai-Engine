@@ -505,7 +505,7 @@ window.addEventListener('DOMContentLoaded', () => {
     //#region Monoco Editor
     document.getElementById("teach_create_function_custom").addEventListener('click', () => {
         document.getElementById("monoco_wrapper").style.display = 'block';
-        require.config({ paths: { vs: './node_modules/monaco-editor/min/vs' } });
+        require.config({ paths: { vs: './node_modules/monaco-editor/min/vs' } }); //Monoco Initialization
         require(['vs/editor/editor.main'], function () {
             const editor = monaco.editor.create(document.getElementById('monoco-editor_container'), {
                 value: ['function your_function_name() {', '\tconsole.log("Hello world!");', '}'].join('\n'),
@@ -516,6 +516,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById("monoco_close").addEventListener('click' , () => {
         document.getElementById("monoco_wrapper").style.display = 'none';
+        document.getElementById("monoco-editor_container").innerHTML = '';
     })
     //#endregion
 
