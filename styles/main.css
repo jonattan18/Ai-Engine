@@ -1945,9 +1945,37 @@ transition: 0.2s;
   font-weight: 550;
 }
 
+.monoco-function_details label {
+  padding-left: 10px;
+  padding-top: 10px;
+  float: left;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 10px;
+  margin-left: 30px;
+  width: 40% !important;
+}
+
+.monoco-function_details select {
+  padding-left: 10px;
+  float: left;
+  font-size: 16px;
+  background-color: #ededed;
+  border-radius: 7px;
+  border-width: 0px;
+  height: 40px;
+  width: 15%;
+  margin-top: 10px;
+  margin-left: -250px !important;
+  color: #383838;
+  transition-duration: 0.5s;
+  font-weight: 550;
+}
+
 .monoco-function_details textarea {
   resize: none;
   padding-left: 10px;
+  padding-top: 10px;
   float: left;
   font-size: 16px;
   background-color: #ededed;
