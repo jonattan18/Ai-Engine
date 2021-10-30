@@ -671,6 +671,20 @@ function createWindow() {
     var functions_data = file["data"];
     event.reply("received_load_builtin_functions", file, functions_data);
   })
+
+  ipcMain.on("create_custom_function", (event, name, async, returns, parameters, description, code) => {
+    var file = fs.readFileSync(path_for_save).toString();
+    file = JSON.parse(file);
+    if(file["custom_functions"] == null||undefined){
+      file["custom_functions"] = {};
+      file["custom_functions"][name] = {"parameters" : parameters, "return" : returns, "description" : description, "async" : async, "code" : code}
+      fs.writeFileSync(path_for_save, JSON.stringify(file));
+    }
+    else{
+      file["custom_functions"][name] = {"parameters" : parameters, "return" : returns, "description" : description, "async" : async, "code" : code}
+      fs.writeFileSync(path_for_save, JSON.stringify(file));
+    }
+  })
   //#endregion
   //#endregion
 

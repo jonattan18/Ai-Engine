@@ -513,12 +513,8 @@ window.addEventListener('DOMContentLoaded', () => {
         document.getElementById("monoco-editor_container").innerHTML = '';
         document.getElementById("monoco-editor_code").style.display = 'none';
         document.getElementById("monoco-function_details").style.display = 'block';
+        monoco_editor_clear_values();
         monoco_editor = null;
-    })
-
-    document.getElementById("monoco-editor_save").addEventListener('click', () => {
-        document.getElementById("monoco-editor_container").innerHTML = '';
-        document.getElementById("monoco_wrapper").style.display = 'none';
     })
 
     document.getElementById("monoco-editor_next").addEventListener('click', () => {
@@ -550,9 +546,24 @@ window.addEventListener('DOMContentLoaded', () => {
         var function_description = document.getElementById("monoco-function_description").value;
         var function_parameters = document.getElementById("monoco-function_parameters").value;
         var function_returns = document.getElementById("monoco-function_returns").value;
+        var function_async = document.getElementById("monoco-function_async").value;
         var encoded_editor_value = window.btoa(editor_value);
-        window.electron.create_custom_function(function_name,"",function_returns,function_parameters,function_description, encoded_editor_value);
+        window.electron.create_custom_function("custom_"+function_name,function_async,function_returns,function_parameters,function_description, encoded_editor_value);
+        document.getElementById("monoco_wrapper").style.display = 'none';
+        document.getElementById("monoco-editor_container").innerHTML = '';
+        document.getElementById("monoco-editor_code").style.display = 'none';
+        document.getElementById("monoco-function_details").style.display = 'block';
+        monoco_editor = null;
+        monoco_editor_clear_values();
     })
+
+    function monoco_editor_clear_values(){
+        document.getElementById("monoco-function_name").value = "";
+        document.getElementById("monoco-function_description").value = "";
+        document.getElementById("monoco-function_parameters").value = "";
+        document.getElementById("monoco-function_returns").value = "";
+        document.getElementById("monoco-function_async").selectedIndex = 0;
+    }
 
     //#endregion
 
