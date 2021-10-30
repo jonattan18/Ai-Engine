@@ -1937,7 +1937,25 @@ transition: 0.2s;
   border-radius: 7px;
   border-width: 0px;
   height: 40px;
-  width: 50%;
+  width: 61%;
+  margin-top: 10px;
+  margin-left: 30px;
+  color: #383838;
+  transition-duration: 0.5s;
+  font-weight: 550;
+}
+
+.monoco-function_details textarea {
+  resize: none;
+  padding-left: 10px;
+  float: left;
+  font-size: 16px;
+  background-color: #ededed;
+  border-radius: 7px;
+  border-width: 0px;
+  height: 90px;
+  width: 61%;
+  margin-top: 10px;
   margin-left: 30px;
   color: #383838;
   transition-duration: 0.5s;
@@ -1963,6 +1981,7 @@ transition: 0.2s;
 
 .monoco-function_name {
   margin-left: 5px !important;
+  width: 50% !important;
 }
 
 .function-details_description {

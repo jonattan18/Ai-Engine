@@ -518,6 +518,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById("monoco-editor_save").addEventListener('click', () => {
         document.getElementById("monoco-editor_container").innerHTML = '';
+        document.getElementById("monoco_wrapper").style.display = 'none';
     })
 
     document.getElementById("monoco-editor_next").addEventListener('click', () => {
