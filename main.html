@@ -4,13 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="./styles/main.css">
-    <meta http-equiv="Content-Security-Policy" content="img-src 'self' data:; default-src 'none'; script-src file: 'sha256-AcqnkP3xWRYJaQ27hijK3b831+qsxvzEoSYt6PfGrRE='; style-src 'unsafe-inline' file:; font-src file:">
-    <meta http-equiv="X-Content-Security-Policy" content="img-src 'self' data:; default-src 'none'; script-src file: 'sha256-AcqnkP3xWRYJaQ27hijK3b831+qsxvzEoSYt6PfGrRE='; style-src 'unsafe-inline' file:; font-src file:">
-    <link
-			rel="stylesheet"
-			data-name="vs/editor/editor.main"
-			href="./node_modules/monaco-editor/min/vs/editor/editor.main.css"
-		/>
+    <meta http-equiv="Content-Security-Policy"
+        content="img-src 'self' data:; default-src 'none'; script-src file: 'sha256-AcqnkP3xWRYJaQ27hijK3b831+qsxvzEoSYt6PfGrRE='; style-src 'unsafe-inline' file:; font-src file:">
+    <meta http-equiv="X-Content-Security-Policy"
+        content="img-src 'self' data:; default-src 'none'; script-src file: 'sha256-AcqnkP3xWRYJaQ27hijK3b831+qsxvzEoSYt6PfGrRE='; style-src 'unsafe-inline' file:; font-src file:">
+    <link rel="stylesheet" data-name="vs/editor/editor.main"
+        href="./node_modules/monaco-editor/min/vs/editor/editor.main.css" />
     <title>Bot Creator</title>
 </head>
 
@@ -273,18 +272,19 @@
             <div id="functions_body_container" class="functions_body_container">
                 <div class="search_function" id="search_functions"><input class="search_function_input"
                         id="search_functions_input" placeholder="Search Functions" value=""></div>
-                        <div class="function_switch_tab" id="function_switch_tab">
-                            <button id="built_in_function" class="built_in_function">Built-In</button>
-                            <button id="plugin_function" class="plugin_function">Plugin</button>
-                            <!--<button id="library_function" class="library_function">Library</button>-->
-                            <button id="custom_function" class="custom_function">Custom</button>
-                        </div>
-                        <div id="built_in_function_body" class="built_in_function_body"></div>
-                        <div id="plugin_function_body" class="plugin_function_body"></div>
-                        <!--<div id="library_function_body" class="library_function_body"></div> -->
-                        <div id="custom_function_body" class="custom_function_body">
-                            <button id="teach_create_function_custom" class="teach_create_function_custom">Create Intent</button>
-                        </div>
+                <div class="function_switch_tab" id="function_switch_tab">
+                    <button id="built_in_function" class="built_in_function">Built-In</button>
+                    <button id="plugin_function" class="plugin_function">Plugin</button>
+                    <!--<button id="library_function" class="library_function">Library</button>-->
+                    <button id="custom_function" class="custom_function">Custom</button>
+                </div>
+                <div id="built_in_function_body" class="built_in_function_body"></div>
+                <div id="plugin_function_body" class="plugin_function_body"></div>
+                <!--<div id="library_function_body" class="library_function_body"></div> -->
+                <div id="custom_function_body" class="custom_function_body">
+                    <button id="teach_create_function_custom" class="teach_create_function_custom">Create
+                        Intent</button>
+                </div>
                 <div class="functions_body" id="functions_body">
                     <button class="next_page_teach" id="back_to_teach_functions">Back</button>
                 </div>
@@ -297,7 +297,8 @@
 
     <div id="functions_wrapper" class="functions_wrapper">
         <div id="functions_container" class="functions_container">
-            <div class="description title">Description : </div><sup>&nbsp;</sup><span id="functions_description" class="code_box_description"></span><br><br>
+            <div class="description title">Description : </div><sup>&nbsp;</sup><span id="functions_description"
+                class="code_box_description"></span><br><br>
             <span class="title">Parameters : </span><span id="functions_parameters" class="code_box"></span><br><br>
             <span class="title">Returns : </span><span id="functions_return" class="code_box"></span><br><br>
             <span class="title">Async : </span><span id="functions_async" class="code_box"></span><br><br>
@@ -390,8 +391,19 @@
     <div id="monoco_wrapper" class="monoco_wrapper">
         <div id="monoco_container" class="monoco_container">
             <h3 class="monoco-title">Code Editor</h3><br>
-            <div id="monoco-editor_container" class="monoco-editor_container"></div>
-            <button class="monoco-editor_save" id="monoco-editor_save">Save</button>
+            <div id="monoco-function_details" class="monoco-function_details"><br><br>
+                <p class="function-details_description">Fill out functions details before typing code for program to
+                    recognize.</p>
+                <input id="monoco-function_prefix" class="monoco-function_prefix" type="text" placeholder="custom_"
+                    readonly />
+                <input id="monoco-function_name" class="monoco-function_name" type="text" placeholder="Function Name" />
+                <button class="monoco-editor_next" id="monoco-editor_next">Next</button>
+            </div>
+            <div id="monoco-editor_code" class="monoco-editor_code">
+                <div id="monoco-editor_container" class="monoco-editor_container"></div>
+                <button class="monoco-editor_back" id="monoco-editor_back">Back</button>
+                <button class="monoco-editor_save" id="monoco-editor_save">Save</button>
+            </div>
             <img id="monoco_close" class="monoco_close" src="img/cancel.png" width="18px" height="17px">
         </div>
     </div>

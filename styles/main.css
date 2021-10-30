@@ -1928,3 +1928,85 @@ transition: 0.2s;
   color: black;
   transition: 0.5s;
 }
+
+.monoco-function_details input {
+  padding-left: 10px;
+  float: left;
+  font-size: 16px;
+  background-color: #ededed;
+  border-radius: 7px;
+  border-width: 0px;
+  height: 40px;
+  width: 50%;
+  margin-left: 30px;
+  color: #383838;
+  transition-duration: 0.5s;
+  font-weight: 550;
+}
+
+.monoco-function_details input:focus {
+  caret-color: #000000;
+  outline-color: black;
+  color: #030303;
+  font-weight: 550;
+}
+
+.monoco-function_details input:hover{
+  background-color: #e7e7e7;
+  transition-duration: 0.5s;
+}
+
+.monoco-function_prefix {
+  height: 40px !important;
+  width: 70px !important;
+}
+
+.monoco-function_name {
+  margin-left: 5px !important;
+}
+
+.function-details_description {
+  margin-left: 30px;
+}
+
+.monoco-editor_next {
+  position: absolute;
+  bottom: 10px;
+  right: 15px;
+  border-radius: 7px;
+  height: 40px;
+  width: 100px;
+  border-width: 0px;
+  background-color: rgb(56, 56, 56);
+  color: white;
+  transition: 0.5s;
+}
+
+.monoco-editor_next:hover {
+  background-color: rgb(185, 185, 185);
+  color: black;
+  transition: 0.5s;
+}
+
+.monoco-editor_code {
+  display: none;
+}
+
+.monoco-editor_back {
+  position: absolute;
+  bottom: 10px;
+  right: 125px;
+  border-radius: 7px;
+  height: 40px;
+  width: 100px;
+  border-width: 0px;
+  background-color: rgb(56, 56, 56);
+  color: white;
+  transition: 0.5s;
+}
+
+.monoco-editor_back:hover {
+  background-color: rgb(185, 185, 185);
+  color: black;
+  transition: 0.5s;
+}

@@ -506,19 +506,40 @@ window.addEventListener('DOMContentLoaded', () => {
     var monoco_editor;
     document.getElementById("teach_create_function_custom").addEventListener('click', () => {
         document.getElementById("monoco_wrapper").style.display = 'block';
-        require.config({ paths: { vs: './node_modules/monaco-editor/min/vs' } }); //Monoco Initialization
-        require(['vs/editor/editor.main'], function () {
-            monoco_editor = monaco.editor.create(document.getElementById('monoco-editor_container'), {
-                value: ['function your_function_name() {', '\tconsole.log("Hello world!");', '}'].join('\n'),
-                language: 'javascript'
-            });
-        });
     })
 
-    document.getElementById("monoco_close").addEventListener('click' , () => {
+    document.getElementById("monoco_close").addEventListener('click', () => {
         document.getElementById("monoco_wrapper").style.display = 'none';
         document.getElementById("monoco-editor_container").innerHTML = '';
+        document.getElementById("monoco-editor_code").style.display = 'none';
+        document.getElementById("monoco-function_details").style.display = 'block';
+        monoco_editor = null;
     })
+
+    document.getElementById("monoco-editor_save").addEventListener('click', () => {
+        document.getElementById("monoco-editor_container").innerHTML = '';
+    })
+
+    document.getElementById("monoco-editor_next").addEventListener('click', () => {
+        document.getElementById("monoco-function_details").style.display = 'none';
+        document.getElementById("monoco-editor_code").style.display = 'block';
+
+        if (monoco_editor == null) {
+            require.config({ paths: { vs: './node_modules/monaco-editor/min/vs' } }); //Monoco Initialization
+            require(['vs/editor/editor.main'], function () {
+                monoco_editor = monaco.editor.create(document.getElementById('monoco-editor_container'), {
+                    value: ['function your_function_name() {', '\tconsole.log("Hello world!");', '}'].join('\n'),
+                    language: 'javascript'
+                });
+            });
+        }
+    })
+
+    document.getElementById("monoco-editor_back").addEventListener('click', () => {
+        document.getElementById("monoco-editor_code").style.display = 'none';
+        document.getElementById("monoco-function_details").style.display = 'block';
+    })
+
     //#endregion
 
 })
