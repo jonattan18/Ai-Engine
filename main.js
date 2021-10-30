@@ -479,13 +479,22 @@ function createWindow() {
   })
 
   function load_teach(event) {
-    var file = fs.readFileSync("./json/temp.json").toString();
-    event.reply("received_load_teach", file);
+    var file = fs.readFileSync(path_for_save).toString();
+    var parse_file = JSON.parse(file);
+    parse_file = parse_file["intent"];
+    if(parse_file == null||undefined){
+      file = JSON.parse(file);
+      file["intent"] = {};
+      fs.writeFileSync(path_for_save, JSON.stringify(file));
+      parse_file = {};
+    }
+    event.reply("received_load_teach", JSON.stringify(parse_file));
   }
 
   ipcMain.on("update_group_name", (event, user_input, group_path) => {
-    var file = fs.readFileSync("./json/temp.json").toString();
-    var data = JSON.parse(file);
+    var file = fs.readFileSync(path_for_save).toString();
+    var parse_file = JSON.parse(file)["intent"];
+    var data = JSON.parse(parse_file);
     var old_object = "";
     group_path = group_path.split(",");
     var group_string = "data";
@@ -502,25 +511,31 @@ function createWindow() {
     }
     group_string += "=" + JSON.stringify(old_object);
     eval(group_string)
-    fs.writeFileSync("./json/temp.json", JSON.stringify(data));
+    file = JSON.parse(file);
+    file["intent"] = data;
+    fs.writeFileSync(path_for_save, JSON.stringify(file));
     load_teach(event);
   })
 
   ipcMain.on("delete_group", (event, group_path) => {
-    var file = fs.readFileSync("./json/temp.json").toString();
-    var data = JSON.parse(file);
+    var file = fs.readFileSync(path_for_save).toString();
+    var parse_file = JSON.parse(file)["intent"];
+    var data = parse_file;
     var group_string = "delete data";
     for (i = 0; i < group_path.length; i++) {
       group_string += "['" + group_path[i] + "']"
     }
     eval(group_string);
-    fs.writeFileSync("./json/temp.json", JSON.stringify(data));
+    file = JSON.parse(file);
+    file["intent"] = data;
+    fs.writeFileSync(path_for_save, JSON.stringify(file));
     load_teach(event);
   })
 
   ipcMain.on("edit_intent", (event, intent_name, utterances, answers, prototype, group_path) => {
-    var file = fs.readFileSync("./json/temp.json").toString();
-    var data = JSON.parse(file);
+    var file = fs.readFileSync(path_for_save).toString();
+    var parse_file = JSON.parse(file)["intent"];
+    var data = parse_file;
     group_path = group_path.split(",");
     var utt_array = utterances.split(",");
     var ans_array = answers.split(",");
@@ -536,13 +551,16 @@ function createWindow() {
     }
     group_string += '["' + intent_name + '"]={"prototype":' + prototype + ',"utterances":"' + utt_array + '","answers":"' + ans_array + '"}'
     eval(group_string);
-    fs.writeFileSync("./json/temp.json", JSON.stringify(data));
+    file = JSON.parse(file);
+    file["intent"] = data;
+    fs.writeFileSync(path_for_save, JSON.stringify(file));
     load_teach(event);
   })
 
   ipcMain.on("load_edit_intent", (event, group_path) => {
-    var file = fs.readFileSync("./json/temp.json").toString();
-    var data = JSON.parse(file);
+    var file = fs.readFileSync(path_for_save).toString();
+    var parse_file = JSON.parse(file)["intent"];
+    var data = parse_file;
     var intent_data = "";
     var group_string = "intent_data = data";
     for (i = 0; i < group_path.length; i++) {
@@ -554,17 +572,21 @@ function createWindow() {
 
   ipcMain.on("group_create_default", (event, arg) => {
     var user_input = (arg);
-    var file = fs.readFileSync("./json/temp.json").toString();
+    var file = fs.readFileSync(path_for_save).toString();
+    var parse_file = JSON.parse(file)["intent"];
+    var data = parse_file;
+    try { if (Object.keys(data[user_input]) > -1) { event.reply("show_error_message", "Already Group exists with same name."); return; } } catch (e) { }
+    data[user_input] = {}
     file = JSON.parse(file);
-    try { if (Object.keys(file[user_input]) > -1) { event.reply("show_error_message", "Already Group exists with same name."); return; } } catch (e) { }
-    file[user_input] = {}
-    fs.writeFileSync("./json/temp.json", JSON.stringify(file));
+    file["intent"] = data;
+    fs.writeFileSync(path_for_save, JSON.stringify(file));
     load_teach(event);
   })
 
   ipcMain.on("create_group", (event, group_name, group_path) => {
-    var file = fs.readFileSync("./json/temp.json").toString();
-    var data = JSON.parse(file);
+    var file = fs.readFileSync(path_for_save).toString();
+    var parse_file = JSON.parse(file)["intent"];
+    var data = parse_file;
     var group_path = group_path.split(',');
     var group_string = "data";
     for (i = 0; i < group_path.length; i++) {
@@ -572,21 +594,26 @@ function createWindow() {
     }
     group_string = group_string + '["' + group_name + '"]={}'
     eval(group_string)
-    fs.writeFileSync("./json/temp.json", JSON.stringify(data));
+    file = JSON.parse(file);
+    file["intent"] = data;
+    fs.writeFileSync(path_for_save, JSON.stringify(file));
     load_teach(event);
     return;
   })
 
   ipcMain.on("create_intent", (event, intent_name, utterances, answers, group_name) => {
-    var file = fs.readFileSync("./json/temp.json").toString();
-    var data = JSON.parse(file);
+    var file = fs.readFileSync(path_for_save).toString();
+    var parse_file = JSON.parse(file)["intent"];
+    var data = parse_file;
     var utt_array = utterances.split(",");
     var ans_array = answers.split(",");
     //For Default Value
     if (group_name == "null") {
       var group_string = 'data' + '["' + intent_name + '"]={"prototype":"","utterances":"' + utt_array + '","answers":"' + ans_array + '"}'
       eval(group_string)
-      fs.writeFileSync("./json/temp.json", JSON.stringify(data));
+      file = JSON.parse(file);
+      file["intent"] = data;
+      fs.writeFileSync(path_for_save, JSON.stringify(file));
       event.reply("intent_created");
       load_teach(event);
       return;
@@ -599,7 +626,9 @@ function createWindow() {
     }
     group_string = group_string + '["' + intent_name + '"]={"prototype":"","utterances":"' + utt_array + '","answers":"' + ans_array + '"}'
     eval(group_string)
-    fs.writeFileSync("./json/temp.json", JSON.stringify(data));
+    file = JSON.parse(file);
+    file["intent"] = data;
+    fs.writeFileSync(path_for_save, JSON.stringify(file));
     event.reply("intent_created");
     load_teach(event);
     event.reply("show_error_message", "Intent Created")
