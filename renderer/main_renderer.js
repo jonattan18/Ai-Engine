@@ -50,9 +50,9 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById("update_close").addEventListener('click', () => {
         document.getElementById("update_wrapper").style.display = "none";
     })
-    document.getElementById("update_wrapper").addEventListener('click', () => {
+    /*document.getElementById("update_wrapper").addEventListener('click', () => {
         document.getElementById("update_wrapper").style.display = "none";
-    })
+    })*/
     document.getElementById("side_home").click();
     window.electron.update_sidebar_profile();
     function go_to_main_menu() {
@@ -83,9 +83,9 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById("settings_close").addEventListener('click', () => {
         document.getElementById("settings_wrapper").style.display = "none";
     })
-    document.getElementById("settings_wrapper").addEventListener('click', () => {
+    /*document.getElementById("settings_wrapper").addEventListener('click', () => {
         document.getElementById("settings_wrapper").style.display = "none";
-    })
+    })*/
     document.getElementById("header_help").addEventListener('click', () => {
         document.getElementById("help_wrapper").style.display = "block";
     })
@@ -98,9 +98,9 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById("help_close").addEventListener('click', () => {
         document.getElementById("help_wrapper").style.display = "none";
     })
-    document.getElementById("help_wrapper").addEventListener("click", () => {
+    /*document.getElementById("help_wrapper").addEventListener("click", () => {
         document.getElementById("help_wrapper").style.display = "none";
-    })
+    })*/
     document.getElementById("visit_website").addEventListener('click', () => {
         window.electron.open_website();
     })
@@ -311,9 +311,9 @@ window.addEventListener('DOMContentLoaded', () => {
         clear_intent_values();
     })
 
-    document.getElementById("create_intent_wrapper").addEventListener('click', () => {
+   /* document.getElementById("create_intent_wrapper").addEventListener('click', () => {
         clear_intent_values();
-    })
+    })*/
 
     function clear_intent_values() {
         document.getElementById("create_intent_wrapper").style.display = 'none';
@@ -340,19 +340,19 @@ window.addEventListener('DOMContentLoaded', () => {
         document.getElementById("edit_intent_wrapper").style.display = "none";
     })
 
-    document.getElementById("edit_intent_wrapper").addEventListener('click', () => {
+    /*document.getElementById("edit_intent_wrapper").addEventListener('click', () => {
         document.getElementById("edit_intent_wrapper").style.display = "none";
-    })
+    })*/
 
     document.getElementById("edit_group_close").addEventListener('click', () => {
         document.getElementById("edit_group_name").value = "";
         document.getElementById("edit_group_wrapper").style.display = "none";
     })
 
-    document.getElementById("edit_group_wrapper").addEventListener('click', () => {
+    /*document.getElementById("edit_group_wrapper").addEventListener('click', () => {
         document.getElementById("edit_group_name").value = "";
         document.getElementById("edit_group_wrapper").style.display = "none";
-    })
+    })*/
 
     document.getElementById("edit_group_save").addEventListener('click', () => {
         var user_input = document.getElementById("edit_group_name").value;
@@ -408,9 +408,9 @@ window.addEventListener('DOMContentLoaded', () => {
         document.getElementById("functions_wrapper").style.display = "none";
     })
 
-    document.getElementById("functions_wrapper").addEventListener('click', () => {
+    /*document.getElementById("functions_wrapper").addEventListener('click', () => {
         document.getElementById("functions_wrapper").style.display = "none";
-    })
+    })*/
 
     document.getElementById("built_in_function").addEventListener('click', () => {
         clear_function_switch_theme();

@@ -494,7 +494,7 @@ function createWindow() {
   ipcMain.on("update_group_name", (event, user_input, group_path) => {
     var file = fs.readFileSync(path_for_save).toString();
     var parse_file = JSON.parse(file)["intent"];
-    var data = JSON.parse(parse_file);
+    var data = parse_file;
     var old_object = "";
     group_path = group_path.split(",");
     var group_string = "data";
