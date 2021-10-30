@@ -546,8 +546,12 @@ window.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById("monoco-editor_save").addEventListener('click', () => {
         var editor_value = monoco_editor.getValue();
+        var function_name = document.getElementById("monoco-function_name").value;
+        var function_description = document.getElementById("monoco-function_description").value;
+        var function_parameters = document.getElementById("monoco-function_parameters").value;
+        var function_returns = document.getElementById("monoco-function_returns").value;
         var encoded_editor_value = window.btoa(editor_value);
-
+        window.electron.create_custom_function(function_name,"",function_returns,function_parameters,function_description, encoded_editor_value);
     })
 
     //#endregion

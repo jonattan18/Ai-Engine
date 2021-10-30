@@ -69,7 +69,7 @@ window.addEventListener('DOMContentLoaded', () => {
             //#endregion
             //#region Functions
             load_builtin_functions: () => { ipcRenderer.send("load_builtin_functions"); },
-            create_custom_function: (name, async, returnS, parameters, description) => { ipcRenderer.send("create_custom_function", name, async, returnS, parameters, description); },
+            create_custom_function: (name, async, returns, parameters, description, code) => { ipcRenderer.send("create_custom_function", name, async, returns, parameters, description, code); },
             //#endregion
             //#endregion
         })
