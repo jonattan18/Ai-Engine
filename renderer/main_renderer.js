@@ -522,9 +522,12 @@ window.addEventListener('DOMContentLoaded', () => {
     })
 
     document.getElementById("monoco-editor_next").addEventListener('click', () => {
+        if(document.getElementById("monoco-function_name").value == "" || null || undefined){window.electron.show_error_message("Function name can't be blank.");return;}
+        if(document.getElementById("monoco-function_description").value == "" || null || undefined){window.electron.show_error_message("Description can't be blank.");return;}
+        if(document.getElementById("monoco-function_parameters").value == "" || null || undefined){window.electron.show_error_message("Parameters can't be blank.");return;}
+        if(document.getElementById("monoco-function_returns").value == "" || null || undefined){window.electron.show_error_message("Returns can't be blank.");return;}
         document.getElementById("monoco-function_details").style.display = 'none';
         document.getElementById("monoco-editor_code").style.display = 'block';
-
         if (monoco_editor == null) {
             require.config({ paths: { vs: './node_modules/monaco-editor/min/vs' } }); //Monoco Initialization
             require(['vs/editor/editor.main'], function () {
@@ -539,6 +542,12 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById("monoco-editor_back").addEventListener('click', () => {
         document.getElementById("monoco-editor_code").style.display = 'none';
         document.getElementById("monoco-function_details").style.display = 'block';
+    })
+
+    document.getElementById("monoco-editor_save").addEventListener('click', () => {
+        var editor_value = monoco_editor.getValue();
+        var encoded_editor_value = window.btoa(editor_value);
+
     })
 
     //#endregion
