@@ -2057,3 +2057,46 @@ transition: 0.2s;
   color: black;
   transition: 0.5s;
 }
+
+.functions_footer_button_delete {
+  position: absolute;
+  right: 150px;
+  bottom: 20px;
+  height: 50px;
+  width: 100px;
+  border-width: 2px;
+  border-style: none;
+  border-radius: 7px;
+  border-color: white;
+  background-color: #ff4141;
+  color: white;
+  transition: 0.5s;
+}
+
+.functions_footer_button_delete:hover{
+  background-color: #ffffff;
+  transition: 0.5s;
+  color: #000000;
+  border-color: black;
+  border-style: solid;
+}
+
+.functions_footer_button_edit {
+  position: absolute;
+  right: 30px;
+  bottom: 20px;
+  height: 50px;
+  width: 100px;
+  border-width: 2px;
+  border-radius: 7px;
+  border-color: black;
+  background-color: #ffffff;
+  color: rgb(0, 0, 0);
+  transition: 0.5s;
+}
+
+.functions_footer_button_edit:hover{
+  background-color: #3D3D3D;
+  color: white;
+  border-width: 0px;
+}

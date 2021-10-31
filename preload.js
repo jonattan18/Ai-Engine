@@ -757,6 +757,12 @@ window.addEventListener('DOMContentLoaded', () => {
                 document.getElementById("functions_async").innerHTML = _async;
                 document.getElementById("functions_plugin_name").innerHTML = plugin_name;
                 document.getElementById("functions_wrapper").style.display = "block";
+                if (plugin_name == "Custom") {
+                    document.getElementById("functions_footer_menu").style.display = "block";
+                }
+                else {
+                    document.getElementById("functions_footer_menu").style.display = "none";
+                }
             })
         }
     }
