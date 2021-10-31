@@ -1929,6 +1929,25 @@ transition: 0.2s;
   transition: 0.5s;
 }
 
+.monoco-editor_update {
+  position: absolute;
+  bottom: 10px;
+  right: 15px;
+  border-radius: 7px;
+  height: 40px;
+  width: 100px;
+  border-width: 0px;
+  background-color: rgb(56, 56, 56);
+  color: white;
+  transition: 0.5s;
+}
+
+.monoco-editor_update:hover {
+  background-color: rgb(185, 185, 185);
+  color: black;
+  transition: 0.5s;
+}
+
 .monoco-function_details input {
   padding-left: 10px;
   float: left;

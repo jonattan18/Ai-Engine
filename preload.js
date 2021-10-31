@@ -72,6 +72,7 @@ window.addEventListener('DOMContentLoaded', () => {
             create_custom_function: (name, async, returns, parameters, description, code) => { ipcRenderer.send("create_custom_function", name, async, returns, parameters, description, code); },
             load_custom_functions: () => { ipcRenderer.send("load_custom_functions") },
             remove_custom_function: (function_name) => { ipcRenderer.send("remove_custom_function", function_name) },
+            update_custom_function: (oldname, name, async, returns, parameters, description, code) => { ipcRenderer.send("update_custom_function", oldname, name, async, returns, parameters, description, code); },
             //#endregion
             //#endregion
         })
@@ -712,8 +713,9 @@ window.addEventListener('DOMContentLoaded', () => {
             var _return = function_data["return"] //Get return of selected plugin.
             var description = function_data["description"] //Get Description of selected plugin.
             var _async = function_data["async"] //Get async state of selected plugin.
+            var code = function_data["code"] //Get code from the selected plugin.
             if (style_white) { style_white = false; myclass += " white" } else { style_white = true; } //Set black-white black-white pattern for element.
-            plugin_body.insertAdjacentHTML('beforeend', '<button class="' + myclass + ' custom_functions" data-parameters="' + parameters + '" data-return="' + _return + '" data-description="' + description + '" data-async="' + _async + '" data-plugin_name="Custom" data-function_name="'+ function_name +'">' + function_name + '</button>') //Insert the element in html body.
+            plugin_body.insertAdjacentHTML('beforeend', '<button class="' + myclass + ' custom_functions" data-parameters="' + parameters + '" data-return="' + _return + '" data-description="' + description + '" data-async="' + _async + '" data-plugin_name="Custom" data-function_name="' + function_name + '" data-code="' + code + '">' + function_name + '</button>') //Insert the element in html body.
         }
         add_functions_event_listeners(); //Add event listeners for custom functions buttons.
     })
@@ -759,10 +761,14 @@ window.addEventListener('DOMContentLoaded', () => {
                 document.getElementById("functions_plugin_name").innerHTML = plugin_name;
                 document.getElementById("functions_wrapper").style.display = "block";
                 if (plugin_name == "Custom") {
-                    document.getElementById("functions_wrapper").setAttribute('data-function_name' , event.target.getAttribute('data-function_name'))
+                    document.getElementById("functions_wrapper").setAttribute('data-function_name', event.target.getAttribute('data-function_name'))
+                    document.getElementById("functions_wrapper").setAttribute('data-code', event.target.getAttribute('data-code'))
                     document.getElementById("functions_footer_menu").style.display = "block";
+                    document.getElementById("monoco-editor_update").style.display = "block";
+                    document.getElementById("monoco-editor_save").style.display = "none";
                 }
                 else {
+                    document.getElementById("functions_wrapper").removeAttribute('data-code');
                     document.getElementById("functions_footer_menu").style.display = "none";
                 }
             })

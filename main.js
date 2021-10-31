@@ -679,7 +679,7 @@ function createWindow() {
   function load_custom_functions(event) {
     var file = fs.readFileSync(path_for_save).toString();
     file = JSON.parse(file);
-    if (Object.keys(file["custom_functions"]).length > 0) {
+    if (Object.keys(file["custom_functions"]).length >= 0) {
       event.reply("received_load_custom_functions", file["custom_functions"]);
     }
   }
@@ -699,12 +699,21 @@ function createWindow() {
     load_custom_functions(event);
   })
 
+  ipcMain.on("update_custom_function", (event, oldname, name, async, returns, parameters, description, code) => {
+    var file = fs.readFileSync(path_for_save).toString();
+    file = JSON.parse(file);
+    delete file["custom_functions"][oldname];
+    file["custom_functions"][name] = { "parameters": parameters, "return": returns, "description": description, "async": async, "code": code }
+    fs.writeFileSync(path_for_save, JSON.stringify(file));
+    load_custom_functions(event);
+  })
+
   ipcMain.on("remove_custom_function", (event, function_name) => {
     var file = fs.readFileSync(path_for_save).toString();
     file = JSON.parse(file);
     delete file["custom_functions"][function_name];
     fs.writeFileSync(path_for_save, JSON.stringify(file));
-    load_custom_functions(event);
+    load_custom_functions(event)
   })
   //#endregion
   //#endregion

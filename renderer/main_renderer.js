@@ -180,13 +180,13 @@ window.addEventListener('DOMContentLoaded', () => {
         document.getElementById("show_confirmation_wrapper").style.display = "block";
         document.getElementById("show_confirmation_title").innerHTML = title;
         document.getElementById("show_confirmation_message").innerHTML = message;
-        document.getElementById("show_confirmation_yes").addEventListener('click', () =>{ show_confirmation_event_caller(callback)})
+        document.getElementById("show_confirmation_yes").addEventListener('click', () => { show_confirmation_event_caller(callback) })
         document.getElementById("show_confirmation_no").addEventListener('click', () => {
             document.getElementById("show_confirmation_wrapper").style.display = "none";
         })
     }
 
-    function show_confirmation_event_caller(callback){
+    function show_confirmation_event_caller(callback) {
         document.getElementById("show_confirmation_wrapper").style.display = "none";
         callback();
     }
@@ -313,9 +313,9 @@ window.addEventListener('DOMContentLoaded', () => {
         clear_intent_values();
     })
 
-   /* document.getElementById("create_intent_wrapper").addEventListener('click', () => {
-        clear_intent_values();
-    })*/
+    /* document.getElementById("create_intent_wrapper").addEventListener('click', () => {
+         clear_intent_values();
+     })*/
 
     function clear_intent_values() {
         document.getElementById("create_intent_wrapper").style.display = 'none';
@@ -460,10 +460,33 @@ window.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById("functions_footer_button_delete").addEventListener('click', () => {
         var function_name = document.getElementById("functions_wrapper").getAttribute('data-function_name')
-        show_confirmation("Warning", "Would you want to delete "+function_name+" permanently ?", delete_function)
+        show_confirmation("Warning", "Would you want to delete " + function_name + " permanently ?", delete_function)
     })
 
-    function delete_function(){
+    document.getElementById("functions_footer_button_edit").addEventListener('click', () => {
+        //Hide function wrapper.
+        document.getElementById("functions_wrapper").style.display = "none";
+        //Get values from function wrapper.
+        var function_name = document.getElementById("functions_wrapper").getAttribute('data-function_name')
+        var parameters = document.getElementById("functions_parameters").innerHTML;
+        var _return = document.getElementById("functions_return").innerHTML;
+        var description = document.getElementById("functions_description").innerHTML;
+        var _async = document.getElementById("functions_async").innerHTML;
+        //Set values in monoco wrapper.
+        document.getElementById("monoco-function_name").value = function_name.substr(7);
+        document.getElementById("monoco-function_description").value = description;
+        document.getElementById("monoco-function_parameters").value = parameters;
+        document.getElementById("monoco-function_returns").value = _return;
+        if (_async.toLowerCase().includes("true")) {
+            document.getElementById("monoco-function_async").selectedIndex = 1;
+        } else {
+            document.getElementById("monoco-function_async").selectedIndex = 0;
+        }
+        //Show monoco wrapper.
+        document.getElementById("monoco_wrapper").style.display = "block";
+    })
+
+    function delete_function() {
         var function_name = document.getElementById("functions_wrapper").getAttribute('data-function_name')
         window.electron.remove_custom_function(function_name);
         document.getElementById("functions_wrapper").style.display = "none";
@@ -519,7 +542,10 @@ window.addEventListener('DOMContentLoaded', () => {
     //#region Monoco Editor
     var monoco_editor;
     document.getElementById("teach_create_function_custom").addEventListener('click', () => {
+        document.getElementById("functions_wrapper").removeAttribute('data-code');
         document.getElementById("monoco_wrapper").style.display = 'block';
+        document.getElementById("monoco-editor_update").style.display = "none";
+        document.getElementById("monoco-editor_save").style.display = "block";
     })
 
     document.getElementById("monoco_close").addEventListener('click', () => {
@@ -532,17 +558,22 @@ window.addEventListener('DOMContentLoaded', () => {
     })
 
     document.getElementById("monoco-editor_next").addEventListener('click', () => {
-        if(document.getElementById("monoco-function_name").value == "" || null || undefined){window.electron.show_error_message("Function name can't be blank.");return;}
-        if(document.getElementById("monoco-function_description").value == "" || null || undefined){window.electron.show_error_message("Description can't be blank.");return;}
-        if(document.getElementById("monoco-function_parameters").value == "" || null || undefined){window.electron.show_error_message("Parameters can't be blank.");return;}
-        if(document.getElementById("monoco-function_returns").value == "" || null || undefined){window.electron.show_error_message("Returns can't be blank.");return;}
+        if (document.getElementById("monoco-function_name").value == "" || null || undefined) { window.electron.show_error_message("Function name can't be blank."); return; }
+        if (document.getElementById("monoco-function_description").value == "" || null || undefined) { window.electron.show_error_message("Description can't be blank."); return; }
+        if (document.getElementById("monoco-function_parameters").value == "" || null || undefined) { window.electron.show_error_message("Parameters can't be blank."); return; }
+        if (document.getElementById("monoco-function_returns").value == "" || null || undefined) { window.electron.show_error_message("Returns can't be blank."); return; }
         document.getElementById("monoco-function_details").style.display = 'none';
         document.getElementById("monoco-editor_code").style.display = 'block';
         if (monoco_editor == null) {
             require.config({ paths: { vs: './node_modules/monaco-editor/min/vs' } }); //Monoco Initialization
             require(['vs/editor/editor.main'], function () {
+                var code_value = 'function your_function_name() {\n \tconsole.log("Hello world!"); \n}'
+                if(document.getElementById("functions_wrapper").hasAttribute("data-code")){
+                    code_value = document.getElementById("functions_wrapper").getAttribute('data-code');
+                    code_value = window.atob(code_value);
+                }
                 monoco_editor = monaco.editor.create(document.getElementById('monoco-editor_container'), {
-                    value: ['function your_function_name() {', '\tconsole.log("Hello world!");', '}'].join('\n'),
+                    value: code_value,
                     language: 'javascript'
                 });
             });
@@ -562,7 +593,7 @@ window.addEventListener('DOMContentLoaded', () => {
         var function_returns = document.getElementById("monoco-function_returns").value;
         var function_async = document.getElementById("monoco-function_async").value;
         var encoded_editor_value = window.btoa(editor_value);
-        window.electron.create_custom_function("custom_"+function_name,function_async,function_returns,function_parameters,function_description, encoded_editor_value);
+        window.electron.create_custom_function("custom_" + function_name, function_async, function_returns, function_parameters, function_description, encoded_editor_value);
         document.getElementById("monoco_wrapper").style.display = 'none';
         document.getElementById("monoco-editor_container").innerHTML = '';
         document.getElementById("monoco-editor_code").style.display = 'none';
@@ -571,7 +602,26 @@ window.addEventListener('DOMContentLoaded', () => {
         monoco_editor_clear_values();
     })
 
-    function monoco_editor_clear_values(){
+    document.getElementById("monoco-editor_update").addEventListener('click', () => {
+        var editor_value = monoco_editor.getValue();
+        var old_function_name = document.getElementById("functions_wrapper").getAttribute('data-function_name');
+        var function_name = document.getElementById("monoco-function_name").value;
+        var function_description = document.getElementById("monoco-function_description").value;
+        var function_parameters = document.getElementById("monoco-function_parameters").value;
+        var function_returns = document.getElementById("monoco-function_returns").value;
+        var function_async = document.getElementById("monoco-function_async").value;
+        var encoded_editor_value = window.btoa(editor_value);
+        console.log(old_function_name+function_name+function_async+function_returns+function_parameters+function_description)
+        window.electron.update_custom_function(old_function_name, "custom_" + function_name, function_async, function_returns, function_parameters, function_description, encoded_editor_value);
+        document.getElementById("monoco_wrapper").style.display = 'none';
+        document.getElementById("monoco-editor_container").innerHTML = '';
+        document.getElementById("monoco-editor_code").style.display = 'none';
+        document.getElementById("monoco-function_details").style.display = 'block';
+        monoco_editor = null;
+        monoco_editor_clear_values();
+    })
+
+    function monoco_editor_clear_values() {
         document.getElementById("monoco-function_name").value = "";
         document.getElementById("monoco-function_description").value = "";
         document.getElementById("monoco-function_parameters").value = "";
