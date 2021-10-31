@@ -180,13 +180,15 @@ window.addEventListener('DOMContentLoaded', () => {
         document.getElementById("show_confirmation_wrapper").style.display = "block";
         document.getElementById("show_confirmation_title").innerHTML = title;
         document.getElementById("show_confirmation_message").innerHTML = message;
-        document.getElementById("show_confirmation_yes").addEventListener('click', () => {
-            document.getElementById("show_confirmation_wrapper").style.display = "none";
-            callback();
-        })
+        document.getElementById("show_confirmation_yes").addEventListener('click', () =>{ show_confirmation_event_caller(callback)})
         document.getElementById("show_confirmation_no").addEventListener('click', () => {
             document.getElementById("show_confirmation_wrapper").style.display = "none";
         })
+    }
+
+    function show_confirmation_event_caller(callback){
+        document.getElementById("show_confirmation_wrapper").style.display = "none";
+        callback();
     }
     //#endregion
 
@@ -455,6 +457,17 @@ window.addEventListener('DOMContentLoaded', () => {
         document.getElementById("custom_function").style.color = "#ffffff";
         document.getElementById("custom_function_body").style.display = 'block';
     })
+
+    document.getElementById("functions_footer_button_delete").addEventListener('click', () => {
+        var function_name = document.getElementById("functions_wrapper").getAttribute('data-function_name')
+        show_confirmation("Warning", "Would you want to delete "+function_name+" permanently ?", delete_function)
+    })
+
+    function delete_function(){
+        var function_name = document.getElementById("functions_wrapper").getAttribute('data-function_name')
+        window.electron.remove_custom_function(function_name);
+        document.getElementById("functions_wrapper").style.display = "none";
+    }
 
     function hide_all_function_body() {
         document.getElementById("built_in_function_body").style.display = 'none';

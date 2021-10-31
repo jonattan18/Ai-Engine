@@ -71,6 +71,7 @@ window.addEventListener('DOMContentLoaded', () => {
             load_builtin_functions: () => { ipcRenderer.send("load_builtin_functions"); },
             create_custom_function: (name, async, returns, parameters, description, code) => { ipcRenderer.send("create_custom_function", name, async, returns, parameters, description, code); },
             load_custom_functions: () => { ipcRenderer.send("load_custom_functions") },
+            remove_custom_function: (function_name) => { ipcRenderer.send("remove_custom_function", function_name) },
             //#endregion
             //#endregion
         })
@@ -712,7 +713,7 @@ window.addEventListener('DOMContentLoaded', () => {
             var description = function_data["description"] //Get Description of selected plugin.
             var _async = function_data["async"] //Get async state of selected plugin.
             if (style_white) { style_white = false; myclass += " white" } else { style_white = true; } //Set black-white black-white pattern for element.
-            plugin_body.insertAdjacentHTML('beforeend', '<button class="' + myclass + ' custom_functions" data-parameters="' + parameters + '" data-return="' + _return + '" data-description="' + description + '" data-async="' + _async + '" data-plugin_name="Custom">' + function_name + '</button>') //Insert the element in html body.
+            plugin_body.insertAdjacentHTML('beforeend', '<button class="' + myclass + ' custom_functions" data-parameters="' + parameters + '" data-return="' + _return + '" data-description="' + description + '" data-async="' + _async + '" data-plugin_name="Custom" data-function_name="'+ function_name +'">' + function_name + '</button>') //Insert the element in html body.
         }
         add_functions_event_listeners(); //Add event listeners for custom functions buttons.
     })
@@ -758,6 +759,7 @@ window.addEventListener('DOMContentLoaded', () => {
                 document.getElementById("functions_plugin_name").innerHTML = plugin_name;
                 document.getElementById("functions_wrapper").style.display = "block";
                 if (plugin_name == "Custom") {
+                    document.getElementById("functions_wrapper").setAttribute('data-function_name' , event.target.getAttribute('data-function_name'))
                     document.getElementById("functions_footer_menu").style.display = "block";
                 }
                 else {

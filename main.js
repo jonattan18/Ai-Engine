@@ -698,6 +698,14 @@ function createWindow() {
     }
     load_custom_functions(event);
   })
+
+  ipcMain.on("remove_custom_function", (event, function_name) => {
+    var file = fs.readFileSync(path_for_save).toString();
+    file = JSON.parse(file);
+    delete file["custom_functions"][function_name];
+    fs.writeFileSync(path_for_save, JSON.stringify(file));
+    load_custom_functions(event);
+  })
   //#endregion
   //#endregion
 
