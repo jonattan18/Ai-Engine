@@ -482,7 +482,7 @@ function createWindow() {
     var file = fs.readFileSync(path_for_save).toString();
     var parse_file = JSON.parse(file);
     parse_file = parse_file["intent"];
-    if(parse_file == null||undefined){
+    if (parse_file == null || undefined) {
       file = JSON.parse(file);
       file["intent"] = {};
       fs.writeFileSync(path_for_save, JSON.stringify(file));
@@ -672,18 +672,31 @@ function createWindow() {
     event.reply("received_load_builtin_functions", file, functions_data);
   })
 
+  ipcMain.on("load_custom_functions", (event) => {
+    load_custom_functions(event);
+  })
+
+  function load_custom_functions(event) {
+    var file = fs.readFileSync(path_for_save).toString();
+    file = JSON.parse(file);
+    if (Object.keys(file["custom_functions"]).length > 0) {
+      event.reply("received_load_custom_functions", file["custom_functions"]);
+    }
+  }
+
   ipcMain.on("create_custom_function", (event, name, async, returns, parameters, description, code) => {
     var file = fs.readFileSync(path_for_save).toString();
     file = JSON.parse(file);
-    if(file["custom_functions"] == null||undefined){
+    if (file["custom_functions"] == null || undefined) {
       file["custom_functions"] = {};
-      file["custom_functions"][name] = {"parameters" : parameters, "return" : returns, "description" : description, "async" : async, "code" : code}
+      file["custom_functions"][name] = { "parameters": parameters, "return": returns, "description": description, "async": async, "code": code }
       fs.writeFileSync(path_for_save, JSON.stringify(file));
     }
-    else{
-      file["custom_functions"][name] = {"parameters" : parameters, "return" : returns, "description" : description, "async" : async, "code" : code}
+    else {
+      file["custom_functions"][name] = { "parameters": parameters, "return": returns, "description": description, "async": async, "code": code }
       fs.writeFileSync(path_for_save, JSON.stringify(file));
     }
+    load_custom_functions(event);
   })
   //#endregion
   //#endregion

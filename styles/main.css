@@ -1825,7 +1825,7 @@ transition: 0.2s;
   text-align: center;
   border: 0px;
   line-height: 40px;
-  position: relative;
+  position: absolute;
   border-radius: 7px;
   height: 40px;
   width: 120px;

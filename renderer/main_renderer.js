@@ -478,7 +478,7 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById("search_functions_input").addEventListener('input', () => {
         var elem_id = document.getElementById("function_switch_tab").getAttribute("data-selected");
         var user_input = document.getElementById("search_functions_input").value;
-        var functions_button = document.getElementById(elem_id).childNodes;
+        var functions_button = document.getElementById(elem_id).querySelectorAll(".functions_button");
         show_all_functions(elem_id);
         try {
             for (i = 0; i < functions_button.length; i++) {
@@ -490,7 +490,7 @@ window.addEventListener('DOMContentLoaded', () => {
     })
 
     function show_all_functions(elem_id) {
-        var elements = document.getElementById(elem_id).childNodes;
+        var elements = document.getElementById(elem_id).querySelectorAll(".functions_button");
         for (i = 0; i < elements.length; i++) {
             try {
                 elements[i].style.display = "inline-block";
@@ -500,6 +500,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById("built_in_function").click();
     window.electron.load_builtin_functions(); //Load prebuilt functions from ./json/builtin-functions.json.
+    window.electron.load_custom_functions(); //Load from save file.
     //#endregion
 
     //#region Monoco Editor

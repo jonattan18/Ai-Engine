@@ -70,6 +70,7 @@ window.addEventListener('DOMContentLoaded', () => {
             //#region Functions
             load_builtin_functions: () => { ipcRenderer.send("load_builtin_functions"); },
             create_custom_function: (name, async, returns, parameters, description, code) => { ipcRenderer.send("create_custom_function", name, async, returns, parameters, description, code); },
+            load_custom_functions: () => { ipcRenderer.send("load_custom_functions") },
             //#endregion
             //#endregion
         })
@@ -280,7 +281,6 @@ window.addEventListener('DOMContentLoaded', () => {
             var library_link = libraries[Object.keys(libraries)[i]][1];
             document.getElementById("libraries_body").insertAdjacentHTML('beforeend', '<div> <input id="' + library_name + '" type="checkbox">' + library_name + ' v' + library_version + '</div>');
             if (libraries[Object.keys(libraries)[i]][2] == "true") {
-                console.log(libraries[Object.keys(libraries)[i]][2])
                 document.getElementById(library_name).style.opacity = 0.5;
                 document.getElementById(library_name).checked = true;
                 document.getElementById(library_name).addEventListener('click', (event) => {
@@ -697,6 +697,32 @@ window.addEventListener('DOMContentLoaded', () => {
     //#region Prototype
     //#endregion
     //#region Functions
+
+    //On receive functions data from save file.
+    ipcRenderer.on("received_load_custom_functions", (event, file) => {
+        clear_custom_functions(); //Removes all old functions created by custom function.
+        var plugin_body = document.getElementById("custom_function_body");
+        var style_white = false;
+        for (i = 0; i < Object.keys(file).length; i++) {
+            var function_name = Object.keys(file)[i] //Get name of the selected function.
+            var myclass = "functions_button" //Set element class.
+            var function_data = file[Object.keys(file)[i]]; //Packing data of current function.
+            var parameters = function_data["parameters"] //Get parameters of selected plugin.
+            var _return = function_data["return"] //Get return of selected plugin.
+            var description = function_data["description"] //Get Description of selected plugin.
+            var _async = function_data["async"] //Get async state of selected plugin.
+            if (style_white) { style_white = false; myclass += " white" } else { style_white = true; } //Set black-white black-white pattern for element.
+            plugin_body.insertAdjacentHTML('beforeend', '<button class="' + myclass + ' custom_functions" data-parameters="' + parameters + '" data-return="' + _return + '" data-description="' + description + '" data-async="' + _async + '" data-plugin_name="Custom">' + function_name + '</button>') //Insert the element in html body.
+        }
+        add_functions_event_listeners(); //Add event listeners for custom functions buttons.
+    })
+
+    function clear_custom_functions() {
+        var elements = document.querySelectorAll(".custom_functions"); //Selects all elements created by plugins.
+        for (i = 0; i < elements.length; i++) {
+            elements[i].remove(); //Removes all old plugin intent and groups by class name.
+        }
+    }
 
     //On Receive json data from load_builtin_functions.
     ipcRenderer.on("received_load_builtin_functions", (event, file, function_data) => {
