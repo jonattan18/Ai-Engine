@@ -1,6 +1,6 @@
 //#region Main.js
 // Modules to control application life and create native browser window
-const { app, BrowserWindow, ipcMain, nativeTheme, dialog, shell } = require('electron')
+const { app, BrowserWindow, ipcMain, nativeTheme, dialog, shell, ipcRenderer } = require('electron')
 const fs = require('fs');
 const path = require('path')
 const Store = require('electron-store');
@@ -8,6 +8,9 @@ var os = require('os');
 require('v8-compile-cache');
 const store = new Store();
 var path_for_save;
+var builtin_functions = []; //Builtin functions will be stored here for prototype usage.
+var plugin_functions = []; //Plugin functions will be stored here for prototype usage.
+var custom_functions = []; //Custom functions will be stored here for prototype usage.
 
 function createWindow() {
   // Create the browser window.
@@ -635,7 +638,14 @@ function createWindow() {
   })
   //#endregion
   //#region Prototype
-  ipcMain.on("open_prototype", (event, name, path) => {
+  ipcMain.on("load_prototype_functions", (event) => {
+    event.reply("received_load_prototype_functions", builtin_functions, plugin_functions, custom_functions);
+  })
+
+  ipcMain.on("open_prototype", (event, name, path, built_in, plugin, custom) => {
+    builtin_functions = built_in;
+    plugin_functions = plugin;
+    custom_functions = custom;
     mainWindow.hide();
     path = require('path')
     const prototype_window = new BrowserWindow({
@@ -644,7 +654,6 @@ function createWindow() {
       minWidth: 1150,
       minHeight: 650,
       autoHideMenuBar: true,
-      contextIsolation: true,
       webPreferences: {
         preload: path.join(__dirname, 'preload.js')
       }

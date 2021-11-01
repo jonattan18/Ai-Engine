@@ -1,10 +1,12 @@
 // All of the Node.js APIs are available in the preload process.
 // It has the same sandbox as a Chrome extension.
-const { contextBridge, ipcRenderer } = require('electron');
+const { contextBridge, ipcRenderer, ipcMain } = require('electron');
 const objectScan = require('object-scan');
+var builtin_functions = []; //Builtin functions will be stored here for prototype usage.
+var plugin_functions = []; //Plugin functions will be stored here for prototype usage.
+var custom_functions = []; //Custom functions will be stored here for prototype usage.
 
 window.addEventListener('DOMContentLoaded', () => {
-
 
     contextBridge.exposeInMainWorld(
         'electron',
@@ -65,7 +67,6 @@ window.addEventListener('DOMContentLoaded', () => {
             create_intent: (intent_name, utterances, answers, group_name) => { ipcRenderer.send('create_intent', intent_name, utterances, answers, group_name) },
             update_group_name: (user_input, group_path) => { ipcRenderer.send('update_group_name', user_input, group_path); delete_path(group_path); },
             edit_intent: (intent_name, utterances, answers, prototype, group_path) => { ipcRenderer.send('edit_intent', intent_name, utterances, answers, prototype, group_path); on_edit_intent(group_path); },
-            open_prototype: (name, path) => { ipcRenderer.send('open_prototype', name, path) },
             //#endregion
             //#region Functions
             load_builtin_functions: () => { ipcRenderer.send("load_builtin_functions"); },
@@ -73,6 +74,10 @@ window.addEventListener('DOMContentLoaded', () => {
             load_custom_functions: () => { ipcRenderer.send("load_custom_functions") },
             remove_custom_function: (function_name) => { ipcRenderer.send("remove_custom_function", function_name) },
             update_custom_function: (oldname, name, async, returns, parameters, description, code) => { ipcRenderer.send("update_custom_function", oldname, name, async, returns, parameters, description, code); },
+            //#endregion
+            //#region Prototype
+            open_prototype: (name, path) => { ipcRenderer.send('open_prototype', name, path, builtin_functions, plugin_functions, custom_functions) },
+            load_prototype_functions: () => { ipcRenderer.send('load_prototype_functions') },
             //#endregion
             //#endregion
         })
@@ -696,8 +701,6 @@ window.addEventListener('DOMContentLoaded', () => {
         } catch (ame) { return null; }
     }
     //#endregion
-    //#region Prototype
-    //#endregion
     //#region Functions
 
     //On receive functions data from save file.
@@ -716,11 +719,13 @@ window.addEventListener('DOMContentLoaded', () => {
             var code = function_data["code"] //Get code from the selected plugin.
             if (style_white) { style_white = false; myclass += " white" } else { style_white = true; } //Set black-white black-white pattern for element.
             plugin_body.insertAdjacentHTML('beforeend', '<button class="' + myclass + ' custom_functions" data-parameters="' + parameters + '" data-return="' + _return + '" data-description="' + description + '" data-async="' + _async + '" data-plugin_name="Custom" data-function_name="' + function_name + '" data-code="' + code + '">' + function_name + '</button>') //Insert the element in html body.
+            custom_functions.push([function_name, description]);
         }
         add_functions_event_listeners(); //Add event listeners for custom functions buttons.
     })
 
     function clear_custom_functions() {
+        custom_functions = [];
         var elements = document.querySelectorAll(".custom_functions"); //Selects all elements created by plugins.
         for (i = 0; i < elements.length; i++) {
             elements[i].remove(); //Removes all old plugin intent and groups by class name.
@@ -740,6 +745,7 @@ window.addEventListener('DOMContentLoaded', () => {
             var _async = function_data[functions[i]]["async"]; //Get async state of selected plugin.
             if (style_white) { style_white = false; myclass += " white" } else { style_white = true; } //Set black-white black-white pattern for element.
             plugin_body.insertAdjacentHTML('beforeend', '<button class="' + myclass + '" data-parameters="' + parameters + '" data-return="' + _return + '" data-description="' + description + '" data-async="' + _async + '" data-plugin_name="Built-In">' + functions[i] + '</button>') //Insert the element in html body.
+            builtin_functions.push([functions[i], description])
         }
         add_functions_event_listeners(); //Add event listeners for plugin buttons.
     })
@@ -806,6 +812,7 @@ window.addEventListener('DOMContentLoaded', () => {
             var _async = function_data[functions[i]]["async"]; //Get async state of selected plugin.
             if (style_white) { style_white = false; myclass += " white" } else { style_white = true; } //Set black-white black-white pattern for element.
             plugin_body.insertAdjacentHTML('beforeend', '<button class="' + myclass + '" data-parameters="' + parameters + '" data-return="' + _return + '" data-description="' + description + '" data-async="' + _async + '" data-plugin_name="' + plugin_name + '">' + functions[i] + '</button>') //Insert the element in html body.
+            plugin_functions.push([functions[i], description]);
         }
         add_functions_event_listeners(); //Add event listeners for plugin buttons.
     }
@@ -818,6 +825,7 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     function clear_plugin_functions() {
+        plugin_functions = [];
         var elements = document.querySelectorAll(".plugin_function_body > .functions_button"); //Selects all elements created by plugins.
         for (i = 0; i < elements.length; i++) {
             elements[i].remove(); //Removes all old functions created by plugin.
@@ -882,6 +890,15 @@ window.addEventListener('DOMContentLoaded', () => {
             }
         }
     }
+
+    //#endregion
+    //#region Prototype
+    ipcRenderer.on('received_load_prototype_functions', (event, builtin_functions, plugin_functions, custom_functions) => {
+        document.getElementById("leftcard").setAttribute('data-builtin_functions', JSON.stringify(builtin_functions))
+        document.getElementById("leftcard").setAttribute('data-plugin_functions', JSON.stringify(plugin_functions))
+        document.getElementById("leftcard").setAttribute('data-custom_functions', JSON.stringify(custom_functions))
+        document.getElementById("event_listener").click();
+    })
 
     //#endregion
     //#endregion
