@@ -11,6 +11,8 @@ var path_for_save;
 var builtin_functions = []; //Builtin functions will be stored here for prototype usage.
 var plugin_functions = []; //Plugin functions will be stored here for prototype usage.
 var custom_functions = []; //Custom functions will be stored here for prototype usage.
+var prototype_save_file = ""; //Save file from prototype intent.
+var prototype_group_path = []; //Group path for the prototype.
 
 function createWindow() {
   // Create the browser window.
@@ -454,7 +456,7 @@ function createWindow() {
     file = JSON.parse(file);
     if (arg2) {
       var array_from_file = file["libraries"];
-      if (array_from_file.indexOf(arg) > -1) { return; }
+      try{if (array_from_file.indexOf(arg) > -1) { return; }}catch(err){}
     }
     if (file["libraries"] == null || undefined) {
       var array = [arg];
@@ -604,12 +606,25 @@ function createWindow() {
     return;
   })
 
+  ipcMain.on("open_intent_prototype", (event, group_path) => {
+    var file = fs.readFileSync(path_for_save).toString();
+    var data = JSON.parse(file)["intent"];
+    var selected_intent = "";
+    var group_string = "selected_intent = data";
+    for (i = 0; i < group_path.length; i++) {
+      group_string += "['" + group_path[i] + "']"
+    }
+    eval(group_string);
+    prototype_save_file = selected_intent["prototype"];
+  })
+
   ipcMain.on("create_intent", (event, intent_name, utterances, answers, group_name) => {
     var file = fs.readFileSync(path_for_save).toString();
     var parse_file = JSON.parse(file)["intent"];
     var data = parse_file;
     var utt_array = utterances.split(",");
     var ans_array = answers.split(",");
+
     //For Default Value
     if (group_name == "null") {
       var group_string = 'data' + '["' + intent_name + '"]={"prototype":"","utterances":"' + utt_array + '","answers":"' + ans_array + '"}'
@@ -622,6 +637,7 @@ function createWindow() {
       return;
     }
     ////
+
     var groups = group_name.split(',');
     var group_string = "data";
     for (i = 0; i < groups.length; i++) {
@@ -638,14 +654,38 @@ function createWindow() {
   })
   //#endregion
   //#region Prototype
+  ipcMain.on("save_prototype", (event, prototype_data, group_path) => {
+    var file = fs.readFileSync(path_for_save).toString();
+    var parse_file = JSON.parse(file)["intent"];
+    var data = parse_file;
+    group_path = JSON.parse(group_path);
+    var group_string = "data";
+    for (i = 0; i < group_path.length; i++) {
+      group_string += "['" + group_path[i] + "']"
+    }
+    group_string += "['prototype'] = '" + prototype_data + "'";
+    console.log(group_string);
+    eval(group_string);
+    fs.writeFileSync(path_for_save, JSON.stringify(data));
+  })
+
   ipcMain.on("load_prototype_functions", (event) => {
-    event.reply("received_load_prototype_functions", builtin_functions, plugin_functions, custom_functions);
+    event.reply("received_load_prototype_functions", builtin_functions, plugin_functions, custom_functions, prototype_save_file, prototype_group_path);
+  })
+
+  ipcMain.on("clear_prototype_save", (event) => {
+    prototype_save_file = "";
   })
 
   ipcMain.on("open_prototype", (event, name, path, built_in, plugin, custom) => {
+    open_prototype(event, name, path, built_in, plugin, custom);
+  })
+
+  function open_prototype(event, name, path, built_in, plugin, custom) {
     builtin_functions = built_in;
     plugin_functions = plugin;
     custom_functions = custom;
+    prototype_group_path = path;
     mainWindow.hide();
     path = require('path')
     const prototype_window = new BrowserWindow({
@@ -664,7 +704,7 @@ function createWindow() {
     prototype_window.on('close', (event) => {
       mainWindow.show();
     })
-  })
+  }
   //#endregion
   //#region Functions
   ipcMain.on("get_plugin_function", (event, plugin_name, plugin_link) => {
@@ -688,9 +728,10 @@ function createWindow() {
   function load_custom_functions(event) {
     var file = fs.readFileSync(path_for_save).toString();
     file = JSON.parse(file);
+    try{
     if (Object.keys(file["custom_functions"]).length >= 0) {
       event.reply("received_load_custom_functions", file["custom_functions"]);
-    }
+    }}catch(e){}
   }
 
   ipcMain.on("create_custom_function", (event, name, async, returns, parameters, description, code) => {

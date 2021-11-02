@@ -78,6 +78,7 @@ window.addEventListener('DOMContentLoaded', () => {
             //#region Prototype
             open_prototype: (name, path) => { ipcRenderer.send('open_prototype', name, path, builtin_functions, plugin_functions, custom_functions) },
             load_prototype_functions: () => { ipcRenderer.send('load_prototype_functions') },
+            save_prototype: (changed_save, group_path) => { ipcRenderer.send('save_prototype', changed_save, group_path) },
             //#endregion
             //#endregion
         })
@@ -525,7 +526,21 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     function intent_prototype(elem) {
-        console.log(elem)
+        //Gettings group_path
+        var a = elem;
+        var els = [];
+        var groups = [];
+        while (a) {
+            els.unshift(a);
+            a = a.parentNode;
+        }
+        for (i = 0; i < els.length; i++) {
+            if (els[i].className == "teach_groups") { groups.push(els[i].querySelector("div.group_name").innerHTML) }
+        }
+
+        var intent_name = elem.parentElement.querySelector("div.intent_name").innerHTML;
+        groups.push(intent_name);
+        ipcRenderer.send('open_prototype', name, groups, builtin_functions, plugin_functions, custom_functions)
     }
 
     function on_edit_intent(group_path) {
@@ -893,11 +908,14 @@ window.addEventListener('DOMContentLoaded', () => {
 
     //#endregion
     //#region Prototype
-    ipcRenderer.on('received_load_prototype_functions', (event, builtin_functions, plugin_functions, custom_functions) => {
+    ipcRenderer.on('received_load_prototype_functions', (event, builtin_functions, plugin_functions, custom_functions, save_file, group_path) => {
         document.getElementById("leftcard").setAttribute('data-builtin_functions', JSON.stringify(builtin_functions))
         document.getElementById("leftcard").setAttribute('data-plugin_functions', JSON.stringify(plugin_functions))
         document.getElementById("leftcard").setAttribute('data-custom_functions', JSON.stringify(custom_functions))
+        document.getElementById("leftcard").setAttribute('data-save_file', JSON.stringify(save_file))
+        document.getElementById("leftcard").setAttribute('data-group_path', JSON.stringify(group_path))
         document.getElementById("event_listener").click();
+        ipcRenderer.send('clear_prototype_save');
     })
 
     //#endregion
