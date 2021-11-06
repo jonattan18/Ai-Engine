@@ -656,17 +656,23 @@ function createWindow() {
   //#region Prototype
   ipcMain.on("save_prototype", (event, prototype_data, group_path) => {
     var file = fs.readFileSync(path_for_save).toString();
-    var parse_file = JSON.parse(file)["intent"];
+    file = JSON.parse(file);
+    var parse_file = file["intent"];
     var data = parse_file;
+    if(prototype_data == undefined || null){return;}
     group_path = JSON.parse(group_path);
+    if(group_path == null || undefined){
+      group_path = [];
+      data['prototype'] = {};
+    }
     var group_string = "data";
     for (i = 0; i < group_path.length; i++) {
       group_string += "['" + group_path[i] + "']"
     }
-    group_string += "['prototype'] = '" + prototype_data + "'";
-    console.log(group_string);
+    group_string += "['prototype'] = '" + JSON.stringify(prototype_data) + "'";
     eval(group_string);
-    fs.writeFileSync(path_for_save, JSON.stringify(data));
+    file['intent'] = data;
+    fs.writeFileSync(path_for_save, JSON.stringify(file));
   })
 
   ipcMain.on("load_prototype_functions", (event) => {
