@@ -908,12 +908,13 @@ window.addEventListener('DOMContentLoaded', () => {
 
     //#endregion
     //#region Prototype
-    ipcRenderer.on('received_load_prototype_functions', (event, builtin_functions, plugin_functions, custom_functions, save_file, group_path) => {
+    ipcRenderer.on('received_load_prototype_functions', (event, builtin_functions, plugin_functions, custom_functions, save_file, group_path, prototype_data) => {
         document.getElementById("leftcard").setAttribute('data-builtin_functions', JSON.stringify(builtin_functions))
         document.getElementById("leftcard").setAttribute('data-plugin_functions', JSON.stringify(plugin_functions))
         document.getElementById("leftcard").setAttribute('data-custom_functions', JSON.stringify(custom_functions))
         document.getElementById("leftcard").setAttribute('data-save_file', JSON.stringify(save_file))
         document.getElementById("leftcard").setAttribute('data-group_path', JSON.stringify(group_path))
+        document.getElementById("leftcard").setAttribute('data-prototype_data', JSON.stringify(prototype_data))
         document.getElementById("event_listener").click();
         ipcRenderer.send('clear_prototype_save');
     })

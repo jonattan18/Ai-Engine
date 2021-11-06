@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path')
 const Store = require('electron-store');
 var os = require('os');
+const { parse } = require('path');
 require('v8-compile-cache');
 const store = new Store();
 var path_for_save;
@@ -13,6 +14,7 @@ var plugin_functions = []; //Plugin functions will be stored here for prototype 
 var custom_functions = []; //Custom functions will be stored here for prototype usage.
 var prototype_save_file = ""; //Save file from prototype intent.
 var prototype_group_path = []; //Group path for the prototype.
+var prototype_data = ""; //Get data for the prototype.
 
 function createWindow() {
   // Create the browser window.
@@ -456,7 +458,7 @@ function createWindow() {
     file = JSON.parse(file);
     if (arg2) {
       var array_from_file = file["libraries"];
-      try{if (array_from_file.indexOf(arg) > -1) { return; }}catch(err){}
+      try { if (array_from_file.indexOf(arg) > -1) { return; } } catch (err) { }
     }
     if (file["libraries"] == null || undefined) {
       var array = [arg];
@@ -659,9 +661,9 @@ function createWindow() {
     file = JSON.parse(file);
     var parse_file = file["intent"];
     var data = parse_file;
-    if(prototype_data == undefined || null){return;}
+    if (prototype_data == undefined || null) { return; }
     group_path = JSON.parse(group_path);
-    if(group_path == null || undefined){
+    if (group_path == null || undefined) {
       group_path = [];
       data['prototype'] = {};
     }
@@ -669,14 +671,14 @@ function createWindow() {
     for (i = 0; i < group_path.length; i++) {
       group_string += "['" + group_path[i] + "']"
     }
-    group_string += "['prototype'] = '" + JSON.stringify(prototype_data) + "'";
+    group_string += "['prototype'] = '" + prototype_data + "'";
     eval(group_string);
     file['intent'] = data;
     fs.writeFileSync(path_for_save, JSON.stringify(file));
   })
 
   ipcMain.on("load_prototype_functions", (event) => {
-    event.reply("received_load_prototype_functions", builtin_functions, plugin_functions, custom_functions, prototype_save_file, prototype_group_path);
+    event.reply("received_load_prototype_functions", builtin_functions, plugin_functions, custom_functions, prototype_save_file, prototype_group_path, prototype_data);
   })
 
   ipcMain.on("clear_prototype_save", (event) => {
@@ -692,6 +694,23 @@ function createWindow() {
     plugin_functions = plugin;
     custom_functions = custom;
     prototype_group_path = path;
+
+
+    var file = fs.readFileSync(path_for_save).toString();
+    file = JSON.parse(file);
+    file = file["intent"];
+    if (path == null || undefined) {
+      prototype_data = file['prototype'];
+    } else {
+      var group_string = "file";
+      for (i = 0; i < path.length; i++) {
+        group_string += "['" + path[i] + "']"
+      }
+      var temp_data = null;
+      eval('temp_data = ' + group_string);
+      prototype_data = temp_data['prototype'];
+    }
+
     mainWindow.hide();
     path = require('path')
     const prototype_window = new BrowserWindow({
@@ -734,10 +753,11 @@ function createWindow() {
   function load_custom_functions(event) {
     var file = fs.readFileSync(path_for_save).toString();
     file = JSON.parse(file);
-    try{
-    if (Object.keys(file["custom_functions"]).length >= 0) {
-      event.reply("received_load_custom_functions", file["custom_functions"]);
-    }}catch(e){}
+    try {
+      if (Object.keys(file["custom_functions"]).length >= 0) {
+        event.reply("received_load_custom_functions", file["custom_functions"]);
+      }
+    } catch (e) { }
   }
 
   ipcMain.on("create_custom_function", (event, name, async, returns, parameters, description, code) => {

@@ -14,6 +14,7 @@ window.addEventListener("DOMContentLoaded", () => {
     var custom_functions = []; //Custom functions will be stored here for prototype usage.
     var save_file = ""; //Save file will be stored here for prototype usage.
     var group_path = ""; //Group path will be stored here for prototype usage.
+    var prototype_data = null; //Get data for the prototype.
 
     window.electron.load_prototype_functions();
 
@@ -24,6 +25,7 @@ window.addEventListener("DOMContentLoaded", () => {
         custom_functions = JSON.parse(elem.getAttribute('data-custom_functions'));
         save_file = JSON.parse(elem.getAttribute('data-save_file'));
         group_path = elem.getAttribute('data-group_path');
+        prototype_data = elem.getAttribute('data-prototype_data');
 
         for (i = 0; i < builtin_functions.length; i++) {
             createcard(0, builtin_functions[i][0], builtin_functions[i][1])
@@ -36,6 +38,13 @@ window.addEventListener("DOMContentLoaded", () => {
         }
         //Default Block Tab
         document.querySelector("#built_in").click();
+
+        if(prototype_data != "undefined"){
+            prototype_data = prototype_data.replaceAll('"','');
+            prototype_data = window.atob(prototype_data);
+            prototype_data = JSON.parse(prototype_data);
+            flowy.import(prototype_data);
+        }
     })
 
     //Create card with array configuration
@@ -158,7 +167,7 @@ window.addEventListener("DOMContentLoaded", () => {
     //Functions to save the changes.
     function save_changes() {
         var changed_save = flowy.output();
-        window.electron.save_prototype(changed_save, group_path);
+        window.electron.save_prototype(window.btoa(JSON.stringify(changed_save)), group_path);
     }
 
     //Functions to check deleted functions to remove cards.
