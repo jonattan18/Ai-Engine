@@ -630,7 +630,7 @@ function createWindow() {
 
     //For Default Value
     if (group_name == "null") {
-      var group_string = 'data' + '["' + intent_name + '"]={"prototype":"","utterances":"' + utt_array + '","answers":"' + ans_array + '"}'
+      var group_string = 'data' + '["' + intent_name + '"]={"prototype":{},"utterances":"' + utt_array + '","answers":"' + ans_array + '"}'
       eval(group_string)
       file = JSON.parse(file);
       file["intent"] = data;
@@ -646,7 +646,7 @@ function createWindow() {
     for (i = 0; i < groups.length; i++) {
       group_string = group_string + "['" + groups[i] + "']"
     }
-    group_string = group_string + '["' + intent_name + '"]={"prototype":"","utterances":"' + utt_array + '","answers":"' + ans_array + '"}'
+    group_string = group_string + '["' + intent_name + '"]={"prototype":{},"utterances":"' + utt_array + '","answers":"' + ans_array + '"}'
     eval(group_string)
     file = JSON.parse(file);
     file["intent"] = data;
@@ -660,6 +660,11 @@ function createWindow() {
   ipcMain.on("save_prototype", (event, prototype_data, group_path) => {
     var file = fs.readFileSync(path_for_save).toString();
     file = JSON.parse(file);
+    if(group_path == "null"){
+      file["general_prototype"] = prototype_data;
+      fs.writeFileSync(path_for_save, JSON.stringify(file));
+      return;
+    }
     var parse_file = file["intent"];
     var data = parse_file;
     if (prototype_data == undefined || null) { return; }
@@ -698,9 +703,10 @@ function createWindow() {
 
     var file = fs.readFileSync(path_for_save).toString();
     file = JSON.parse(file);
+    var general_prototype = file["general_prototype"];
     file = file["intent"];
     if (path == null || undefined) {
-      prototype_data = file['prototype'];
+      prototype_data = general_prototype;
     } else {
       var group_string = "file";
       for (i = 0; i < path.length; i++) {

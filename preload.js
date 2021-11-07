@@ -156,6 +156,7 @@ window.addEventListener('DOMContentLoaded', () => {
     //#region Home
     ipcRenderer.on('received_load_home', (event, arg) => {
         const platforms = arg.platforms;
+        if (platforms == [] || platforms == null || platforms == {} || platforms == undefined) { return; }
         if (platforms.indexOf('web') > -1) { document.getElementById("web_check").style.display = "block" } else { document.getElementById("web_check").style.display = "none" }
         if (platforms.indexOf('react') > -1) { document.getElementById("react_check").style.display = "block" } else { document.getElementById("react_check").style.display = "none" }
         if (platforms.indexOf('linux') > -1) { document.getElementById("linux_check").style.display = "block" } else { document.getElementById("linux_check").style.display = "none" }
@@ -172,7 +173,7 @@ window.addEventListener('DOMContentLoaded', () => {
     //#region Theme
     ipcRenderer.on('received_load_theme_tab', (event, arg) => {
         var tab_array = [];
-        if (arg == [] || arg == null || arg == {}) { document.getElementById("slideshow_theme_preview").style.display = "none"; document.getElementById("slideshow_theme_select").style.display = "none"; }
+        if (arg == [] || arg == null || arg == {} || arg == undefined) { document.getElementById("slideshow_theme_preview").style.display = "none"; document.getElementById("slideshow_theme_select").style.display = "none"; return; }
         if (arg.indexOf('web') > -1) { document.getElementById("web_theme").style.display = "inline-block"; tab_array.push(document.getElementById("web_theme")); } else { document.getElementById("web_theme").style.display = "none"; }
         if (arg.indexOf('react') > -1) { document.getElementById("react_theme").style.display = "inline-block"; tab_array.push(document.getElementById("react_theme")); } else { document.getElementById("react_theme").style.display = "none"; }
         if (arg.indexOf('linux') > -1) { document.getElementById("linux_theme").style.display = "inline-block"; tab_array.push(document.getElementById("linux_theme")); } else { document.getElementById("linux_theme").style.display = "none"; }
@@ -231,6 +232,9 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     ipcRenderer.on('received_load_plugins', (event, arg, plugins_file) => {
+        if (arg == null || arg == undefined || arg == []) {
+            return;
+        }
         var plugins = JSON.parse(arg);
         clear_plugin_dataset(); //Found in functions section.
         clear_plugin_functions(); //Found in functions section.
@@ -443,7 +447,9 @@ window.addEventListener('DOMContentLoaded', () => {
 
                         //Create an group
                         var group_it_arr = group_iterator_arr.slice(0, -1);
-                        iterate_document(group_it_arr).querySelector(".inner_body").insertAdjacentHTML('afterbegin', '<div class="teach_groups" id="' + arg[j] + '"> <div class="group_inside"><img class="arrow collapse" src="./img/arrow.png"><div class="group_name">' + arg[j] + '</div><button class="group_button group_delete"><img src="./img/delete.png"></button><button class="group_button group_edit"><img src="./img/pencil.png"></button><button class="group_button group_add"><img src="./img/group.png"></button><button class="group_button intent_add"><img src="./img/plus.png"></button></div><div class="inner_body"></div></div>')
+                        try {
+                            iterate_document(group_it_arr).querySelector(".inner_body").insertAdjacentHTML('afterbegin', '<div class="teach_groups" id="' + arg[j] + '"> <div class="group_inside"><img class="arrow collapse" src="./img/arrow.png"><div class="group_name">' + arg[j] + '</div><button class="group_button group_delete"><img src="./img/delete.png"></button><button class="group_button group_edit"><img src="./img/pencil.png"></button><button class="group_button group_add"><img src="./img/group.png"></button><button class="group_button intent_add"><img src="./img/plus.png"></button></div><div class="inner_body"></div></div>')
+                        } catch (err) {      }
                     }
                 }
             }

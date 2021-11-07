@@ -39,6 +39,7 @@ window.addEventListener("DOMContentLoaded", () => {
         document.querySelector("#built_in").click();
 
         if (prototype_data != "{}") {
+            console.log(prototype_data);
             prototype_data = JSON.parse(prototype_data);
             flowy.import(prototype_data);
         }
