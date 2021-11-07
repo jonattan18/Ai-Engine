@@ -8,10 +8,12 @@ body, html {
     background-color: #FBFBFB;
     height: 100%;
 }
+
 #names {
     display: inline-block;
     vertical-align: top;
 }
+
 #title {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     font-weight: 500;
@@ -19,6 +21,7 @@ body, html {
     color: #393C44;
     margin-bottom: 0px;
 }
+
 #subtitle {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     font-weight: 500;
@@ -26,11 +29,13 @@ body, html {
     font-size: 14px;
     margin-top: 5px;
 }
+
 #leftside {
     display: inline-block;
     vertical-align: middle;
     margin-left: 20px;
 }
+
 #leftcard {
     width: 363px;
     background-color: #FFF;
@@ -42,57 +47,68 @@ body, html {
     position: absolute;
     z-index: 2;
 }
+
 #search input {
     width: 318px;
     height: 40px;
     background-color: #FFF;
     border: 1px solid #E8E8EF;
     box-sizing: border-box;
-    box-shadow: 0px 2px 8px rgba(34,34,87,0.05);
+    box-shadow: 0px 2px 8px rgba(34, 34, 87, 0.05);
     border-radius: 5px;
     text-indent: 35px;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     font-size: 16px;
 }
-::-webkit-input-placeholder { /* Edge */
-  color: #C9C9D5;
+
+::-webkit-input-placeholder {
+    /* Edge */
+    color: #C9C9D5;
 }
 
-:-ms-input-placeholder { /* Internet Explorer 10-11 */
-  color: #C9C9D5
+:-ms-input-placeholder {
+    /* Internet Explorer 10-11 */
+    color: #C9C9D5
 }
 
 ::placeholder {
-  color: #C9C9D5;
+    color: #C9C9D5;
 }
+
 #search img {
-    position: absolute; 
+    position: absolute;
     margin-top: 10px;
     width: 18px;
     margin-left: 12px;
 }
+
 #header {
     font-size: 20px;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     font-weight: bold;
     color: #393C44;
 }
+
 #subnav {
     border-bottom: 1px solid #E8E8EF;
     width: calc(100% + 20px);
     margin-left: -20px;
     margin-top: 10px;
 }
+
 .navdisabled {
-    transition: all .3s cubic-bezier(.05,.03,.35,1);
+    transition: all .3s cubic-bezier(.05, .03, .35, 1);
 }
+
 .navdisabled:hover {
     cursor: pointer;
     opacity: .5;
 }
+
 .navactive {
     color: #393C44!important;
 }
+
 #built_in {
     margin-left: 20px;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
@@ -105,14 +121,16 @@ body, html {
     line-height: 48px;
     display: inline-block;
 }
+
 .navactive:after {
     display: block;
     content: "";
-    width:  100%;
+    width: 100%;
     height: 4px;
     background-color: #217CE8;
     margin-top: -4px;
 }
+
 #plugin {
     display: inline-block;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
@@ -124,6 +142,7 @@ body, html {
     width: calc(88% / 3);
     text-align: center;
 }
+
 #custom {
     width: calc(88% / 3);
     display: inline-block;
@@ -135,50 +154,59 @@ body, html {
     line-height: 48px;
     text-align: center;
 }
+
 .blockelem:first-child {
     margin-top: 20px
 }
+
 .blockelem {
     padding-top: 10px;
     width: 318px;
     border: 1px solid transparent;
     transition-property: box-shadow, height;
     transition-duration: .2s;
-    transition-timing-function: cubic-bezier(.05,.03,.35,1);
+    transition-timing-function: cubic-bezier(.05, .03, .35, 1);
     border-radius: 5px;
     box-shadow: 0px 0px 30px rgba(22, 33, 74, 0);
     box-sizing: border-box;
 }
+
 .blockelem:hover {
     box-shadow: 0px 4px 30px rgba(22, 33, 74, 0.08);
     border-radius: 5px;
     background-color: #FFF;
     cursor: pointer;
 }
+
 .grabme, .blockico {
     display: inline-block;
 }
+
 .grabme {
     margin-top: 10px;
     margin-left: 10px;
     margin-bottom: -14px;
     width: 15px;
 }
+
 #blocklist {
     height: calc(100% - 220px);
     overflow: auto;
 }
+
 #proplist {
     height: calc(100% - 305px);
     overflow: auto;
     margin-top: -30px;
     padding-top: 30px;
 }
+
 .blockin {
     display: inline-block;
     vertical-align: top;
     margin-left: 12px;
 }
+
 .blockico {
     width: 36px;
     height: 36px;
@@ -187,24 +215,28 @@ body, html {
     text-align: center;
     white-space: nowrap;
 }
+
 .blockico span {
     height: 100%;
     width: 0px;
     display: inline-block;
     vertical-align: middle;
 }
+
 .blockico img {
     vertical-align: middle;
     margin-left: auto;
     margin-right: auto;
     display: inline-block;
 }
+
 .blocktext {
     display: inline-block;
     width: 220px;
     vertical-align: top;
     margin-left: 12px
 }
+
 .blocktitle {
     margin: 0px!important;
     padding: 0px!important;
@@ -213,6 +245,7 @@ body, html {
     font-size: 16px;
     color: #393C44;
 }
+
 .blockdesc {
     margin-top: 5px;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
@@ -220,10 +253,12 @@ body, html {
     font-size: 14px;
     line-height: 21px;
 }
+
 .blockdisabled {
     background-color: #F0F2F9;
     opacity: .5;
 }
+
 #closecard {
     position: absolute;
     margin-left: 340px;
@@ -234,12 +269,14 @@ body, html {
     border-top: 1px solid #E8E8EF;
     width: 53px;
     height: 53px;
-    text-align: center; 
+    text-align: center;
     z-index: 10;
 }
+
 #closecard img {
     margin-top: 15px
 }
+
 #canvas {
     position: absolute;
     width: calc(100% - 361px);
@@ -249,11 +286,13 @@ body, html {
     z-index: 0;
     overflow: auto;
 }
+
 .inputlabel {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     font-size: 14px;
     color: #253134;
 }
+
 .dropme {
     background-color: #FFF;
     border-radius: 5px;
@@ -268,18 +307,22 @@ body, html {
     width: 287px;
     margin-bottom: 25px;
 }
+
 .dropme img {
     margin-top: 17px;
     float: right;
     margin-right: 15px;
 }
+
 .checkus {
     margin-bottom: 10px;
 }
+
 .checkus img {
     display: inline-block;
     vertical-align: middle;
 }
+
 .checkus p {
     display: inline-block;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
@@ -287,6 +330,7 @@ body, html {
     vertical-align: middle;
     margin-left: 10px;
 }
+
 #divisionthing {
     height: 1px;
     width: 100%;
@@ -295,6 +339,7 @@ body, html {
     right: 0px;
     bottom: 80;
 }
+
 #removeblock {
     border-radius: 5px;
     position: absolute;
@@ -307,21 +352,30 @@ body, html {
     line-height: 38px;
     color: #253134;
     border: 1px solid #E8E8EF;
-    transition: all .3s cubic-bezier(.05,.03,.35,1);
+    transition: all .3s cubic-bezier(.05, .03, .35, 1);
 }
+
 #removeblock:hover {
     cursor: pointer;
     opacity: .5;
 }
+
 .noselect {
-  -webkit-touch-callout: none; /* iOS Safari */
-    -webkit-user-select: none; /* Safari */
-     -khtml-user-select: none; /* Konqueror HTML */
-       -moz-user-select: none; /* Old versions of Firefox */
-        -ms-user-select: none; /* Internet Explorer/Edge */
-            user-select: none; /* Non-prefixed version, currently
+    -webkit-touch-callout: none;
+    /* iOS Safari */
+    -webkit-user-select: none;
+    /* Safari */
+    -khtml-user-select: none;
+    /* Konqueror HTML */
+    -moz-user-select: none;
+    /* Old versions of Firefox */
+    -ms-user-select: none;
+    /* Internet Explorer/Edge */
+    user-select: none;
+    /* Non-prefixed version, currently
                                   supported by Chrome, Opera and Firefox */
 }
+
 .blockyname {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     font-weight: 500;
@@ -331,21 +385,25 @@ body, html {
     margin-left: 8px;
     font-size: 16px;
 }
+
 .blockyleft img {
     display: inline-block;
     vertical-align: middle;
 }
+
 .blockyleft {
     display: inline-block;
     margin-left: 20px;
     pointer-events: none;
 }
+
 .blockydiv {
     width: 100%;
     height: 1px;
     background-color: #E9E9EF;
     pointer-events: none;
 }
+
 .blockyinfo {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     font-size: 14px;
@@ -353,8 +411,9 @@ body, html {
     margin-top: 15px;
     text-indent: 20px;
     margin-bottom: 20px;
-    pointer-events: none;   
+    pointer-events: none;
 }
+
 .blockyinfo span {
     color: #253134;
     font-weight: 500;
@@ -363,11 +422,13 @@ body, html {
     line-height: 20px;
     text-indent: 0px;
 }
+
 .block {
     background-color: #FFF;
     margin-top: 0px!important;
     box-shadow: 0px 4px 30px rgba(22, 33, 74, 0.05);
 }
+
 .selectedblock {
     border: 2px solid #217CE8;
     box-shadow: 0px 4px 30px rgba(22, 33, 74, 0.08);
@@ -378,39 +439,43 @@ body, html {
         display: none;
     }
 }
+
 @media only screen and (max-width: 560px) {
     #names {
         display: none;
-    }   
+    }
 }
-
 
 #toast-container {
     display: block;
     position: fixed;
     z-index: 10000;
 }
-@media only screen and (max-width : 540px) {
+
+@media only screen and (max-width: 540px) {
     #toast-container {
         min-width: 100%;
         bottom: 0;
-   }
+    }
 }
-@media only screen and (min-width : 541px) and (max-width : 768px) {
+
+@media only screen and (min-width: 541px) and (max-width: 768px) {
     #toast-container {
         position: fixed;
         bottom: 0;
         left: 50%;
         transform: translateX(-270px);
-   }
+    }
 }
-@media only screen and (min-width : 769px) {
+
+@media only screen and (min-width: 769px) {
     #toast-container {
         left: 32px;
         bottom: 32px;
         max-width: 90%;
-   }
+    }
 }
+
 .toast {
     border-radius: 2px;
     top: 35px;
@@ -434,50 +499,57 @@ body, html {
     justify-content: space-between;
     user-select: none;
 }
+
 .toast .btn, .toast .btn-flat {
     color: #00e676;
     margin: 0;
     margin-left: 3rem;
 }
-@media only screen and (max-width : 540px) {
+
+@media only screen and (max-width: 540px) {
     .toast {
         width: 100%;
         border-radius: 0;
-   }
+    }
 }
-@media only screen and (min-width : 541px) and (max-width : 768px) {
+
+@media only screen and (min-width: 541px) and (max-width: 768px) {
     .toast {
         width: 540px;
-   }
+    }
 }
-@media only screen and (min-width : 769px) {
+
+@media only screen and (min-width: 769px) {
     .toast {
         float: left;
-   }
+    }
 }
 
 ::-webkit-scrollbar {
     width: 6px;
-    height: 6px; 
-  }
-  
-  /* Track */
-  ::-webkit-scrollbar-track {
-    background: #f1f1f1; 
-  }
-   
-  /* Handle */
-  ::-webkit-scrollbar-thumb {
+    height: 6px;
+}
+
+/* Track */
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+/* Handle */
+
+::-webkit-scrollbar-thumb {
     background: #888;
     border-radius: 7px;
-  }
-  
-  /* Handle on hover */
-  ::-webkit-scrollbar-thumb:hover {
-    background: #555; 
-  }
+}
 
-  .show_card_warning_wrapper {
+/* Handle on hover */
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.show_card_warning_wrapper {
     display: none;
     top: 0%;
     animation: fadein 0.5s;
@@ -497,9 +569,9 @@ body, html {
     width: 400px;
     height: 180px;
     position: absolute;
-    top:  50%;
+    top: 50%;
     left: 50%;
-    transform: translate(-50%,-50%);
+    transform: translate(-50%, -50%);
 }
 
 .show_card_warning_title {
@@ -528,18 +600,18 @@ body, html {
     text-align: center;
     cursor: pointer;
     animation: fadein 2s;
-    transition: color .13s ease-in-out,background .13s ease-in-out,opacity .13s ease-in-out,box-shadow .13s ease-in-out;
-  }
-  
-  .show_card_warning_yes:active {
+    transition: color .13s ease-in-out, background .13s ease-in-out, opacity .13s ease-in-out, box-shadow .13s ease-in-out;
+}
+
+.show_card_warning_yes:active {
     background-color: #006AE8;
-  }
-  
-  .show_card_warning_yes:hover {
+}
+
+.show_card_warning_yes:hover {
     background-color: #1C84FF;
-  }
-  
-  .show_card_warning_no {
+}
+
+.show_card_warning_no {
     position: absolute;
     margin-left: 50%;
     margin-top: 10px;
@@ -554,38 +626,37 @@ body, html {
     text-align: center;
     cursor: pointer;
     animation: fadein 2s;
-    transition: color .13s ease-in-out,background .13s ease-in-out,opacity .13s ease-in-out,box-shadow .13s ease-in-out;
-  }
-  
-  .show_card_warning_no:active {
+    transition: color .13s ease-in-out, background .13s ease-in-out, opacity .13s ease-in-out, box-shadow .13s ease-in-out;
+}
+
+.show_card_warning_no:active {
     background-color: rgb(230, 230, 230);
-  }
-  
-  .show_card_warning_no:hover {
+}
+
+.show_card_warning_no:hover {
     background-color: rgb(230, 230, 230);
-  }
+}
 
-  .delete_warning_button {
-      display: none;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-      font-weight: 500;
-      font-size: 18px;
-      align-items: center;
-      color: #393C44;
-      position: fixed;
-      width: 320px;
-      height: 50px;
-      margin-top: -20px;
-      background-color: #ffffff;
-      border-color: black;
-      border-width: 1.5px;
-      border-radius: 7px;
-      box-shadow: 0 3px 10px rgb(0 0 0 / 0.2);
-      transition: 0.5s;
-  }
+.delete_warning_button {
+    display: none;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    align-items: center;
+    color: #393C44;
+    position: fixed;
+    width: 320px;
+    height: 50px;
+    margin-top: -20px;
+    background-color: #ffffff;
+    border-color: black;
+    border-width: 1.5px;
+    border-radius: 7px;
+    box-shadow: 0 3px 10px rgb(0 0 0 / 0.2);
+    transition: 0.5s;
+}
 
-  .delete_warning_button:hover {
-      transition: 0.5s;
-      box-shadow: none;
-  }
-
+.delete_warning_button:hover {
+    transition: 0.5s;
+    box-shadow: none;
+}

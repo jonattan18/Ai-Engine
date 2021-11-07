@@ -1,6 +1,5 @@
-html 
-{   
-    overflow:hidden;
+html {
+    overflow: hidden;
     width: 60px;
     top: 0px;
     left: 0px;
@@ -37,10 +36,14 @@ html
 }
 
 ::-webkit-scrollbar {
-    width: 0;  /* Remove scrollbar space */
-    background: transparent;  /* Optional: just make scrollbar invisible */
+    width: 0;
+    /* Remove scrollbar space */
+    background: transparent;
+    /* Optional: just make scrollbar invisible */
 }
+
 /* Optional: show position indicator in red */
+
 ::-webkit-scrollbar-thumb {
     background: transparent;
 }
