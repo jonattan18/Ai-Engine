@@ -276,11 +276,11 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById("libraries_close").addEventListener('click', () => {
         document.getElementById("libraries_wrapper").style.display = "none";
     })
-   
-   /* document.getElementById("libraries_wrapper").addEventListener('click', () => {
-        document.getElementById("libraries_wrapper").style.display = "none";
-    })*/
-    
+
+    /* document.getElementById("libraries_wrapper").addEventListener('click', () => {
+         document.getElementById("libraries_wrapper").style.display = "none";
+     })*/
+
     document.getElementById("search_library_input").addEventListener('input', () => {
         if (document.getElementById("search_library_input").value == "") { return; }
         var libraries = document.querySelectorAll('div.libraries_body div');
@@ -298,6 +298,28 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById("side_teach").click();
     window.electron.load_teach();
     var teach_already_creating = 0;
+
+    document.getElementById("search_teach").addEventListener('input', () => {
+        var input = document.getElementById("search_teach_input").value;
+        var elem = document.getElementById("teach_command_body").querySelectorAll('div.intent_name');
+        var groups = document.querySelectorAll('div.teach_groups');
+
+        //Hide all group of intents
+        for (i = 0; i < groups.length; i++) {
+            groups[i].style.display = "none";
+        }
+
+        //Find the searched elements and show them
+        for (i = 0; i < elem.length; i++) {
+            if (elem[i].innerHTML.toLowerCase().includes(input.toLowerCase())) {
+                elem[i].parentElement.parentElement.style.display = "block";
+                elem[i].closest('div.teach_groups').style.display = "block";
+            }else{
+                elem[i].parentElement.parentElement.style.display = "none";
+            }
+        }
+
+    })
 
     document.getElementById("create_intent_save").addEventListener('click', () => {
         var intent_name = document.getElementById("create_intent_name").value;
@@ -561,7 +583,7 @@ window.addEventListener('DOMContentLoaded', () => {
             require.config({ paths: { vs: './node_modules/monaco-editor/min/vs' } }); //Monoco Initialization
             require(['vs/editor/editor.main'], function () {
                 var code_value = 'function your_function_name() {\n \tconsole.log("Hello world!"); \n}'
-                if(document.getElementById("functions_wrapper").hasAttribute("data-code")){
+                if (document.getElementById("functions_wrapper").hasAttribute("data-code")) {
                     code_value = document.getElementById("functions_wrapper").getAttribute('data-code');
                     code_value = window.atob(code_value);
                 }
@@ -604,7 +626,7 @@ window.addEventListener('DOMContentLoaded', () => {
         var function_returns = document.getElementById("monoco-function_returns").value;
         var function_async = document.getElementById("monoco-function_async").value;
         var encoded_editor_value = window.btoa(editor_value);
-        console.log(old_function_name+function_name+function_async+function_returns+function_parameters+function_description)
+        console.log(old_function_name + function_name + function_async + function_returns + function_parameters + function_description)
         window.electron.update_custom_function(old_function_name, "custom_" + function_name, function_async, function_returns, function_parameters, function_description, encoded_editor_value);
         document.getElementById("monoco_wrapper").style.display = 'none';
         document.getElementById("monoco-editor_container").innerHTML = '';
