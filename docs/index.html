@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <title>Document</title>
@@ -8,15 +9,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
   <link rel="stylesheet" href="./theme/vue.css">
 </head>
+
 <body>
   <div id="app"></div>
   <script>
     window.$docsify = {
-      name: '',
-      repo: ''
+      loadSidebar: true,
+      subMaxLevel: 2,
+      
+      // Search Settings
+      search: {
+        paths: "auto",
+        placeholder: 'Type to search',
+        noData: 'No Results!',
+        depth: 1,
+        hideOtherSidebarContent: false,
+        namespace: 'website-1',
+      }
     }
   </script>
   <!-- Docsify v4 -->
   <script src="./core/docsify.js"></script>
+  <script src="./core/zoom.js"></script>
+  <script src="./core/search.js"></script>
 </body>
+
 </html>
