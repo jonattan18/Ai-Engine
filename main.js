@@ -7,6 +7,7 @@ const Store = require('electron-store');
 var os = require('os');
 const { parse } = require('path');
 require('v8-compile-cache');
+const tjson = require('json-simple');
 const store = new Store();
 var path_for_save;
 var builtin_functions = []; //Builtin functions will be stored here for prototype usage.
@@ -645,7 +646,7 @@ function createWindow() {
     for (i = 0; i < groups.length; i++) {
       group_string = group_string + "['" + groups[i] + "']"
     }
-    group_string = group_string + '["' + intent_name + '"]={"prototype":"","utterances":"' + utt_array + '","answers":"' + ans_array + '"}'
+    group_string = group_string + '["' + intent_name + '"]={"prototype":{},"utterances":"' + utt_array + '","answers":"' + ans_array + '"}'
     eval(group_string)
     file = JSON.parse(file);
     file["intent"] = data;
@@ -671,7 +672,7 @@ function createWindow() {
     for (i = 0; i < group_path.length; i++) {
       group_string += "['" + group_path[i] + "']"
     }
-    group_string += "['prototype'] = '" + prototype_data + "'";
+    group_string += "['prototype'] = prototype_data";
     eval(group_string);
     file['intent'] = data;
     fs.writeFileSync(path_for_save, JSON.stringify(file));
@@ -694,7 +695,6 @@ function createWindow() {
     plugin_functions = plugin;
     custom_functions = custom;
     prototype_group_path = path;
-
 
     var file = fs.readFileSync(path_for_save).toString();
     file = JSON.parse(file);

@@ -12,7 +12,6 @@ window.addEventListener("DOMContentLoaded", () => {
     var builtin_functions = []; //Builtin functions will be stored here for prototype usage.
     var plugin_functions = []; //Plugin functions will be stored here for prototype usage.
     var custom_functions = []; //Custom functions will be stored here for prototype usage.
-    var save_file = ""; //Save file will be stored here for prototype usage.
     var group_path = ""; //Group path will be stored here for prototype usage.
     var prototype_data = null; //Get data for the prototype.
 
@@ -39,9 +38,7 @@ window.addEventListener("DOMContentLoaded", () => {
         //Default Block Tab
         document.querySelector("#built_in").click();
 
-        if(prototype_data != "undefined"){
-            prototype_data = prototype_data.replaceAll('"','');
-            prototype_data = window.atob(prototype_data);
+        if (prototype_data != "{}") {
             prototype_data = JSON.parse(prototype_data);
             flowy.import(prototype_data);
         }
@@ -101,12 +98,10 @@ window.addEventListener("DOMContentLoaded", () => {
         if (tempblock) {
             tempblock.classList.remove("blockdisabled");
         }
-        save_changes(); //Save changes to the file.
     }
 
     // When a block is rearranged
     function onRearrange(block, parent) {
-        save_changes(); //Save changes to the file.
         return true;
     }
 
@@ -150,16 +145,10 @@ window.addEventListener("DOMContentLoaded", () => {
                     Materialize.toast('Deleted ' + event.target.id, 3000);
                 }
         }
-        save_changes(); //Save changes to the file.
     }
 
     //Event Listeners
     addEventListener("mousedown", remove_element, false);
-
-    //Check if save_file is not empty.
-    if (save_file.length > 0) {
-        flowy.import(save_file);
-    }
 
     //Check for deleted function.
     deleted_functions();
@@ -167,8 +156,15 @@ window.addEventListener("DOMContentLoaded", () => {
     //Functions to save the changes.
     function save_changes() {
         var changed_save = flowy.output();
-        window.electron.save_prototype(window.btoa(JSON.stringify(changed_save)), group_path);
+        if (changed_save == undefined) {
+            window.electron.save_prototype({}, group_path);
+        } else {
+            window.electron.save_prototype(changed_save, group_path);
+        }
     }
+
+    //Event listener for auto save.
+    addEventListener("mouseup", save_changes, false);
 
     //Functions to check deleted functions to remove cards.
     function deleted_functions() {
