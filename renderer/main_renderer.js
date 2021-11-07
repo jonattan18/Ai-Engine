@@ -276,9 +276,11 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById("libraries_close").addEventListener('click', () => {
         document.getElementById("libraries_wrapper").style.display = "none";
     })
-    document.getElementById("libraries_wrapper").addEventListener('click', () => {
+   
+   /* document.getElementById("libraries_wrapper").addEventListener('click', () => {
         document.getElementById("libraries_wrapper").style.display = "none";
-    })
+    })*/
+    
     document.getElementById("search_library_input").addEventListener('input', () => {
         if (document.getElementById("search_library_input").value == "") { return; }
         var libraries = document.querySelectorAll('div.libraries_body div');
@@ -342,19 +344,10 @@ window.addEventListener('DOMContentLoaded', () => {
         document.getElementById("edit_intent_wrapper").style.display = "none";
     })
 
-    /*document.getElementById("edit_intent_wrapper").addEventListener('click', () => {
-        document.getElementById("edit_intent_wrapper").style.display = "none";
-    })*/
-
     document.getElementById("edit_group_close").addEventListener('click', () => {
         document.getElementById("edit_group_name").value = "";
         document.getElementById("edit_group_wrapper").style.display = "none";
     })
-
-    /*document.getElementById("edit_group_wrapper").addEventListener('click', () => {
-        document.getElementById("edit_group_name").value = "";
-        document.getElementById("edit_group_wrapper").style.display = "none";
-    })*/
 
     document.getElementById("edit_group_save").addEventListener('click', () => {
         var user_input = document.getElementById("edit_group_name").value;
