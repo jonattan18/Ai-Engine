@@ -646,7 +646,7 @@ function createWindow() {
     for (i = 0; i < groups.length; i++) {
       group_string = group_string + "['" + groups[i] + "']"
     }
-    group_string = group_string + '["' + intent_name + '"]={"prototype":{},"utterances":"' + utt_array + '","answers":"' + ans_array + '"}'
+    group_string = group_string + '["' + intent_name + '"]={"prototype":"","utterances":"' + utt_array + '","answers":"' + ans_array + '"}'
     eval(group_string)
     file = JSON.parse(file);
     file["intent"] = data;
