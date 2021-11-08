@@ -24,6 +24,7 @@ function createWindow() {
     height: 650,
     minWidth: 1150,
     minHeight: 650,
+    icon: __dirname + './icon.png',
     autoHideMenuBar: true,
     contextIsolation: true,
     webPreferences: {
@@ -724,6 +725,7 @@ function createWindow() {
       height: 650,
       minWidth: 1150,
       minHeight: 650,
+      icon: __dirname + './icon.png',
       autoHideMenuBar: true,
       webPreferences: {
         preload: path.join(__dirname, 'preload.js')
