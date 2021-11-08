@@ -47,4 +47,3 @@ You can open an already created or shared project by following these steps.
 * A dialog box will prompt you to select existing save file.
 * After selecting the file, click on open in dialog box to open it. 
 * [Note] The file extension will end with ``.oss``
-

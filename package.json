@@ -1,11 +1,11 @@
 {
-  "name": "bot-creator",
-  "productName": "bot creator",
-  "description": "My Electron application description",
-  "keywords": [],
+  "name": "ai-engine",
+  "productName": "Ai Engine",
+  "description": "Ai Engine is used to create complex Ai with ease.",
+  "keywords": ["ai","engine","aiengine","ai-engine"],
   "main": "./main.js",
   "version": "1.0.0",
-  "author": "Jonattan",
+  "author": "Ai Projekt",
   "scripts": {
     "start": "electron ."
   },
