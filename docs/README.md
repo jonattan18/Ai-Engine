@@ -2,4 +2,4 @@
 
 # Ai Engine
 
-> Ai Engine used to create advanced Ai's easily with the help of Ai Engine software.
+> Ai Engine used to create complex Ai Systems with ease.
