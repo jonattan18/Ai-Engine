@@ -1,4 +1,4 @@
-![Logo](./logo.png 'Logo')
+![](/_images/introduction/logo_animation.gif "-gifcontrol-disabled;")
 
 # Ai Engine
 
