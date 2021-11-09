@@ -2,4 +2,4 @@
 
 # Ai Engine
 
-> Ai Engine used to create complex Ai Systems with ease.
+> Tool used to create complex Ai systems with ease.

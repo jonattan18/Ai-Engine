@@ -7,8 +7,8 @@
    - [Side Menu](pages/side-menu.md)
 
 - Navigation Bar
-   - [Home]()
-   - [Theme]()
-   - [Plugin]()
-   - [Train]()
-   - [Lab]()
+   - [Home](pages/navigation/home.md)
+   - [Theme](pages/navigation/theme.md)
+   - [Plugin](pages/navigation/plugin.md)
+   - [Train](pages/navigation/train.md)
+   - [Lab](pages/navigation/lab.md)
