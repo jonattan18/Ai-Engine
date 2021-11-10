@@ -4,6 +4,8 @@ window.addEventListener('DOMContentLoaded', () => {
     $(window).on('mousedown', function(e) {
         if( e.which == 2 ) {
            e.preventDefault();
+           var help_plot = e.target.getAttribute('data-aux');
+           
         }
      });
 
@@ -20,23 +22,23 @@ window.addEventListener('DOMContentLoaded', () => {
     //#region Side Bar
     document.getElementById("side_home").addEventListener('click', () => {
         select_button(document.getElementById("side_home"));
-        change_page(document.getElementById("home"));
+        change_page(document.getElementById("home"), "Home");
     })
     document.getElementById("side_theme").addEventListener('click', () => {
         select_button(document.getElementById("side_theme"));
-        change_page(document.getElementById("theme"));
+        change_page(document.getElementById("theme"), "Theme");
     })
     document.getElementById("side_plugin").addEventListener('click', () => {
         select_button(document.getElementById("side_plugin"));
-        change_page(document.getElementById("plugin"));
+        change_page(document.getElementById("plugin"), "Plugin");
     })
     document.getElementById("side_teach").addEventListener('click', () => {
         select_button(document.getElementById("side_teach"));
-        change_page(document.getElementById("teach"));
+        change_page(document.getElementById("teach"), "Train");
     })
     document.getElementById("side_lab").addEventListener('click', () => {
         select_button(document.getElementById("side_lab"));
-        change_page(document.getElementById("lab"));
+        change_page(document.getElementById("lab"), "Lab");
     })
     document.getElementById("side_update").addEventListener('click', () => {
         document.getElementById("update_wrapper").style.display = "block";
@@ -69,10 +71,13 @@ window.addEventListener('DOMContentLoaded', () => {
             selected_element.classList.remove('side_menu_selected_anim');
         }, 500)
     }
-    function change_page(selected_page) {
+    function change_page(selected_page, auxname) {
         var pages = document.querySelectorAll('div.main_body span');
         for (i = 0; i < pages.length; i++) { pages[i].style.display = "none"; }
         selected_page.style.display = "block";
+
+        //Set aux click action for body.
+        document.getElementsByTagName("body")[0].setAttribute("data-aux", auxname);
     }
     //#endregion
 
