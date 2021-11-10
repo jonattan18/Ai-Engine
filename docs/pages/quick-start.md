@@ -1,5 +1,7 @@
 # Quick Start
 
+?> If you scared of light mode, then choose dark 🙄.
+
 Quick way to set-up Ai Engine.
 * Purchase AI Engine from CodeCanyon Official Site.
 * Download the purchased file from the site.
