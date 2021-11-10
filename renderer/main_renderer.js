@@ -295,7 +295,6 @@ window.addEventListener('DOMContentLoaded', () => {
     //#endregion
 
     //#region Teach
-    document.getElementById("side_teach").click();
     window.electron.load_teach();
     var teach_already_creating = 0;
 
