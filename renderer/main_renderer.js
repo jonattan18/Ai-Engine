@@ -1,9 +1,11 @@
 window.addEventListener('DOMContentLoaded', () => {
 
-    //Prevent Aux Click
-    document.addEventListener('auxclick', (e) => {
-        e.preventDefault();
-    })
+    //Prevent Middle button click (Aux Button)
+    $(window).on('mousedown', function(e) {
+        if( e.which == 2 ) {
+           e.preventDefault();
+        }
+     });
 
     //#region Update
     var update_webview = document.getElementById("update_webview")
