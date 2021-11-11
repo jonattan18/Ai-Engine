@@ -264,6 +264,25 @@ function createWindow() {
   ipcMain.on("get_settings_details", (event) => {
     event.reply('received_settings_details', [app.getVersion(), os.type() + " " + os.release()]);
   })
+  ipcMain.on("open_help", (event, aux = null) => {
+    var docs_url = './docs/#';
+    if(aux != null){
+      docs_url += '/#/' + aux;
+    }
+    // Create the browser window.
+    const helpWindow = new BrowserWindow({
+      width: 1150,
+      height: 650,
+      minWidth: 1150,
+      minHeight: 650,
+      icon: __dirname + './icon.png',
+      autoHideMenuBar: true,
+      contextIsolation: true,
+    })
+    // and load the index.html of the docsify.
+    helpWindow.loadFile(docs_url)
+    helpWindow.maximize();
+  })
   ipcMain.on("open_website", (event) => {
     shell.openExternal("http://www.github.com")
     event.reply("show_error_message", "Website Opened in your default browser.");
@@ -661,7 +680,7 @@ function createWindow() {
   ipcMain.on("save_prototype", (event, prototype_data, group_path) => {
     var file = fs.readFileSync(path_for_save).toString();
     file = JSON.parse(file);
-    if(group_path == "null"){
+    if (group_path == "null") {
       file["general_prototype"] = prototype_data;
       fs.writeFileSync(path_for_save, JSON.stringify(file));
       return;

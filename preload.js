@@ -41,6 +41,7 @@ window.addEventListener('DOMContentLoaded', () => {
             update_title: () => { ipcRenderer.send('update_title') },
             get_settings_details: () => { ipcRenderer.send('get_settings_details') },
             open_website: () => { ipcRenderer.send('open_website') },
+            open_help: (aux) => { ipcRenderer.send('open_help', aux) },
             clear_all_data: () => { ipcRenderer.send('clear_data') },
             //#endregion
             //#region Home

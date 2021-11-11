@@ -314,50 +314,6 @@ a[href^="http://"], a[href^="https://"], a[href^="ftp://"] {
   /*when theme available right: 270px;*/
 }
 
-.help_wrapper {
-  display: none;
-  top: 0%;
-  animation: fadein 0.5s;
-  left: 0%;
-  position: fixed;
-  bottom: -50px;
-  width: 100%;
-  z-index: 999;
-  background-color: #3838386b;
-  transition-duration: 0.5s;
-}
-
-.help_container {
-  border-radius: 7px !important;
-  background: rgb(255, 255, 255);
-  box-shadow: 0 0 6px rgba(0, 0, 0, 0.377);
-  width: 800px;
-  height: 500px;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.help_container .help_webview {
-  width: 800px;
-  height: 500px;
-  position: absolute;
-  border-radius: 7px !important;
-}
-
-.help_container .help_close {
-  position: absolute;
-  right: 15px;
-  top: 15px;
-}
-
-.help_container .help_close:hover {
-  width: 20px;
-  height: 20px;
-  transition: 0.2s;
-}
-
 .settings_wrapper {
   display: none;
   animation: fadein 0.5s;

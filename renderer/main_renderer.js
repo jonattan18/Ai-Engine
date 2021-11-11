@@ -5,7 +5,7 @@ window.addEventListener('DOMContentLoaded', () => {
         if( e.which == 2 ) {
            e.preventDefault();
            var help_plot = e.target.getAttribute('data-aux');
-           
+           window.electron.open_help(help_plot);
         }
      });
 
@@ -90,24 +90,12 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById("settings_close").addEventListener('click', () => {
         document.getElementById("settings_wrapper").style.display = "none";
     })
-    /*document.getElementById("settings_wrapper").addEventListener('click', () => {
-        document.getElementById("settings_wrapper").style.display = "none";
-    })*/
     document.getElementById("header_help").addEventListener('click', () => {
-        document.getElementById("help_wrapper").style.display = "block";
+        window.electron.open_help();
     })
-    /* document.getElementById("header_theme").addEventListener('click', () => {
- 
-     })*/
     document.getElementById("header_mail").addEventListener('click', () => {
 
     })
-    document.getElementById("help_close").addEventListener('click', () => {
-        document.getElementById("help_wrapper").style.display = "none";
-    })
-    /*document.getElementById("help_wrapper").addEventListener("click", () => {
-        document.getElementById("help_wrapper").style.display = "none";
-    })*/
     document.getElementById("visit_website").addEventListener('click', () => {
         window.electron.open_website();
     })
