@@ -265,9 +265,9 @@ function createWindow() {
     event.reply('received_settings_details', [app.getVersion(), os.type() + " " + os.release()]);
   })
   ipcMain.on("open_help", (event, aux = null) => {
-    var docs_url = './docs/#';
+    var docs_url = './docs/index.html';
     if(aux != null){
-      docs_url += '/#/' + aux;
+      docs_url = './docs/index.html?' + aux;
     }
     // Create the browser window.
     const helpWindow = new BrowserWindow({
