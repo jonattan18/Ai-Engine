@@ -23,9 +23,9 @@
     "jquery": "^3.6.0",
     "json-simple": "^0.9.6",
     "lockfile": "^1.0.4",
+    "marked": ">=2.0.0",
     "monaco-editor-electron": "^1.0.6",
     "object-scan": "^17.0.1",
-    "v8-compile-cache": "^2.3.0",
-    "marked": ">=2.0.0"
+    "v8-compile-cache": "^2.3.0"
   }
 }
