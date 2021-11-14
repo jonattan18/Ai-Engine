@@ -16,7 +16,7 @@ var custom_functions = []; //Custom functions will be stored here for prototype 
 var prototype_save_file = ""; //Save file from prototype intent.
 var prototype_group_path = []; //Group path for the prototype.
 var prototype_data = ""; //Get data for the prototype.
-var helpWindow;
+var helpWindow; //Used for helper window.
 
 function createWindow() {
   // Create the browser window.
