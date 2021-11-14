@@ -16,6 +16,7 @@ var custom_functions = []; //Custom functions will be stored here for prototype 
 var prototype_save_file = ""; //Save file from prototype intent.
 var prototype_group_path = []; //Group path for the prototype.
 var prototype_data = ""; //Get data for the prototype.
+var helpWindow;
 
 function createWindow() {
   // Create the browser window.
@@ -206,6 +207,8 @@ function createWindow() {
   //#endregion
 
   //#region Main.html
+
+  //#region General
   ipcMain.on("get_profile_picture", (event) => {
     update_side_bar_profile(event);
   })
@@ -232,7 +235,32 @@ function createWindow() {
     else { file = fs.readFileSync(arg).toString(); }
     return file;
   }
-
+  //#endregion
+  //#region Helper
+  ipcMain.on("open_help", (event, aux = null) => {
+    var docs_url = '/docs/index.html';
+    if (aux != null) {
+      docs_url = '/docs/index.html#/' + aux;
+    }
+    // Create the browser window.
+    try {
+      if (helpWindow) {
+        helpWindow.close();
+      }
+    }
+    catch (e) { /* No Help window opened */ }
+    helpWindow = new BrowserWindow({
+      width: 1150,
+      height: 650,
+      minWidth: 1150,
+      minHeight: 650,
+      icon: __dirname + './icon.png',
+      autoHideMenuBar: true,
+      contextIsolation: true
+    })
+    helpWindow.loadURL(__dirname + docs_url)
+  })
+  //#endregion
   //#region Sidebar
   ipcMain.on('go_to_main_menu', (event) => {
     mainWindow.loadFile('index.html')
@@ -266,24 +294,6 @@ function createWindow() {
 
   ipcMain.on("get_settings_details", (event) => {
     event.reply('received_settings_details', [app.getVersion(), os.type() + " " + os.release()]);
-  })
-
-  ipcMain.on("open_help", (event, aux = null) => {
-    var docs_url = '/docs/index.html';
-    if(aux != null){
-      docs_url = '/docs/index.html#/' + aux;
-    }
-    // Create the browser window.
-    const helpWindow = new BrowserWindow({
-      width: 1150,
-      height: 650,
-      minWidth: 1150,
-      minHeight: 650,
-      icon: __dirname + './icon.png',
-      autoHideMenuBar: true,
-      contextIsolation: true
-    })
-    helpWindow.loadURL(__dirname + docs_url)
   })
 
   ipcMain.on("open_website", (event) => {
@@ -351,7 +361,7 @@ function createWindow() {
     event.reply("show_error_message", "Name has been changed.")
     load_home(event);
   })
-  
+
   function load_home(event) {
     if (!check_if_file_exists(path_for_save)) { event.reply("show_error_message", "Cannot find save file, please check your file.") }
     const file = get_file(path_for_save).toString();
