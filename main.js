@@ -237,6 +237,7 @@ function createWindow() {
   ipcMain.on('go_to_main_menu', (event) => {
     mainWindow.loadFile('index.html')
   })
+
   ipcMain.on("last_visited_update", (event, arg) => {
     try {
       var last_version = store.get("update_version");
@@ -249,6 +250,7 @@ function createWindow() {
       store.set("update_version", arg);
     }
   })
+
   ipcMain.on("set_last_visited_update", (event, arg) => {
     event.reply("new_update_found_sidebar", false);
     store.set("update_version", arg);
@@ -261,13 +263,15 @@ function createWindow() {
     const title = JSON.parse(file).name;
     event.reply('received_title', title);
   })
+
   ipcMain.on("get_settings_details", (event) => {
     event.reply('received_settings_details', [app.getVersion(), os.type() + " " + os.release()]);
   })
+
   ipcMain.on("open_help", (event, aux = null) => {
-    var docs_url = './docs/index.html';
+    var docs_url = '/docs/index.html';
     if(aux != null){
-      docs_url = './docs/index.html?' + aux;
+      docs_url = '/docs/index.html#/' + aux;
     }
     // Create the browser window.
     const helpWindow = new BrowserWindow({
@@ -277,16 +281,16 @@ function createWindow() {
       minHeight: 650,
       icon: __dirname + './icon.png',
       autoHideMenuBar: true,
-      contextIsolation: true,
+      contextIsolation: true
     })
-    // and load the index.html of the docsify.
-    helpWindow.loadFile(docs_url)
-    helpWindow.maximize();
+    helpWindow.loadURL(__dirname + docs_url)
   })
+
   ipcMain.on("open_website", (event) => {
     shell.openExternal("http://www.github.com")
     event.reply("show_error_message", "Website Opened in your default browser.");
   })
+
   ipcMain.on("clear_data", (event) => {
     store.clear();
     event.reply("show_error_message", "Data successfully cleared.");
@@ -296,6 +300,7 @@ function createWindow() {
   ipcMain.on("load_home", (event) => {
     load_home(event);
   })
+
   ipcMain.on("home_platform", (event, arg) => {
     if (!check_if_file_exists(path_for_save)) { event.reply("show_error_message", "Cannot find save file, please check your file.") }
     const file = get_file(path_for_save).toString();
@@ -316,6 +321,7 @@ function createWindow() {
     }
     set_theme(path_for_save, arg, "full_" + arg + "_theme");
   })
+
   ipcMain.on("general_image_change", (event) => {
     const result = dialog.showOpenDialog({
       properties: ["openFile"],
@@ -335,6 +341,7 @@ function createWindow() {
       event.reply("show_error_message", "Image Updated");
     });
   })
+
   ipcMain.on("change_name", (event, arg) => {
     if (!check_if_file_exists(path_for_save)) { event.reply("show_error_message", "Cannot find save file, please check your file.") }
     const file = get_file(path_for_save).toString();
@@ -344,6 +351,7 @@ function createWindow() {
     event.reply("show_error_message", "Name has been changed.")
     load_home(event);
   })
+  
   function load_home(event) {
     if (!check_if_file_exists(path_for_save)) { event.reply("show_error_message", "Cannot find save file, please check your file.") }
     const file = get_file(path_for_save).toString();
