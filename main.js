@@ -8,6 +8,7 @@ var os = require('os');
 const { parse } = require('path');
 require('v8-compile-cache');
 const tjson = require('json-simple');
+const memfs = require('memfs');
 const store = new Store();
 var path_for_save;
 var builtin_functions = []; //Builtin functions will be stored here for prototype usage.
@@ -483,7 +484,9 @@ function createWindow() {
   ipcMain.on("load_libraries_database", (event) => {
     var file = fs.readFileSync("./json/libraries.json").toString();
     event.reply("received_load_libraries_database", file);
+    lab_test();
   })
+
   ipcMain.on("load_libraries", (event) => {
     var plugins_db = JSON.parse(fs.readFileSync("./json/plugins.json").toString());
     var plugin_from_save = get_file(path_for_save);
@@ -492,6 +495,7 @@ function createWindow() {
     var plugins = JSON.parse(file)["plugins"];
     event.reply("received_load_libraries", plugins, plugins_db, plugin_from_save["libraries"]);
   })
+
   ipcMain.on("selected_library", (event, arg, arg2) => {
     var file = get_file(path_for_save);
     file = JSON.parse(file);
@@ -836,6 +840,42 @@ function createWindow() {
     fs.writeFileSync(path_for_save, JSON.stringify(file));
     load_custom_functions(event)
   })
+  //#endregion
+  //#region Lab
+  function lab_test(){
+    var npm_commands = ai_get_libraries_npm();
+    console.log(npm_commands);
+  //  var ai_plugins = ai_get_plugins();
+  //  console.log(ai_plugins);
+  }
+
+  function ai_get_plugins() {
+    var plugins = [];
+    var plugin_list = JSON.parse(fs.readFileSync(path_for_save).toString())["plugins"];
+    for (var i = 0; i < plugin_list.length; i++) {
+      var plugin_name = plugin_list[i];
+      var plugin_path = "./plugins/" + plugin_name + "/";
+      var plugin_file = fs.readFileSync(plugin_path + "package.json").toString();
+      plugin_file = JSON.parse(plugin_file);
+      var plugin_data = { "name": plugin_name, "path": plugin_path, "file": plugin_file };
+      plugins.push(plugin_data);
+    }
+    return plugins;
+  }
+
+  function ai_get_libraries_npm() {
+    var libraries = JSON.parse(fs.readFileSync(path_for_save).toString())["libraries"];
+    var library_database = JSON.parse(fs.readFileSync("./json/libraries.json").toString());
+    var npm_commands = [];
+    for (i = 0; i < libraries.length; i++) {
+      var library_name = libraries[i];
+      var library_npm_commands = library_database[library_name][3];
+      for (j = 0; j < library_npm_commands.length; j++) {
+        npm_commands.push(library_npm_commands[j]);
+      }
+    }
+    return npm_commands;
+  }
   //#endregion
   //#endregion
 
