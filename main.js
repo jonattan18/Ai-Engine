@@ -843,26 +843,34 @@ function createWindow() {
   //#endregion
   //#region Lab
   function lab_test() {
-    var npm_commands = ai_get_libraries_npm();
-    console.log(npm_commands);
-    var ai_plugins = ai_get_plugins();
-    console.log(ai_plugins);
+    libraries = null;
+    plugins = null;
+
+    ai_get_libraries_npm().then((value) => {
+      libraries = value;
+      ai_get_plugins().then((value) => {
+        plugins = value;
+
+        console.log(libraries);
+        console.log(plugins);
+      })
+    })
   }
 
-  function ai_get_plugins() {
+  let ai_get_plugins = async function () {
     try {
       var plugins = [];
       var plugin_list = JSON.parse(fs.readFileSync(path_for_save).toString())["plugins"];
       var plugin_database = JSON.parse(fs.readFileSync("./json/plugins.json").toString())
       for (var i = 0; i < Object.keys(plugin_list).length; i++) {
-        var plugin = plugin_database[Object.keys(plugin_list)[i]];
+        var plugin_data = plugin_database[Object.keys(plugin_list)[i]][Object.keys(plugin_list[Object.keys(plugin_list)[i]])];
         plugins.push(plugin_data);
       }
       return plugins;
     } catch (e) { }
   }
 
-  function ai_get_libraries_npm() {
+  let ai_get_libraries_npm = async function () {
     try {
       var libraries = JSON.parse(fs.readFileSync(path_for_save).toString())["libraries"];
       var library_database = JSON.parse(fs.readFileSync("./json/libraries.json").toString());
