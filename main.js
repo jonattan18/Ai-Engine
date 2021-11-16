@@ -846,6 +846,7 @@ function createWindow() {
     libraries = null;
     plugins = null;
     intents = null;
+    general_prototype = null;
 
     //Get all libraries npm commands from save file.
     ai_get_libraries_npm().then((value) => {
@@ -856,11 +857,26 @@ function createWindow() {
         //Get all intents from the project.
         ai_get_intents().then((value) => {
           intents = value;
+          //Get general prototype from the save file.
+          ai_get_general_prototype().then((value) => {
+            general_prototype = value;
 
-          console.log(intents)
+            console.log(general_prototype);
+          })
         })
       })
     })
+  }
+
+  //Function to get general prototype from save file.
+  let ai_get_general_prototype = async function () {
+    try {
+      var file = fs.readFileSync(path_for_save).toString();
+      file = JSON.parse(file);
+      return file["general_prototype"];
+    } catch (e) {
+      lab_console_message("Error: Unable to get general prototype.");
+    }
   }
 
   //Function to get all intents from the project.
@@ -888,7 +904,6 @@ function createWindow() {
       return intents;
     } catch (e) {
       lab_console_message("Error: Unable to get intents or Empty intents Found.");
-      lab_console_message("Error: " + e);
     }
   }
 
