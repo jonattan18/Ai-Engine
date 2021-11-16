@@ -36,6 +36,7 @@ function createWindow() {
     }
   })
 
+  //#region mainwindow
   // Load the index.html of the app.
   mainWindow.loadFile('index.html')
   // Maximize the main window.
@@ -229,10 +230,13 @@ function createWindow() {
   //#region Main.html
 
   //#region General
+
+  // Get profile picture from save file.
   ipcMain.on("get_profile_picture", (event) => {
     update_side_bar_profile(event);
   })
 
+  // Update the side bar profile picture.
   function update_side_bar_profile(event) {
     if (!check_if_file_exists(path_for_save)) { event.reply("show_error_message", "Cannot find save file, please check your file.") }
     const file = get_file(path_for_save);
@@ -240,6 +244,7 @@ function createWindow() {
     event.reply('received_profile_sidebar', profile);
   }
 
+  // Check if some files exists.
   function check_if_file_exists(arg) {
     if (fs.existsSync(arg)) {
       return true;
@@ -249,6 +254,7 @@ function createWindow() {
     }
   }
 
+  // Get file from path.
   function get_file(arg) {
     var file;
     if (arg == null || undefined) { file = fs.readFileSync(path_for_save).toString(); }
@@ -257,6 +263,8 @@ function createWindow() {
   }
   //#endregion
   //#region Helper
+
+  //Open the help window with middle click navigation.
   ipcMain.on("open_help", (event, aux = null) => {
     var docs_url = '/docs/index.html';
     if (aux != null) {
@@ -282,10 +290,13 @@ function createWindow() {
   })
   //#endregion
   //#region Sidebar
+
+  // On click go to main menu.
   ipcMain.on('go_to_main_menu', (event) => {
     mainWindow.loadFile('index.html')
   })
 
+  // Check if the project app has update.
   ipcMain.on("last_visited_update", (event, arg) => {
     try {
       var last_version = store.get("update_version");
@@ -299,12 +310,15 @@ function createWindow() {
     }
   })
 
+  // Set last udpate version and store it to system.
   ipcMain.on("set_last_visited_update", (event, arg) => {
     event.reply("new_update_found_sidebar", false);
     store.set("update_version", arg);
   })
   //#endregion
   //#region Header
+
+  // Set the project name in header.
   ipcMain.on("update_title", (event) => {
     if (!check_if_file_exists(path_for_save)) { event.reply("show_error_message", "Cannot find save file, please check your file.") }
     const file = get_file(path_for_save);
@@ -312,15 +326,18 @@ function createWindow() {
     event.reply('received_title', title);
   })
 
+  // Get settings from system store.
   ipcMain.on("get_settings_details", (event) => {
     event.reply('received_settings_details', [app.getVersion(), os.type() + " " + os.release()]);
   })
 
+  // Open some website.
   ipcMain.on("open_website", (event) => {
     shell.openExternal("http://www.github.com")
     event.reply("show_error_message", "Website Opened in your default browser.");
   })
 
+  // Clear the data or cache.
   ipcMain.on("clear_data", (event) => {
     store.clear();
     event.reply("show_error_message", "Data successfully cleared.");
