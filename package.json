@@ -22,7 +22,6 @@
     "docsify": "^4.12.1",
     "electron-store": "^8.0.0",
     "jquery": "^3.6.0",
-    "json-simple": "^0.9.6",
     "lockfile": "^1.0.4",
     "marked": ">=2.0.0",
     "memfs": "^3.3.0",

@@ -1,25 +1,25 @@
 //#region Main.js
 // Modules to control application life and create native browser window
-const { app, BrowserWindow, ipcMain, nativeTheme, dialog, shell, ipcRenderer } = require('electron')
-const fs = require('fs');
-const path = require('path')
-const Store = require('electron-store');
-var os = require('os');
-const { parse } = require('path');
-require('v8-compile-cache');
-const tjson = require('json-simple');
-const memfs = require('memfs');
-const detectInstalled = require('detect-installed');
-const store = new Store();
-var path_for_save;
-var builtin_functions = []; //Builtin functions will be stored here for prototype usage.
-var plugin_functions = []; //Plugin functions will be stored here for prototype usage.
-var custom_functions = []; //Custom functions will be stored here for prototype usage.
-var prototype_save_file = ""; //Save file from prototype intent.
-var prototype_group_path = []; //Group path for the prototype.
-var prototype_data = ""; //Get data for the prototype.
-var helpWindow; //Used for helper window.
+const { app, BrowserWindow, ipcMain, nativeTheme, dialog, shell } = require('electron')
+const fs = require('fs'); // To read and write file.
+const path = require('path') // To get path of app.
+const Store = require('electron-store'); // To Store variables and user settings.
+var os = require('os'); // To get OS info.
+const { parse } = require('path'); // To get file name from path.
+require('v8-compile-cache'); // To cache compiled js files.
+const memfs = require('memfs'); // To create virtual file system.
+const detectInstalled = require('detect-installed'); // To detect if npm is installed.
+const store = new Store(); // Initialize store.
+var path_for_save; // Path of the save file.
+var builtin_functions = []; // Builtin functions will be stored here for prototype usage.
+var plugin_functions = []; // Plugin functions will be stored here for prototype usage.
+var custom_functions = []; // Custom functions will be stored here for prototype usage.
+var prototype_save_file = ""; // Save file from prototype intent.
+var prototype_group_path = []; // Group path for the prototype.
+var prototype_data = ""; // Get data for the prototype.
+var helpWindow; // Used for helper window.
 
+//Process starts from here.
 function createWindow() {
   // Create the browser window.
   const mainWindow = new BrowserWindow({
@@ -36,20 +36,24 @@ function createWindow() {
     }
   })
 
-  // and load the index.html of the app.
+  // Load the index.html of the app.
   mainWindow.loadFile('index.html')
+  // Maximize the main window.
   mainWindow.maximize();
 
+  // To check system theme. [Dark or Light]
   ipcMain.handle('set_color_mode', () => {
     if (nativeTheme.shouldUseDarkColors) {
+      // If system theme is light.
       nativeTheme.themeSource = 'light'
     } else {
+      // If system theme is dark.
       nativeTheme.themeSource = 'dark'
     }
     return nativeTheme.shouldUseDarkColors
   })
 
-
+  // Set default theme color from system.
   ipcMain.handle('set_color_mode_system', () => {
     nativeTheme.themeSource = 'system'
   })
@@ -59,18 +63,21 @@ function createWindow() {
   //#endregion
 
   //#region Index.html
+
+  // To choose image filr from file explorer.
   ipcMain.on("chooseFile", (event, arg) => {
     const result = dialog.showOpenDialog({
       properties: ["openFile"],
-      filters: [{ name: "Images", extensions: ["png", "jpg", "jpeg"] }]
+      filters: [{ name: "Images", extensions: ["png", "jpg", "jpeg"] }] //Allows only some file extentions
     });
 
     result.then(({ canceled, filePaths, bookmarks }) => {
       const base64 = fs.readFileSync(filePaths[0]).toString('base64');
-      event.reply("chosenFile", base64);
+      event.reply("chosenFile", base64); // Send the base64 string to renderer.
     });
   });
 
+  // Setting save file location.
   ipcMain.on('select_folder', async (event, arg) => {
     const result = await dialog.showOpenDialog(mainWindow, {
       properties: ['openDirectory']
@@ -78,6 +85,7 @@ function createWindow() {
     event.reply("save_located", result.filePaths)
   })
 
+  // Saving the save file with .oos extention.
   ipcMain.on('set_saved_files', async (event, location, name, image) => {
     try {
       if (fs.existsSync(location + "/" + name + ".oos")) {
@@ -101,6 +109,7 @@ function createWindow() {
     }
   })
 
+  // Setting the save file version as app version.
   function save_version(arg) {
     const file = get_file(arg).toString();
     const data = JSON.parse(file);
@@ -111,10 +120,12 @@ function createWindow() {
     }
   }
 
+  // To open a project from file explorer.
   ipcMain.on('open_project', async (event, arg) => {
     open_project_from_file(arg, event);
   })
 
+  // On Click system open button after selecting from file explorer.
   ipcMain.on('open_button', async (event, arg) => {
     const result = dialog.showOpenDialog({
       properties: ["openFile"],
@@ -132,6 +143,7 @@ function createWindow() {
     });
   })
 
+  // Function to remove duplicate array.
   function remove_duplicates(arr) {
     var seen = {};
     var ret_arr = [];
@@ -145,6 +157,7 @@ function createWindow() {
 
   }
 
+  //Function to open project from file.
   function open_project_from_file(args, event) {
     if (fs.existsSync(args)) {
       path_for_save = args;
@@ -155,11 +168,13 @@ function createWindow() {
     }
   }
 
+  // Context menu reveal file in explorer.
   ipcMain.on('reveal_in_explorer', async (event, arg) => {
     shell.openPath(path.dirname(arg));
     event.reply("show_error_message", "Opening in library.");
   })
 
+  // Remove the project from index window.
   ipcMain.on('remove_from_list', async (event, arg) => {
     const array = store.get('saved_files');
     const index = array.indexOf(arg);
@@ -169,10 +184,12 @@ function createWindow() {
     event.reply("show_error_message", "Successfully removed from list.");
   })
 
+  // Get saved files from store.
   ipcMain.on('get_saved_files', async (event, arg) => {
     get_saved_files(event);
   })
 
+  // Get saved files and find whether they exists.
   function get_saved_files(event) {
     event.reply("remove_dynamic_projects");
     const array = store.get('saved_files');
@@ -199,6 +216,7 @@ function createWindow() {
     }
   }
 
+  // Loading all saved files into index window.
   function load_all_saved(array, event_to) {
     for (i = 0; i < array.length; i++) {
       try {
