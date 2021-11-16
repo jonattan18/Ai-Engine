@@ -864,6 +864,11 @@ function createWindow() {
       var plugin_database = JSON.parse(fs.readFileSync("./json/plugins.json").toString())
       for (var i = 0; i < Object.keys(plugin_list).length; i++) {
         var plugin_data = plugin_database[Object.keys(plugin_list)[i]][Object.keys(plugin_list[Object.keys(plugin_list)[i]])];
+        if(plugin_data["api_key"] == "true")
+        {
+          var api_key = plugin_list[Object.keys(plugin_list)[i]][Object.keys(plugin_list[Object.keys(plugin_list)[i]])][1];
+          plugin_data["current_api_key"] = api_key;
+        }
         plugins.push(plugin_data);
       }
       return plugins;
