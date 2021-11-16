@@ -9,6 +9,7 @@ const { parse } = require('path');
 require('v8-compile-cache');
 const tjson = require('json-simple');
 const memfs = require('memfs');
+const detectInstalled = require('detect-installed');
 const store = new Store();
 var path_for_save;
 var builtin_functions = []; //Builtin functions will be stored here for prototype usage.
@@ -843,28 +844,49 @@ function createWindow() {
   //#endregion
   //#region Lab
   function lab_test() {
+
     libraries = null;
     plugins = null;
     intents = null;
     general_prototype = null;
 
-    //Get all libraries npm commands from save file.
-    ai_get_libraries_npm().then((value) => {
-      libraries = value;
-      //Get all plugins from the save file and its data.
-      ai_get_plugins().then((value) => {
-        plugins = value;
-        //Get all intents from the project.
-        ai_get_intents().then((value) => {
-          intents = value;
-          //Get general prototype from the save file.
-          ai_get_general_prototype().then((value) => {
-            general_prototype = value;
+    //Check if npm is installed in the system.
+    check_npm_exists().then((value) => {
+      if (value == false) { return; }
+      //Get all libraries npm commands from save file.
+      ai_get_libraries_npm().then((value) => {
+        libraries = value;
+        //Get all plugins from the save file and its data.
+        ai_get_plugins().then((value) => {
+          plugins = value;
+          //Get all intents from the project.
+          ai_get_intents().then((value) => {
+            intents = value;
+            //Get general prototype from the save file.
+            ai_get_general_prototype().then((value) => {
+              general_prototype = value;
 
-            console.log(general_prototype);
+            })
           })
         })
       })
+    })
+  }
+
+
+  //Function to check if npm is installed in this device.
+  let check_npm_exists = async function () {
+    lab_console_message("Checkpoint: Checking if npm installed in this system.");
+    detectInstalled('npm').then((exists) => {
+      if (exists) {
+        lab_console_message("Success: Npm is installed in this system.");
+        return true;
+      }
+      else {
+        lab_console_message("Fail: Npm is not installed in this system.");
+        lab_console_message("Prompt: Prompting to install npm from website.");
+        return false;
+      }
     })
   }
 
