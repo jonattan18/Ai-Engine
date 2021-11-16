@@ -845,18 +845,54 @@ function createWindow() {
   function lab_test() {
     libraries = null;
     plugins = null;
+    intents = null;
 
+    //Get all libraries npm commands from save file.
     ai_get_libraries_npm().then((value) => {
       libraries = value;
+      //Get all plugins from the save file and its data.
       ai_get_plugins().then((value) => {
         plugins = value;
+        //Get all intents from the project.
+        ai_get_intents().then((value) => {
+          intents = value;
 
-        console.log(libraries);
-        console.log(plugins);
+          console.log(intents)
+        })
       })
     })
   }
 
+  //Function to get all intents from the project.
+  let ai_get_intents = async function () {
+    try {
+      var intents = [];
+      var intents_from_file = JSON.parse(fs.readFileSync(path_for_save).toString())["intent"];
+
+      //Looping to find all intents.
+      traverse(intents_from_file)
+      function traverse(o) {
+        for (var i in o) {
+          if (!!o[i] && typeof (o[i]) == "object") {
+            if (o[i] == {}) { continue; }
+            if (o[i].hasOwnProperty('prototype')) {
+              var temp_array = [i, o[i]];
+              intents.push(temp_array);
+              continue;
+            }
+            traverse(o[i]);
+          }
+        }
+      }
+
+      return intents;
+    } catch (e) {
+      lab_console_message("Error: Unable to get intents or Empty intents Found.");
+      lab_console_message("Error: " + e);
+    }
+  }
+
+  //Function to get all plugins from the save file and its data.
   let ai_get_plugins = async function () {
     try {
       var plugins = [];
@@ -864,17 +900,19 @@ function createWindow() {
       var plugin_database = JSON.parse(fs.readFileSync("./json/plugins.json").toString())
       for (var i = 0; i < Object.keys(plugin_list).length; i++) {
         var plugin_data = plugin_database[Object.keys(plugin_list)[i]][Object.keys(plugin_list[Object.keys(plugin_list)[i]])];
-        if(plugin_data["api_key"] == "true")
-        {
+        if (plugin_data["api_key"] == "true") {
           var api_key = plugin_list[Object.keys(plugin_list)[i]][Object.keys(plugin_list[Object.keys(plugin_list)[i]])][1];
           plugin_data["current_api_key"] = api_key;
         }
         plugins.push(plugin_data);
       }
       return plugins;
-    } catch (e) { }
+    } catch (e) {
+      lab_console_message("Error: Unable to get plugins or Empty plugins Found.");
+    }
   }
 
+  //Function to get all libraries and its npm commands from save file.
   let ai_get_libraries_npm = async function () {
     try {
       var libraries = JSON.parse(fs.readFileSync(path_for_save).toString())["libraries"];
@@ -888,7 +926,14 @@ function createWindow() {
         }
       }
       return npm_commands;
-    } catch (e) { }
+    } catch (e) {
+      lab_console_message("Error: Unable to get libraries or Empty Libraries Found.");
+    }
+  }
+
+  //Displays the messages in Lab console.
+  function lab_console_message(message) {
+    console.log(message);
   }
   //#endregion
   //#endregion
