@@ -900,12 +900,53 @@ function createWindow() {
     intents = await ai_get_intents();
 
     //Get general prototype from the save file.
-    general_prototype =  await ai_get_general_prototype();
+    general_prototype = await ai_get_general_prototype();
 
     // Creating npm directory and files.
     await create_npm_directory(null);
 
+    // Create index.js file.
+    await create_index_file(null);
+
+    // Install NPM Modules.
+    await install_npm_modules(null);
+
   }
+
+  // Function to install npm modules.
+  let install_npm_modules = (ai_directory) => new Promise((resolve, reject) => {
+    // Get the temp directory or set the given directory.
+    if (ai_directory == null || undefined) {
+      var test_directory = app.getPath('userData') + "/Test";
+    }
+    else {
+      var test_directory = ai_directory;
+    }
+
+    // Code to install npm modules.
+  });
+
+  // Function to create index.js file.
+  let create_index_file = (ai_directory) => new Promise((resolve, reject) => {
+    // Get the temp directory or set the given directory.
+    if (ai_directory == null || undefined) {
+      var test_directory = app.getPath('userData') + "/Test";
+    }
+    else {
+      var test_directory = ai_directory;
+    }
+
+    try {
+      // Create index.js file.
+      var index_string = null;
+      fs.writeFileSync(test_directory + "/index.js", index_string);
+      lab_console_message(3, "Index.js file created.");
+      resolve();
+    } catch (e) {
+      lab_console_message(1, "Error in creating index.js file."); reject();
+    }
+    setTimeout(reject, 5000);
+  });
 
   // Function to create npm directory.
   let create_npm_directory = (ai_directory) => new Promise((resolve, reject) => {
