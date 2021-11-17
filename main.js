@@ -878,6 +878,8 @@ function createWindow() {
   })
   //#endregion
   //#region Lab
+
+  // Function for test button in lab.
   function lab_test() {
 
     libraries = null;
@@ -901,6 +903,9 @@ function createWindow() {
             ai_get_general_prototype().then((value) => {
               general_prototype = value;
 
+              // Creating npm directory.
+              create_npm_directory(null);
+
             })
           })
         })
@@ -908,18 +913,33 @@ function createWindow() {
     })
   }
 
+  // Function to create npm directory.
+  let create_npm_directory = async function (ai_directory) {
+    if (ai_directory == null || undefined) {
+      var npm_directory = app.getPath('userData') + "/Test";
+    }
+    else {
+      var npm_directory = ai_directory;
+    }
+
+    try {
+      if (!fs.existsSync(npm_directory)) {
+        fs.mkdirSync(npm_directory);
+      }
+    } catch (e) { lab_console_message(1, "Error in creating npm directory."); }
+  }
 
   //Function to check if npm is installed in this device.
   let check_npm_exists = async function () {
-    lab_console_message("Checkpoint: Checking if npm installed in this system.");
+    lab_console_message(4, "Checking if npm installed in this system.");
     detectInstalled('npm').then((exists) => {
       if (exists) {
-        lab_console_message("Success: Npm is installed in this system.");
+        lab_console_message(3, "Npm is installed in this system.");
         return true;
       }
       else {
-        lab_console_message("Fail: Npm is not installed in this system.");
-        lab_console_message("Prompt: Prompting to install npm from website.");
+        lab_console_message(1, "Npm is not installed in this system.");
+        lab_console_message(6, "Prompting to install npm from website.");
         return false;
       }
     })
@@ -932,7 +952,7 @@ function createWindow() {
       file = JSON.parse(file);
       return file["general_prototype"];
     } catch (e) {
-      lab_console_message("Error: Unable to get general prototype.");
+      lab_console_message(2, "Unable to get general prototype.");
     }
   }
 
@@ -960,7 +980,7 @@ function createWindow() {
 
       return intents;
     } catch (e) {
-      lab_console_message("Error: Unable to get intents or Empty intents Found.");
+      lab_console_message(2, "Unable to get intents or Empty intents Found.");
     }
   }
 
@@ -980,7 +1000,7 @@ function createWindow() {
       }
       return plugins;
     } catch (e) {
-      lab_console_message("Error: Unable to get plugins or Empty plugins Found.");
+      lab_console_message(2, "Unable to get plugins or Empty plugins Found.");
     }
   }
 
@@ -999,13 +1019,41 @@ function createWindow() {
       }
       return npm_commands;
     } catch (e) {
-      lab_console_message("Error: Unable to get libraries or Empty Libraries Found.");
+      lab_console_message(2, "Unable to get libraries or Empty Libraries Found.");
     }
   }
 
   //Displays the messages in Lab console.
-  function lab_console_message(message) {
+  function lab_console_message(code, message) {
+    /* Codes Level
+    1 - Error
+    2 - Warning
+    3 - Success
+    4 - Info
+    5 - Debug
+    6 - Prompt
+    */
+
+    //The levels should be displayed.
+    var debug_settings = [1, 2, 3, 4, 5, 6];
+
+    // Check if the code is in debug settings.
+    if (!debug_settings.includes(code)) { return; }
+
+    //Switch case to add prefix to messages.
+    switch (code) {
+      case 1: { message = "Error: " + message; break; }
+      case 2: { message = "Warning: " + message; break; }
+      case 3: { message = "Success: " + message; break; }
+      case 4: { message = "Info: " + message; break; }
+      case 5: { message = "Debug: " + message; break; }
+      case 6: { message = "Prompt: " + message; break; }
+      default: { message = "Debug: " + message }
+    }
+
+    // Ouputing the message in Lab console.
     console.log(message);
+
   }
   //#endregion
   //#endregion
