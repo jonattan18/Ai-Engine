@@ -5,7 +5,7 @@ const fs = require('fs'); // To read and write file.
 const path = require('path') // To get path of app.
 const Store = require('electron-store'); // To Store variables and user settings.
 var os = require('os'); // To get OS info.
-const { parse } = require('path'); // To get file name from path.
+const { parse, resolve } = require('path'); // To get file name from path.
 require('v8-compile-cache'); // To cache compiled js files.
 const memfs = require('memfs'); // To create virtual file system.
 const detectInstalled = require('detect-installed'); // To detect if npm is installed.
@@ -880,7 +880,7 @@ function createWindow() {
   //#region Lab
 
   // Function for test button in lab.
-  function lab_test() {
+  async function lab_test() {
 
     libraries = null;
     plugins = null;
@@ -888,36 +888,35 @@ function createWindow() {
     general_prototype = null;
 
     //Check if npm is installed in the system.
-    check_npm_exists().then((value) => {
-      if (value == false) { return; }
-      //Get all libraries npm commands from save file.
-      ai_get_libraries_npm().then((value) => {
-        libraries = value;
-        //Get all plugins from the save file and its data.
-        ai_get_plugins().then((value) => {
-          plugins = value;
-          //Get all intents from the project.
-          ai_get_intents().then((value) => {
-            intents = value;
-            //Get general prototype from the save file.
-            ai_get_general_prototype().then((value) => {
-              general_prototype = value;
+    await check_npm_exists();
 
-              // Creating npm directory and files.
-              create_npm_directory(null).then((value) => {
-
-              })
-            })
-          })
-        })
-      })
+    //Get all libraries npm commands from save file.
+    await ai_get_libraries_npm().then((value) => {
+      libraries = value;
     })
+
+    //Get all plugins from the save file and its data.
+    await ai_get_plugins().then((value) => {
+      plugins = value;
+    })
+
+    //Get all intents from the project.
+    await ai_get_intents().then((value) => {
+      intents = value;
+    })
+
+    //Get general prototype from the save file.
+    await ai_get_general_prototype().then((value) => {
+      general_prototype = value;
+    })
+
+    // Creating npm directory and files.
+    await create_npm_directory(null);
 
   }
 
   // Function to create npm directory.
-  let create_npm_directory = async function (ai_directory) {
-
+  let create_npm_directory = (ai_directory) => new Promise((resolve, reject) => {
     // Get the temp directory or set the given directory.
     if (ai_directory == null || undefined) {
       var npm_directory = app.getPath('userData') + "/Test";
@@ -938,7 +937,7 @@ function createWindow() {
         fs.mkdirSync(npm_directory);
         lab_console_message(3, "Folder created.")
       }
-    } catch (e) { lab_console_message(1, "Error in creating npm directory."); return; }
+    } catch (e) { lab_console_message(1, "Error in creating npm directory."); reject(); }
 
     // Create package.json file in the temp directory or log error.
     try {
@@ -954,25 +953,28 @@ function createWindow() {
         "license": "ISC"
       }
       fs.writeFileSync(npm_directory + "/package.json", JSON.stringify(package_json, null, 2));
-    } catch (e) { lab_console_message(1, "Error in creating package.json file."); return; }
-
-  }
+      lab_console_message(3, "Package.json file created.");
+      resolve();
+    } catch (e) { lab_console_message(1, "Error in creating package.json file."); reject(); }
+    setTimeout(resolve, 5000);
+  });
 
   //Function to check if npm is installed in this device.
-  let check_npm_exists = async function () {
+  let check_npm_exists = () => new Promise((resolve, reject) => {
     lab_console_message(4, "Checking if npm installed in this system.");
     detectInstalled('npm').then((exists) => {
       if (exists) {
         lab_console_message(3, "Npm is installed in this system.");
-        return true;
+        resolve();
       }
       else {
         lab_console_message(1, "Npm is not installed in this system.");
         lab_console_message(6, "Prompting to install npm from website.");
-        return false;
+        reject();
       }
     })
-  }
+    setTimeout(resolve, 5000);
+  });
 
   //Function to get general prototype from save file.
   let ai_get_general_prototype = async function () {
