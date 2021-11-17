@@ -880,7 +880,7 @@ function createWindow() {
   //#region Lab
 
   // Function for test button in lab.
-  function lab_test() {
+  async function lab_test() {
 
     libraries = null;
     plugins = null;
@@ -903,9 +903,10 @@ function createWindow() {
             ai_get_general_prototype().then((value) => {
               general_prototype = value;
 
-              // Creating npm directory.
-              create_npm_directory(null);
+              // Creating npm directory and files.
+              create_npm_directory(null).then((value) => {
 
+              })
             })
           })
         })
@@ -915,6 +916,8 @@ function createWindow() {
 
   // Function to create npm directory.
   let create_npm_directory = async function (ai_directory) {
+
+    // Get the temp directory or set the given directory.
     if (ai_directory == null || undefined) {
       var npm_directory = app.getPath('userData') + "/Test";
     }
@@ -922,11 +925,36 @@ function createWindow() {
       var npm_directory = ai_directory;
     }
 
+    // Checking if there is "Test" folder already in temp directory.
+    if (fs.existsSync(npm_directory)) {
+      lab_console_message(4, "Already found folder in path.")
+      lab_console_message(2, "Deleting the folder.")
+    }
+
+    // Create "Test" folder in the temp directory or log error.
     try {
       if (!fs.existsSync(npm_directory)) {
         fs.mkdirSync(npm_directory);
+        lab_console_message(3, "Folder created.")
       }
-    } catch (e) { lab_console_message(1, "Error in creating npm directory."); }
+    } catch (e) { lab_console_message(1, "Error in creating npm directory."); return; }
+
+    // Create package.json file in the temp directory or log error.
+    try {
+      var package_json = {
+        "name": "Test",
+        "version": "1.0.0",
+        "description": "Test",
+        "main": "index.js",
+        "scripts": {
+          "test": "echo \"Error: no test specified\" && exit 1"
+        },
+        "author": "",
+        "license": "ISC"
+      }
+      fs.writeFileSync(npm_directory + "/package.json", JSON.stringify(package_json, null, 2));
+    } catch (e) { lab_console_message(1, "Error in creating package.json file."); return; }
+
   }
 
   //Function to check if npm is installed in this device.
@@ -953,6 +981,7 @@ function createWindow() {
       return file["general_prototype"];
     } catch (e) {
       lab_console_message(2, "Unable to get general prototype.");
+      return null;
     }
   }
 
@@ -981,6 +1010,7 @@ function createWindow() {
       return intents;
     } catch (e) {
       lab_console_message(2, "Unable to get intents or Empty intents Found.");
+      return null;
     }
   }
 
@@ -1001,6 +1031,7 @@ function createWindow() {
       return plugins;
     } catch (e) {
       lab_console_message(2, "Unable to get plugins or Empty plugins Found.");
+      return null;
     }
   }
 
@@ -1020,6 +1051,7 @@ function createWindow() {
       return npm_commands;
     } catch (e) {
       lab_console_message(2, "Unable to get libraries or Empty Libraries Found.");
+      return null;
     }
   }
 
