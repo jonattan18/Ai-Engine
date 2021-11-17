@@ -880,7 +880,7 @@ function createWindow() {
   //#region Lab
 
   // Function for test button in lab.
-  async function lab_test() {
+  function lab_test() {
 
     libraries = null;
     plugins = null;
@@ -912,6 +912,7 @@ function createWindow() {
         })
       })
     })
+
   }
 
   // Function to create npm directory.
