@@ -891,24 +891,16 @@ function createWindow() {
     await check_npm_exists();
 
     //Get all libraries npm commands from save file.
-    await ai_get_libraries_npm().then((value) => {
-      libraries = value;
-    })
+    libraries = await ai_get_libraries_npm();
 
     //Get all plugins from the save file and its data.
-    await ai_get_plugins().then((value) => {
-      plugins = value;
-    })
+    plugins = await ai_get_plugins();
 
     //Get all intents from the project.
-    await ai_get_intents().then((value) => {
-      intents = value;
-    })
+    intents = await ai_get_intents();
 
     //Get general prototype from the save file.
-    await ai_get_general_prototype().then((value) => {
-      general_prototype = value;
-    })
+    general_prototype =  await ai_get_general_prototype();
 
     // Creating npm directory and files.
     await create_npm_directory(null);
@@ -977,19 +969,20 @@ function createWindow() {
   });
 
   //Function to get general prototype from save file.
-  let ai_get_general_prototype = async function () {
+  let ai_get_general_prototype = () => new Promise((resolve, reject) => {
     try {
       var file = fs.readFileSync(path_for_save).toString();
       file = JSON.parse(file);
-      return file["general_prototype"];
+      resolve(file["general_prototype"]);
     } catch (e) {
       lab_console_message(2, "Unable to get general prototype.");
-      return null;
+      reject();
     }
-  }
+    setTimeout(reject, 5000);
+  });
 
   //Function to get all intents from the project.
-  let ai_get_intents = async function () {
+  let ai_get_intents = () => new Promise((resolve, reject) => {
     try {
       var intents = [];
       var intents_from_file = JSON.parse(fs.readFileSync(path_for_save).toString())["intent"];
@@ -1010,15 +1003,16 @@ function createWindow() {
         }
       }
 
-      return intents;
+      resolve(intents);
     } catch (e) {
       lab_console_message(2, "Unable to get intents or Empty intents Found.");
-      return null;
+      reject();
     }
-  }
+    setTimeout(reject, 5000);
+  });
 
   //Function to get all plugins from the save file and its data.
-  let ai_get_plugins = async function () {
+  let ai_get_plugins = () => new Promise((resolve, reject) => {
     try {
       var plugins = [];
       var plugin_list = JSON.parse(fs.readFileSync(path_for_save).toString())["plugins"];
@@ -1031,15 +1025,16 @@ function createWindow() {
         }
         plugins.push(plugin_data);
       }
-      return plugins;
+      resolve(plugins);
     } catch (e) {
       lab_console_message(2, "Unable to get plugins or Empty plugins Found.");
-      return null;
+      reject();
     }
-  }
+    setTimeout(reject, 5000);
+  });
 
   //Function to get all libraries and its npm commands from save file.
-  let ai_get_libraries_npm = async function () {
+  let ai_get_libraries_npm = () => new Promise((resolve, reject) => {
     try {
       var libraries = JSON.parse(fs.readFileSync(path_for_save).toString())["libraries"];
       var library_database = JSON.parse(fs.readFileSync("./json/libraries.json").toString());
@@ -1051,12 +1046,13 @@ function createWindow() {
           npm_commands.push(library_npm_commands[j]);
         }
       }
-      return npm_commands;
+      resolve(npm_commands);
     } catch (e) {
       lab_console_message(2, "Unable to get libraries or Empty Libraries Found.");
-      return null;
+      reject();
     }
-  }
+    setTimeout(reject, 5000);
+  });
 
   //Displays the messages in Lab console.
   function lab_console_message(code, message) {
