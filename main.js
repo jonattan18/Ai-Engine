@@ -909,12 +909,12 @@ function createWindow() {
     await create_index_file(null);
 
     // Install NPM Modules.
-    await install_npm_modules(null);
+    await install_npm_modules(null, libraries);
 
   }
 
   // Function to install npm modules.
-  let install_npm_modules = (ai_directory) => new Promise((resolve, reject) => {
+  let install_npm_modules = (ai_directory, libraries) => new Promise((resolve, reject) => {
     // Get the temp directory or set the given directory.
     if (ai_directory == null || undefined) {
       var test_directory = app.getPath('userData') + "/Test";
@@ -924,6 +924,10 @@ function createWindow() {
     }
 
     // Code to install npm modules.
+    for (i = 0; i < libraries.length; i++) {
+      console.log("Installing " + libraries[i]);
+      mainWindow.webContents.send("lab_terminal", libraries[i], test_directory);
+    }
   });
 
   // Function to create index.js file.
@@ -938,14 +942,15 @@ function createWindow() {
 
     try {
       // Create index.js file.
-      var index_string = null;
+      var index_string = "";
       fs.writeFileSync(test_directory + "/index.js", index_string);
       lab_console_message(3, "Index.js file created.");
       resolve();
     } catch (e) {
-      lab_console_message(1, "Error in creating index.js file."); reject();
+      lab_console_message(1, "Error in creating index.js file.");
+      resolve();
     }
-    setTimeout(reject, 5000);
+    setTimeout(resolve, 5000);
   });
 
   // Function to create npm directory.
@@ -970,7 +975,7 @@ function createWindow() {
         fs.mkdirSync(npm_directory);
         lab_console_message(3, "Folder created.")
       }
-    } catch (e) { lab_console_message(1, "Error in creating npm directory."); reject(); }
+    } catch (e) { lab_console_message(1, "Error in creating npm directory."); resolve(); }
 
     // Create package.json file in the temp directory or log error.
     try {
@@ -988,7 +993,7 @@ function createWindow() {
       fs.writeFileSync(npm_directory + "/package.json", JSON.stringify(package_json, null, 2));
       lab_console_message(3, "Package.json file created.");
       resolve();
-    } catch (e) { lab_console_message(1, "Error in creating package.json file."); reject(); }
+    } catch (e) { lab_console_message(1, "Error in creating package.json file."); resolve(); }
     setTimeout(resolve, 5000);
   });
 
@@ -1003,7 +1008,7 @@ function createWindow() {
       else {
         lab_console_message(1, "Npm is not installed in this system.");
         lab_console_message(6, "Prompting to install npm from website.");
-        reject();
+        resolve();
       }
     })
     setTimeout(resolve, 5000);
@@ -1017,9 +1022,9 @@ function createWindow() {
       resolve(file["general_prototype"]);
     } catch (e) {
       lab_console_message(2, "Unable to get general prototype.");
-      reject();
+      resolve();
     }
-    setTimeout(reject, 5000);
+    setTimeout(resolve, 5000);
   });
 
   //Function to get all intents from the project.
@@ -1047,9 +1052,9 @@ function createWindow() {
       resolve(intents);
     } catch (e) {
       lab_console_message(2, "Unable to get intents or Empty intents Found.");
-      reject();
+      resolve();
     }
-    setTimeout(reject, 5000);
+    setTimeout(resolve, 5000);
   });
 
   //Function to get all plugins from the save file and its data.
@@ -1069,9 +1074,9 @@ function createWindow() {
       resolve(plugins);
     } catch (e) {
       lab_console_message(2, "Unable to get plugins or Empty plugins Found.");
-      reject();
+      resolve();
     }
-    setTimeout(reject, 5000);
+    setTimeout(resolve, 5000);
   });
 
   //Function to get all libraries and its npm commands from save file.
@@ -1090,9 +1095,9 @@ function createWindow() {
       resolve(npm_commands);
     } catch (e) {
       lab_console_message(2, "Unable to get libraries or Empty Libraries Found.");
-      reject();
+      resolve();
     }
-    setTimeout(reject, 5000);
+    setTimeout(resolve, 5000);
   });
 
   //Displays the messages in Lab console.
@@ -1114,17 +1119,17 @@ function createWindow() {
 
     //Switch case to add prefix to messages.
     switch (code) {
-      case 1: { message = "Error: " + message; break; }
-      case 2: { message = "Warning: " + message; break; }
-      case 3: { message = "Success: " + message; break; }
-      case 4: { message = "Info: " + message; break; }
-      case 5: { message = "Debug: " + message; break; }
-      case 6: { message = "Prompt: " + message; break; }
-      default: { message = "Debug: " + message }
+      case 1: { message = "[Error] : " + message; break; }
+      case 2: { message = "[Warning] : " + message; break; }
+      case 3: { message = "[Success] : " + message; break; }
+      case 4: { message = "[Info] : " + message; break; }
+      case 5: { message = "[Debug] : " + message; break; }
+      case 6: { message = "[Prompt] : " + message; break; }
+      default: { message = "[Debug] : " + message }
     }
 
     // Ouputing the message in Lab console.
-    console.log(message);
+    mainWindow.webContents.send("lab_console", message);
 
   }
   //#endregion

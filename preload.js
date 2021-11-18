@@ -2,6 +2,7 @@
 // It has the same sandbox as a Chrome extension.
 const { contextBridge, ipcRenderer, ipcMain } = require('electron');
 const objectScan = require('object-scan');
+const shell = require('shelljs');
 var builtin_functions = []; //Builtin functions will be stored here for prototype usage.
 var plugin_functions = []; //Plugin functions will be stored here for prototype usage.
 var custom_functions = []; //Custom functions will be stored here for prototype usage.
@@ -450,7 +451,7 @@ window.addEventListener('DOMContentLoaded', () => {
                         var group_it_arr = group_iterator_arr.slice(0, -1);
                         try {
                             iterate_document(group_it_arr).querySelector(".inner_body").insertAdjacentHTML('afterbegin', '<div class="teach_groups" id="' + arg[j] + '"> <div class="group_inside"><img class="arrow collapse" src="./img/arrow.png"><div class="group_name">' + arg[j] + '</div><button class="group_button group_delete"><img src="./img/delete.png"></button><button class="group_button group_edit"><img src="./img/pencil.png"></button><button class="group_button group_add"><img src="./img/group.png"></button><button class="group_button intent_add"><img src="./img/plus.png"></button></div><div class="inner_body"></div></div>')
-                        } catch (err) {      }
+                        } catch (err) { }
                     }
                 }
             }
@@ -810,17 +811,19 @@ window.addEventListener('DOMContentLoaded', () => {
 
     //On Receoved get_plugin_function
     ipcRenderer.on("received_get_plugin_function", (event, plugin_name, file) => {
-        file = JSON.parse(file); //Parses the file.
-        datasets = file["data-set"]; //Get datasets from file JSON.
-        functions = file["functions"]; //Get functions from file JSON.
-        function_data = file["data"]; //Get function's data from file JSON.
-        //Datasets from plugin
-        clear_plugin_dataset(); //Clear old plugin dataset.
-        group_it_plugin(datasets); //Starts inserting datasets from plugin file.
-        add_listeners_teach(); //Add listeners for all arrow button for expanding and collapsing.
-        //Functions from plugin
-        clear_plugin_functions(); //Clear old plugin functions.
-        function_it_plugin(functions, function_data, plugin_name); //Starts inserting functions from plugin file.
+        try {
+            file = JSON.parse(file); //Parses the file.
+            datasets = file["data-set"]; //Get datasets from file JSON.
+            functions = file["functions"]; //Get functions from file JSON.
+            function_data = file["data"]; //Get function's data from file JSON.
+            //Datasets from plugin
+            clear_plugin_dataset(); //Clear old plugin dataset.
+            group_it_plugin(datasets); //Starts inserting datasets from plugin file.
+            add_listeners_teach(); //Add listeners for all arrow button for expanding and collapsing.
+            //Functions from plugin
+            clear_plugin_functions(); //Clear old plugin functions.
+            function_it_plugin(functions, function_data, plugin_name); //Starts inserting functions from plugin file.
+        } catch (e) { }
     })
 
     function function_it_plugin(functions, function_data, plugin_name) {
@@ -926,6 +929,20 @@ window.addEventListener('DOMContentLoaded', () => {
         ipcRenderer.send('clear_prototype_save');
     })
 
+    //#endregion
+    //#region Lab
+    ipcRenderer.on('lab_console', (event, data) => {
+        document.getElementById("lab_console_inner_text").innerHTML += data + "\n";
+    })
+
+    ipcRenderer.on('lab_terminal', (event, lab_terminal_message, path = null) => {
+        if(path){shell.pushd(path);}
+        lab_shell = shell.exec(lab_terminal_message, { async: true, silent:true });
+        lab_shell.stdout.on('data', function (data) {
+            document.getElementById("lab_terminal_inner_text").innerHTML += data;
+        });
+
+    })
     //#endregion
     //#endregion
 

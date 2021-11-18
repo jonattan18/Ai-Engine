@@ -7,6 +7,7 @@
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -16,6 +17,7 @@
   from {
     opacity: 1;
   }
+
   to {
     opacity: 0;
   }
@@ -258,6 +260,7 @@ a[href^="http://"], a[href^="https://"], a[href^="ftp://"] {
   from {
     width: 0px;
   }
+
   to {
     width: 20px;
   }
@@ -516,6 +519,7 @@ a[href^="http://"], a[href^="https://"], a[href^="ftp://"] {
     top: 50px;
     left: 340px;
   }
+
   .next_page_home {
     top: 50px;
     left: 350px;
@@ -526,6 +530,7 @@ a[href^="http://"], a[href^="https://"], a[href^="ftp://"] {
   .general_settings_home {
     top: 50px;
   }
+
   .next_page_home {
     top: 50px;
   }
@@ -813,6 +818,7 @@ a[href^="http://"], a[href^="https://"], a[href^="ftp://"] {
     transform: translate(-50%, -50%);
     width: 80%;
   }
+
   .slideshow_theme_preview {
     margin-top: 220px;
     width: 70%;
@@ -1004,6 +1010,7 @@ a[href^="http://"], a[href^="https://"], a[href^="ftp://"] {
     height: 30px;
     width: 140px;
   }
+
   .next_page_plugin {
     height: 30px;
     width: 100px;
@@ -2074,4 +2081,103 @@ a[href^="http://"], a[href^="https://"], a[href^="ftp://"] {
   background-color: #3D3D3D;
   color: white;
   border-width: 0px;
+}
+
+.lab .body {
+  position: absolute;
+  margin-top: 30px;
+}
+
+.lab_console_container {
+  border-radius: 7px;
+  overflow: auto;
+  position: relative;
+  display: inline-block;
+  margin-left: 30px;
+  width: 530px;
+  height: 600px;
+  background-color: #000000;
+}
+
+.lab_terminal_container {
+  border-radius: 7px;
+  overflow: auto;
+  position: relative;
+  display: inline-block;
+  margin-left: 10px;
+  margin-top: 10px;
+  width: 860px;
+  height: 600px;
+  background-color: #000000;
+}
+
+.lab_console_inner_text {
+  font-size: 14px;
+  word-wrap: break-word;
+  margin-top: 40px;
+  margin-left: 10px;
+  margin-bottom: 10px;
+  margin-right: 10px;
+  color: #ffffff;
+  white-space: pre;
+}
+
+.lab_terminal_inner_text {
+  font-size: 14px;
+  word-wrap: break-word;
+  margin-top: 40px;
+  margin-left: 10px;
+  margin-bottom: 10px;
+  margin-right: 10px;
+  color: #ffffff;
+  white-space: pre;
+}
+
+.lab_console_title {
+  height: 40px;
+  width: 520px;
+  background-color: black;
+  font-size: 12px;
+  padding-left: 10px;
+  position: fixed;
+  color: #ffffff;
+  vertical-align: center;
+  line-height: 40px;
+  margin-top: 0px;
+  border-radius: 7px;
+}
+
+.lab_terminal_title {
+  height: 40px;
+  width: 850px;
+  background-color: black;
+  font-size: 12px;
+  padding-left: 10px;
+  position: fixed;
+  color: #ffffff;
+  line-height: 40px;
+  margin-top: 0px;
+  border-radius: 7px;
+}
+
+@media (max-width:1500px) {
+
+  .lab_console_container {
+    width: 430px;
+    height: 400px;
+  }
+
+  .lab_terminal_container {
+    width: 560px;
+    height: 400px;
+  }
+
+  .lab_console_title {
+    width: 420px;
+  }
+
+  .lab_terminal_title {
+    width: 550px;
+  }
+
 }

@@ -640,6 +640,8 @@ window.addEventListener('DOMContentLoaded', () => {
 
     //#endregion
 
+    document.getElementById("side_lab").click();
+
 })
 
 function generateName() {
