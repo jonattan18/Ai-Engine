@@ -948,11 +948,11 @@ function createWindow() {
     };
     for (i = 0; i < Object.keys(lab_intents).length; i++) {
       var new_utterance = null;
-      var new_response = null;
+      var new_answer = null;
       var new_dataset = {
         "intent": Object.keys(lab_intents)[i],
-        "utterances": [],
-        "answers": []
+        "utterances": new_utterance,
+        "answers": new_answer
       }
     }
   });
