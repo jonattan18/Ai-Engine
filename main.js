@@ -915,6 +915,10 @@ function createWindow() {
 
   }
 
+  ipcMain.on("lab_terminal_npm_install_complete", (event) => {
+    lab_console_message(3, "Library Installation Succesfully Completed.")
+  });
+
   // Function to install npm modules.
   let install_npm_modules = (ai_directory, libraries) => new Promise((resolve, reject) => {
     // Get the temp directory or set the given directory.

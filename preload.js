@@ -963,6 +963,7 @@ window.addEventListener('DOMContentLoaded', () => {
             await lab_npm_install(npm_commands[i], i, npm_commands.length);
             if (i == npm_commands.length - 1) {
                 document.getElementById("lab_terminal_inner_text").innerHTML += 'Library Installation Completed.' + '\n';
+                ipcRenderer.send('lab_terminal_npm_install_complete');
             }
         }
 
