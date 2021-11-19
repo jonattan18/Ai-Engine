@@ -10,6 +10,7 @@ require('v8-compile-cache'); // To cache compiled js files.
 const memfs = require('memfs'); // To create virtual file system.
 const detectInstalled = require('detect-installed'); // To detect if npm is installed.
 const store = new Store(); // Initialize store.
+const { nlpdock } = require('@nlpjs/basic'); // Initialize NLPjs.
 var path_for_save; // Path of the save file.
 var builtin_functions = []; // Builtin functions will be stored here for prototype usage.
 var plugin_functions = []; // Plugin functions will be stored here for prototype usage.
@@ -908,16 +909,19 @@ function createWindow() {
     await create_index_file(null);
 
     // Install NPM Modules.
-    await install_npm_modules(null, libraries);
+    await install_npm_modules(null, lab_libraries);
 
   }
 
   // Called when all npm modules are installed in the folder.
-  ipcMain.on("lab_terminal_npm_install_complete", (event) => {
+  ipcMain.on("lab_terminal_npm_install_complete", async (event) => {
     lab_console_message(3, "Library Installation Succesfully Completed.")
+
+    // Training the intents.
+    await train_intents();
   });
 
-  // Function to start writing in Index.js file.
+  // Function to start writing in Index.js file. [WIP]
   let index_file_data_creator = (ai_directory) => new Promise((resolve, reject) => {
     // Get the temp directory or set the given directory.
     if (ai_directory == null || undefined) {
@@ -930,8 +934,27 @@ function createWindow() {
     lab_console_message(4, "Writing to Index.js File.");
 
     // Initial Library Declaration.
-    
 
+  });
+
+  // Function to train Intents and exporting it.
+  let train_intents = () => new Promise((resolve, reject) => {
+
+    // Create intents into json file.
+    var dataset = {
+      "name": "General",
+      "locale": "en-US",
+      "data": []
+    };
+    for (i = 0; i < Object.keys(lab_intents).length; i++) {
+      var new_utterance = null;
+      var new_response = null;
+      var new_dataset = {
+        "intent": Object.keys(lab_intents)[i],
+        "utterances": [],
+        "answers": []
+      }
+    }
   });
 
   // Function to install npm modules.
