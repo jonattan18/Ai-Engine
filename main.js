@@ -946,14 +946,13 @@ function createWindow() {
       "locale": "en-US",
       "data": []
     };
-    for (i = 0; i < Object.keys(lab_intents).length; i++) {
-      var new_utterance = null;
-      var new_answer = null;
+    for (i = 0; i < lab_intents.length; i++) {
       var new_dataset = {
-        "intent": Object.keys(lab_intents)[i],
-        "utterances": new_utterance,
-        "answers": new_answer
+        "intent": lab_intents[i][0],
+        "utterances": lab_intents[i][1]["utterances"],
+        "answers": lab_intents[i][1]["answers"]
       }
+      console.log(new_dataset);
     }
   });
 
