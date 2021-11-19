@@ -936,13 +936,37 @@ window.addEventListener('DOMContentLoaded', () => {
     })
 
     ipcRenderer.on('lab_terminal', (event, lab_terminal_message, path = null) => {
-        if(path){shell.pushd(path);}
-        lab_shell = shell.exec(lab_terminal_message, { async: true, silent:true });
+        if (path) { shell.pushd(path); }
+        lab_shell = shell.exec(lab_terminal_message, { async: true }, function (code) {
+            console.log("Lab shell exited with code " + code);
+        });
         lab_shell.stdout.on('data', function (data) {
             document.getElementById("lab_terminal_inner_text").innerHTML += data;
         });
-
     })
+
+    ipcRenderer.on('lab_terminal_npm_install', async (event, npm_commands, path) => {
+        shell.pushd(path);
+
+        let lab_npm_install = (npm_command, current, total) => new Promise((resolve, reject) => {
+            let lab_shell = shell.exec(npm_command + " --save", { async: true }, function (code) {
+                if (code == 0) {
+                    current = current + 1;
+                    document.getElementById("lab_terminal_inner_text").innerHTML += '('+current+'/' + total + ') ' + 'Library Installed.' + '\n';
+                    resolve();
+                }
+                setTimeout(resolve, 20000)
+            });
+        });
+
+        for (i = 0; i < npm_commands.length; i++) {
+            await lab_npm_install(npm_commands[i], i, npm_commands.length);
+            if (i == npm_commands.length - 1) {
+                document.getElementById("lab_terminal_inner_text").innerHTML += 'Library Installation Completed.' + '\n';
+            }
+        }
+
+    });
     //#endregion
     //#endregion
 

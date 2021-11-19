@@ -908,6 +908,8 @@ function createWindow() {
     // Create index.js file.
     await create_index_file(null);
 
+    console.log("Libraries: " + libraries);
+
     // Install NPM Modules.
     await install_npm_modules(null, libraries);
 
@@ -924,10 +926,8 @@ function createWindow() {
     }
 
     // Code to install npm modules.
-    for (i = 0; i < libraries.length; i++) {
-      console.log("Installing " + libraries[i]);
-      mainWindow.webContents.send("lab_terminal", libraries[i], test_directory);
-    }
+    lab_console_message(4, "Libraries Installation Started.");
+    mainWindow.webContents.send("lab_terminal_npm_install", libraries, test_directory);
   });
 
   // Function to create index.js file.

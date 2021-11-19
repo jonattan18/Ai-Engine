@@ -1,8 +1,8 @@
 {
     "Compromise" : ["1.0.0", "link", "false"],
-    "Tenser-Flow": ["1.0.0", "link", "true", ["npm i @tensorflow/tfjs", "npm i @hello"]],
+    "Tenser-Flow": ["1.0.0", "link", "true", ["npm install @tensorflow/tfjs"]],
     "Keyword": ["1.0.0", "link", "false"],
-    "nlp": ["1.0.0", "link", "false", ["npm i nlp"]],
-    "sentiment": ["1.0.0", "link", "false"],
+    "nlp": ["1.0.0", "link", "false", ["npm install compromise"]],
+    "sentiment": ["1.0.0", "link", "false", ["npm install memory-fs"]],
     "sentence-encoder": ["1.0.0", "link", "false"]
 }
