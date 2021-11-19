@@ -18,6 +18,10 @@ var prototype_save_file = ""; // Save file from prototype intent.
 var prototype_group_path = []; // Group path for the prototype.
 var prototype_data = ""; // Get data for the prototype.
 var helpWindow; // Used for helper window.
+var lab_intents = null; // Used for lab intents.
+var lab_libraries = null; // Used for lab libraries.
+var lab_plugins = null; // Used for lab plugins.
+var lab_general_prototype = null; // Used for lab general prototype.
 
 //Process starts from here.
 function createWindow() {
@@ -882,25 +886,20 @@ function createWindow() {
   // Function for test button in lab.
   async function lab_test() {
 
-    libraries = null;
-    plugins = null;
-    intents = null;
-    general_prototype = null;
-
     //Check if npm is installed in the system.
     await check_npm_exists();
 
     //Get all libraries npm commands from save file.
-    libraries = await ai_get_libraries_npm();
+    lab_libraries = await ai_get_libraries_npm();
 
     //Get all plugins from the save file and its data.
-    plugins = await ai_get_plugins();
+    lab_plugins = await ai_get_plugins();
 
     //Get all intents from the project.
-    intents = await ai_get_intents();
+    lab_intents = await ai_get_intents();
 
     //Get general prototype from the save file.
-    general_prototype = await ai_get_general_prototype();
+    lab_general_prototype = await ai_get_general_prototype();
 
     // Creating npm directory and files.
     await create_npm_directory(null);
@@ -908,15 +907,31 @@ function createWindow() {
     // Create index.js file.
     await create_index_file(null);
 
-    console.log("Libraries: " + libraries);
-
     // Install NPM Modules.
     await install_npm_modules(null, libraries);
 
   }
 
+  // Called when all npm modules are installed in the folder.
   ipcMain.on("lab_terminal_npm_install_complete", (event) => {
     lab_console_message(3, "Library Installation Succesfully Completed.")
+  });
+
+  // Function to start writing in Index.js file.
+  let index_file_data_creator = (ai_directory) => new Promise((resolve, reject) => {
+    // Get the temp directory or set the given directory.
+    if (ai_directory == null || undefined) {
+      var test_directory = app.getPath('userData') + "/Test";
+    }
+    else {
+      var test_directory = ai_directory;
+    }
+
+    lab_console_message(4, "Writing to Index.js File.");
+
+    // Initial Library Declaration.
+    
+
   });
 
   // Function to install npm modules.

@@ -955,7 +955,7 @@ window.addEventListener('DOMContentLoaded', () => {
                     document.getElementById("lab_terminal_inner_text").innerHTML += '('+current+'/' + total + ') ' + 'Library Installed.' + '\n';
                     resolve();
                 }
-                setTimeout(resolve, 20000)
+                setTimeout(resolve, 90000)
             });
         });
 

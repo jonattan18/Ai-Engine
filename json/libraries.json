@@ -1,8 +1,8 @@
 {
     "Compromise" : ["1.0.0", "link", "false", ["npm install compromise"]],
-    "Tenser-Flow": ["1.0.0", "link", "true", ["npm install @tensorflow/tfjs"]],
-    "Keyword": ["1.0.0", "link", "false"],
-    "nlp": ["1.0.0", "link", "false", ["npm install node-nlp"]],
-    "sentiment": ["1.0.0", "link", "false", ["npm install memory-fs"]],
-    "sentence-encoder": ["1.0.0", "link", "false"]
+    "Tenser-Flow": ["1.0.0", "link", "false", ["npm install @tensorflow/tfjs"]],
+    "Keyword": ["1.0.0", "link", "false", []],
+    "nlp": ["1.0.0", "link", "true", ["npm install @nlpjs/basic"], ["const { dockStart } = require('@nlpjs/basic');"]],
+    "memory-fs": ["1.0.0", "link", "false", ["npm install memory-fs"]],
+    "sentence-encoder": ["1.0.0", "link", "false", []]
 }
