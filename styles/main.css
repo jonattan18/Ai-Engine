@@ -1437,30 +1437,71 @@ a[href^="http://"], a[href^="https://"], a[href^="ftp://"] {
 
 .create_intent_utterances {
   margin-left: 32px;
-  height: 100px;
+  height: 140px;
   border-radius: 7px;
-  width: 500px;
+  width: 530px;
   border-width: 0px;
-  background-color: rgb(212, 212, 212);
-  padding-left: 10px;
-  resize: none;
-  vertical-align: top;
-  padding-top: 10px;
   font-weight: bold;
+  vertical-align: top;
+  display: inline-block;
+  overflow: scroll;
+}
+
+.edit_add_intent_utterances {
+  height: 30px;
+  width: 50px;
+  border-radius: 7px;
+  font-size: 21px;
+  border: none;
+  transition: 0.5s;
+}
+
+.edit_add_intent_utterances:hover {
+  background-color: rgb(185, 185, 185);
+  color: black;
+  transition: 0.5s;
+}
+
+.add_intent_utterances_boxes {
+  position: relative;
+  top: 8px;
+  border-radius: 5px;
+  border: none;
+  height: 30px !important;
+  margin-left: 0 !important;
+  width: 510px;
+  background-color: rgb(212, 212, 212);
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+.add_intent_answers_boxes {
+  position: relative;
+  top: 8px;
+  border-radius: 5px;
+  border: none;
+  height: 30px !important;
+  margin-left: 0 !important;
+  width: 510px;
+  background-color: rgb(212, 212, 212);
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 14px !important;
+  font-weight: 500 !important;
 }
 
 .create_intent_answers {
-  margin-left: 47px;
-  height: 100px;
+  margin-left: 45px;
+  height: 140px;
   border-radius: 7px;
-  width: 500px;
+  width: 530px;
   border-width: 0px;
-  background-color: rgb(212, 212, 212);
-  padding-left: 10px;
-  resize: none;
-  vertical-align: top;
-  padding-top: 10px;
   font-weight: bold;
+  vertical-align: top;
+  display: inline-block;
+  overflow: scroll;
 }
 
 .create_intent_save {

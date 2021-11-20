@@ -525,7 +525,7 @@ function createWindow() {
   ipcMain.on("load_libraries_database", (event) => {
     var file = fs.readFileSync("./json/libraries.json").toString();
     event.reply("received_load_libraries_database", file);
-    lab_test();
+    //lab_test();
   })
 
   ipcMain.on("load_libraries", (event) => {

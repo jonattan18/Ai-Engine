@@ -640,7 +640,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
     //#endregion
 
-    document.getElementById("side_lab").click();
+    document.getElementById("side_teach").click();
 
 })
 

@@ -330,8 +330,9 @@
             <div class="create_intent_body"><br>
                 <em>Intent Name :<input id="create_intent_name" type="text"
                         placeholder="grettings.morning"></em><br><br>
-                <em>Utterances :<textarea id="create_intent_utterances" class="create_intent_utterances"
-                        placeholder="Seperate with comma" spellcheck="false"></textarea></em><br><br>
+                <em>Utterances :<div id="create_intent_utterances" class="create_intent_utterances">
+
+                    </div></em><br><br>
                 <em>Answers :<textarea id="create_intent_answers" class="create_intent_answers"
                         placeholder="Seperate with comma" spellcheck="false"></textarea></em>
                 <button class="create_intent_save" id="create_intent_save">Create</button>
@@ -345,10 +346,22 @@
             <img id="edit_intent_close" class="create_intent_close" src="img/cancel.png" width="18px" height="17px">
             <div class="create_intent_body"><br>
                 <em>Intent Name :<input id="edit_intent_name" type="text" placeholder="grettings.morning"></em><br><br>
-                <em>Utterances :<textarea id="edit_intent_utterances" class="create_intent_utterances"
-                        placeholder="Seperate with comma" spellcheck="false"></textarea></em><br><br>
-                <em>Answers :<textarea id="edit_intent_answers" class="create_intent_answers"
-                        placeholder="Seperate with comma" spellcheck="false"></textarea></em>
+                <em>Utterances :<div id="edit_intent_utterances" class="create_intent_utterances">
+                        <button id="edit_add_intent_utterances" class="edit_add_intent_utterances">+</button>
+                        <input class="add_intent_utterances_boxes"></input>
+                        <input class="add_intent_utterances_boxes"></input>
+                        <input class="add_intent_utterances_boxes"></input>
+                        <input class="add_intent_utterances_boxes"></input>
+                    </div>
+                </em>
+                <br><br>
+                <em>Answers :<div id="edit_intent_answers" class="create_intent_answers">
+                    <button id="edit_add_intent_answers" class="edit_add_intent_utterances">+</button>
+                    <input class="add_intent_answers_boxes"></input>
+                    <input class="add_intent_answers_boxes"></input>
+                    <input class="add_intent_answers_boxes"></input>
+                    <input class="add_intent_answers_boxes"></input>
+                </div></em>
                 <button class="create_intent_save" id="edit_intent_save">Update</button>
             </div>
         </div>
