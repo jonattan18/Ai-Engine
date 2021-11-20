@@ -1437,9 +1437,9 @@ a[href^="http://"], a[href^="https://"], a[href^="ftp://"] {
 
 .create_intent_utterances {
   margin-left: 32px;
-  height: 140px;
+  height: 150px;
   border-radius: 7px;
-  width: 530px;
+  width: 560px;
   border-width: 0px;
   font-weight: bold;
   vertical-align: top;
@@ -1467,7 +1467,7 @@ a[href^="http://"], a[href^="https://"], a[href^="ftp://"] {
   top: 8px;
   border-radius: 5px;
   border: none;
-  height: 30px !important;
+  height: 35px !important;
   margin-left: 0 !important;
   width: 510px;
   background-color: rgb(212, 212, 212);
@@ -1492,11 +1492,28 @@ a[href^="http://"], a[href^="https://"], a[href^="ftp://"] {
   font-weight: 500 !important;
 }
 
+.intent_remove_button {
+  height: 30px;
+  width: 30px;
+  border: none;
+  border-radius: 6px;
+  padding: 4px;
+  display: flex;
+  float: right;
+  justify-content: center;
+  align-items: center;
+  left: 0;
+  top: 0;
+  margin-top: 8px;
+  background-color: #ff4a4a;
+  object-fit: scale-down;
+}
+
 .create_intent_answers {
   margin-left: 45px;
   height: 140px;
   border-radius: 7px;
-  width: 530px;
+  width: 560px;
   border-width: 0px;
   font-weight: bold;
   vertical-align: top;
