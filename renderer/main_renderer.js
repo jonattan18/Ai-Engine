@@ -412,6 +412,15 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById("next_page_teach").addEventListener('click', () => {
         document.getElementById("side_lab").click();
     })
+
+    // Remove answers and utterances button
+    var remove_au_button = document.getElementsByClassName("answer_utterance_remove_button");
+    for(remove_au_loop = 0; remove_au_loop < remove_au_button.length; remove_au_loop++){
+        remove_au_button[remove_au_loop].addEventListener('click', (event) => {
+            // Check the number of child elements. If its lesser or equal to 2 dont delete.
+            event.target.parentElement.remove();
+        })
+    }
     //#endregion
 
     //#region Functions
