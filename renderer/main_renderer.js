@@ -1,13 +1,13 @@
 window.addEventListener('DOMContentLoaded', () => {
 
     //Prevent Middle button click (Aux Button)
-    $(window).on('mousedown', function(e) {
-        if( e.which == 2 ) {
-           e.preventDefault();
-           var help_plot = e.target.getAttribute('data-aux');
-           window.electron.open_help(help_plot);
+    $(window).on('mousedown', function (e) {
+        if (e.which == 2) {
+            e.preventDefault();
+            var help_plot = e.target.getAttribute('data-aux');
+            window.electron.open_help(help_plot);
         }
-     });
+    });
 
     //#region Update
     var update_webview = document.getElementById("update_webview")
@@ -308,7 +308,7 @@ window.addEventListener('DOMContentLoaded', () => {
             if (elem[i].innerHTML.toLowerCase().includes(input.toLowerCase())) {
                 elem[i].parentElement.parentElement.style.display = "block";
                 elem[i].closest('div.teach_groups').style.display = "block";
-            }else{
+            } else {
                 elem[i].parentElement.parentElement.style.display = "none";
             }
         }
@@ -413,14 +413,43 @@ window.addEventListener('DOMContentLoaded', () => {
         document.getElementById("side_lab").click();
     })
 
-    // Remove answers and utterances button
-    var remove_au_button = document.getElementsByClassName("answer_utterance_remove_button");
-    for(remove_au_loop = 0; remove_au_loop < remove_au_button.length; remove_au_loop++){
-        remove_au_button[remove_au_loop].addEventListener('click', (event) => {
-            // Check the number of child elements. If its lesser or equal to 2 dont delete.
-            event.target.parentElement.remove();
-        })
+    document.getElementById("create_add_intent_utterances").addEventListener('click', () => {
+        document.querySelector("#create_intent_utterances").querySelector(".intent_container_body").insertAdjacentHTML('afterbegin', '<div><input class="add_intent_utterances_boxes"/><image src="./img/delete.png" class="answer_utterance_remove_button"></image></div>');
+        intent_answers_utterances_event_listeners();
+    })
+
+    document.getElementById("create_add_intent_answers").addEventListener('click', () => {
+        document.querySelector("#create_intent_answers").querySelector(".intent_container_body").insertAdjacentHTML('afterbegin', '<div><input class="add_intent_utterances_boxes"/><image src="./img/delete.png" class="answer_utterance_remove_button"></image></div>');
+        intent_answers_utterances_event_listeners();
+    })
+
+    document.getElementById("edit_add_intent_utterances").addEventListener('click', () => {
+        document.querySelector("#edit_intent_utterances").querySelector(".intent_container_body").insertAdjacentHTML('afterbegin', '<div><input class="add_intent_utterances_boxes"/><image src="./img/delete.png" class="answer_utterance_remove_button"></image></div>');
+        intent_answers_utterances_event_listeners();
+    })
+
+    document.getElementById("edit_add_intent_answers").addEventListener('click', () => {
+        document.querySelector("#edit_intent_answers").querySelector(".intent_container_body").insertAdjacentHTML('afterbegin', '<div><input class="add_intent_utterances_boxes"/><image src="./img/delete.png" class="answer_utterance_remove_button"></image></div>');
+        intent_answers_utterances_event_listeners();
+    })
+
+    // Function to add event listeners to Remove answers and utterances button
+    function intent_answers_utterances_event_listeners() {
+        var remove_au_button = document.getElementsByClassName("answer_utterance_remove_button");
+        for (remove_au_loop = 0; remove_au_loop < remove_au_button.length; remove_au_loop++) {
+            remove_au_button[remove_au_loop].addEventListener('click', (event) => {
+                // Check the number of child elements. If its lesser or equal to 2 dont delete.
+                if (event.target.getAttribute("data-event_added") != "1") {
+                    event.target.setAttribute("data-event_added", "1");
+                    event.target.parentElement.parentElement.querySelectorAll("div").length <= 1 ? window.electron.show_error_message("Cannot remove.") : event.target.parentElement.remove();
+                }
+            })
+        }
     }
+
+    // Default intent_answers_utterances_event_listeners
+    intent_answers_utterances_event_listeners();
+
     //#endregion
 
     //#region Functions
