@@ -317,10 +317,22 @@ window.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById("create_intent_save").addEventListener('click', () => {
         var intent_name = document.getElementById("create_intent_name").value;
-        var utterances = document.getElementById("create_intent_utterances").value;
-        var answers = document.getElementById("create_intent_answers").value;
+        var temp_utterances = document.querySelector('#create_intent_utterances').querySelector('.intent_container_body').querySelectorAll('div');
+        var utterances = [];
+        for (i = 0; i < temp_utterances.length; i++) {
+            if (temp_utterances[i].querySelector('input').value != "") {
+                utterances.push(temp_utterances[i].querySelector('input').value);
+            }
+        }
+        var temp_answers = document.querySelector('#create_intent_answers').querySelector('.intent_container_body').querySelectorAll('div');
+        var answers = [];
+        for (i = 0; i < temp_answers.length; i++) {
+            if (temp_answers[i].querySelector('input').value != "") {
+                answers.push(temp_answers[i].querySelector('input').value);
+            }
+        }
         var group_name = document.getElementById("create_intent_wrapper").getAttribute("data-group_name");
-        if (intent_name == "" || utterances == "" || answers == "") {
+        if (intent_name == "" || utterances.length == 0 || answers.length == 0) {
             window.electron.show_error_message("Values can't be blank.");
             return;
         }
@@ -331,15 +343,15 @@ window.addEventListener('DOMContentLoaded', () => {
         clear_intent_values();
     })
 
-    /* document.getElementById("create_intent_wrapper").addEventListener('click', () => {
-         clear_intent_values();
-     })*/
-
     function clear_intent_values() {
         document.getElementById("create_intent_wrapper").style.display = 'none';
         document.getElementById("create_intent_name").value = "";
-        document.getElementById("create_intent_utterances").value = "";
-        document.getElementById("create_intent_answers").value = "";
+        document.querySelector('#create_intent_utterances').querySelector(".intent_container_body").innerHTML = "";
+        document.querySelector('#create_intent_answers').querySelector(".intent_container_body").innerHTML = "";
+        document.querySelector('#create_intent_utterances').querySelector(".intent_container_body").insertAdjacentHTML('afterbegin', '<div><input class="add_intent_utterances_boxes" /><image src="./img/delete.png" class="answer_utterance_remove_button"></image></div>')
+        document.querySelector('#create_intent_utterances').querySelector(".intent_container_body").insertAdjacentHTML('afterbegin', '<div><input class="add_intent_utterances_boxes" /><image src="./img/delete.png" class="answer_utterance_remove_button"></image></div>')
+        document.querySelector('#create_intent_answers').querySelector(".intent_container_body").insertAdjacentHTML('afterbegin', '<div><input class="add_intent_utterances_boxes" /><image src="./img/delete.png" class="answer_utterance_remove_button"></image></div>')
+        document.querySelector('#create_intent_answers').querySelector(".intent_container_body").insertAdjacentHTML('afterbegin', '<div><input class="add_intent_utterances_boxes" /><image src="./img/delete.png" class="answer_utterance_remove_button"></image></div>')
     }
 
     document.getElementById("teach_create_group_default").addEventListener('click', () => {
@@ -358,7 +370,14 @@ window.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById("edit_intent_close").addEventListener('click', () => {
         document.getElementById("edit_intent_wrapper").style.display = "none";
+        clear_edit_intent_values();
     })
+
+    function clear_edit_intent_values() {
+        document.getElementById("edit_intent_name").value = "";
+        document.querySelector('#edit_intent_utterances').querySelector(".intent_container_body").innerHTML = "";
+        document.querySelector('#edit_intent_answers').querySelector(".intent_container_body").innerHTML = "";
+    }
 
     document.getElementById("edit_group_close").addEventListener('click', () => {
         document.getElementById("edit_group_name").value = "";
@@ -377,15 +396,28 @@ window.addEventListener('DOMContentLoaded', () => {
 
     document.getElementById("edit_intent_save").addEventListener('click', () => {
         var intent_name = document.getElementById("edit_intent_name").value;
-        var utterances = document.getElementById("edit_intent_utterances").value;
-        var answers = document.getElementById("edit_intent_answers").value;
+        var temp_utterances = document.querySelector('#edit_intent_utterances').querySelector('.intent_container_body').querySelectorAll('div');
+        var utterances = [];
+        for (i = 0; i < temp_utterances.length; i++) {
+            if (temp_utterances[i].querySelector('input').value != "") {
+                utterances.push(temp_utterances[i].querySelector('input').value);
+            }
+        }
+        var temp_answers = document.querySelector('#edit_intent_answers').querySelector('.intent_container_body').querySelectorAll('div');
+        var answers = [];
+        for (i = 0; i < temp_answers.length; i++) {
+            if (temp_answers[i].querySelector('input').value != "") {
+                answers.push(temp_answers[i].querySelector('input').value);
+            }
+        }
         var group_path = document.getElementById("edit_intent_wrapper").getAttribute("data-group_path");
         var prototype = document.getElementById("edit_intent_wrapper").getAttribute("data-prototype");
-        if (intent_name == "" || utterances == "" || answers == "") {
+        if (intent_name == "" || utterances.length == 0 || answers.length == 0) {
             window.electron.show_error_message("Values can't be blank.");
             return;
         }
         window.electron.edit_intent(intent_name, utterances, answers, prototype, group_path);
+        clear_edit_intent_values();
     })
 
     document.getElementById("teach_create_intent_default").addEventListener('click', () => {

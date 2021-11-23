@@ -387,8 +387,12 @@ window.addEventListener('DOMContentLoaded', () => {
     function clear_intent_values() {
         document.getElementById("create_intent_wrapper").style.display = 'none';
         document.getElementById("create_intent_name").value = "";
-        document.getElementById("create_intent_utterances").value = "";
-        document.getElementById("create_intent_answers").value = "";
+        document.querySelector('#create_intent_utterances').querySelector(".intent_container_body").innerHTML = "";
+        document.querySelector('#create_intent_answers').querySelector(".intent_container_body").innerHTML = "";
+        document.querySelector('#create_intent_utterances').querySelector(".intent_container_body").insertAdjacentHTML('afterbegin', '<div><input class="add_intent_utterances_boxes" /><image src="./img/delete.png" class="answer_utterance_remove_button"></image></div>')
+        document.querySelector('#create_intent_utterances').querySelector(".intent_container_body").insertAdjacentHTML('afterbegin', '<div><input class="add_intent_utterances_boxes" /><image src="./img/delete.png" class="answer_utterance_remove_button"></image></div>')
+        document.querySelector('#create_intent_answers').querySelector(".intent_container_body").insertAdjacentHTML('afterbegin', '<div><input class="add_intent_utterances_boxes" /><image src="./img/delete.png" class="answer_utterance_remove_button"></image></div>')
+        document.querySelector('#create_intent_answers').querySelector(".intent_container_body").insertAdjacentHTML('afterbegin', '<div><input class="add_intent_utterances_boxes" /><image src="./img/delete.png" class="answer_utterance_remove_button"></image></div>')
     }
 
     function group_it(obj) {
@@ -582,9 +586,28 @@ window.addEventListener('DOMContentLoaded', () => {
         document.getElementById("edit_intent_wrapper").setAttribute("data-group_path", group_path);
         document.getElementById("edit_intent_wrapper").setAttribute("data-prototype", JSON.stringify(prototype));
         document.getElementById("edit_intent_name").value = name;
-        document.getElementById("edit_intent_utterances").value = utterances;
-        document.getElementById("edit_intent_answers").value = answers;
+        for (i = 0; i < utterances.length; i++) {
+            document.querySelector("#edit_intent_utterances").querySelector(".intent_container_body").insertAdjacentHTML('afterbegin', '<div><input class="add_intent_utterances_boxes" value="' + utterances[i] + '"/><image src="./img/delete.png" class="answer_utterance_remove_button"></image></div>');
+        }
+        for (i = 0; i < answers.length; i++) {
+            document.querySelector("#edit_intent_answers").querySelector(".intent_container_body").insertAdjacentHTML('afterbegin', '<div><input class="add_intent_utterances_boxes" value="' + answers[i] + '"/><image src="./img/delete.png" class="answer_utterance_remove_button"></image></div>');
+        }
+        intent_answers_utterances_event_listeners();
     })
+
+    // Function to add event listeners to Remove answers and utterances button
+    function intent_answers_utterances_event_listeners() {
+        var remove_au_button = document.getElementsByClassName("answer_utterance_remove_button");
+        for (remove_au_loop = 0; remove_au_loop < remove_au_button.length; remove_au_loop++) {
+            remove_au_button[remove_au_loop].addEventListener('click', (event) => {
+                // Check the number of child elements. If its lesser or equal to 2 dont delete.
+                if (event.target.getAttribute("data-event_added") != "1") {
+                    event.target.setAttribute("data-event_added", "1");
+                    event.target.parentElement.parentElement.querySelectorAll("div").length <= 1 ? show_error_message_function("Cannot remove.") : event.target.parentElement.remove();
+                }
+            })
+        }
+    }
 
     function intent_delete(elem) {
 
@@ -952,7 +975,7 @@ window.addEventListener('DOMContentLoaded', () => {
             let lab_shell = shell.exec(npm_command + " --save", { async: true }, function (code) {
                 if (code == 0) {
                     current = current + 1;
-                    document.getElementById("lab_terminal_inner_text").innerHTML += '('+current+'/' + total + ') ' + 'Library Installed.' + '\n';
+                    document.getElementById("lab_terminal_inner_text").innerHTML += '(' + current + '/' + total + ') ' + 'Library Installed.' + '\n';
                     resolve();
                 }
                 setTimeout(resolve, 90000)

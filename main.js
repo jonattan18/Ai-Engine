@@ -628,8 +628,6 @@ function createWindow() {
     var parse_file = JSON.parse(file)["intent"];
     var data = parse_file;
     group_path = group_path.split(",");
-    var utt_array = utterances.split(",");
-    var ans_array = answers.split(",");
     var group_string = "delete data";
     for (i = 0; i < group_path.length; i++) {
       group_string += "['" + group_path[i] + "']"
@@ -640,7 +638,7 @@ function createWindow() {
     for (i = 0; i < group_path.length; i++) {
       group_string += "['" + group_path[i] + "']"
     }
-    group_string += '["' + intent_name + '"]={"prototype":' + prototype + ',"utterances":"' + utt_array + '","answers":"' + ans_array + '"}'
+    group_string += '["' + intent_name + '"]={"prototype":' + prototype + ',"utterances":' + JSON.stringify(utterances) + ',"answers":' + JSON.stringify(answers) + '}'
     eval(group_string);
     file = JSON.parse(file);
     file["intent"] = data;
@@ -708,12 +706,10 @@ function createWindow() {
     var file = fs.readFileSync(path_for_save).toString();
     var parse_file = JSON.parse(file)["intent"];
     var data = parse_file;
-    var utt_array = utterances.split(",");
-    var ans_array = answers.split(",");
 
     //For Default Value
     if (group_name == "null") {
-      var group_string = 'data' + '["' + intent_name + '"]={"prototype":{},"utterances":"' + utt_array + '","answers":"' + ans_array + '"}'
+      var group_string = 'data' + '["' + intent_name + '"]={"prototype":{},"utterances":' + JSON.stringify(utterances) + ',"answers":' + JSON.stringify(answers) + '}'
       eval(group_string)
       file = JSON.parse(file);
       file["intent"] = data;
@@ -729,7 +725,7 @@ function createWindow() {
     for (i = 0; i < groups.length; i++) {
       group_string = group_string + "['" + groups[i] + "']"
     }
-    group_string = group_string + '["' + intent_name + '"]={"prototype":{},"utterances":"' + utt_array + '","answers":"' + ans_array + '"}'
+    group_string = group_string + '["' + intent_name + '"]={"prototype":{},"utterances":' + JSON.stringify(utterances) + ',"answers":' + JSON.stringify(answers) + '}'
     eval(group_string)
     file = JSON.parse(file);
     file["intent"] = data;
