@@ -10,7 +10,7 @@ require('v8-compile-cache'); // To cache compiled js files.
 const memfs = require('memfs'); // To create virtual file system.
 const detectInstalled = require('detect-installed'); // To detect if npm is installed.
 const store = new Store(); // Initialize store.
-const { nlpdock } = require('@nlpjs/basic'); // Initialize NLPjs.
+const { dockStart } = require('@nlpjs/basic'); // Initialize NLPjs.
 var path_for_save; // Path of the save file.
 var builtin_functions = []; // Builtin functions will be stored here for prototype usage.
 var plugin_functions = []; // Plugin functions will be stored here for prototype usage.
@@ -525,7 +525,7 @@ function createWindow() {
   ipcMain.on("load_libraries_database", (event) => {
     var file = fs.readFileSync("./json/libraries.json").toString();
     event.reply("received_load_libraries_database", file);
-    //lab_test();
+    lab_test();
   })
 
   ipcMain.on("load_libraries", (event) => {
@@ -928,7 +928,6 @@ function createWindow() {
     }
 
     lab_console_message(4, "Writing to Index.js File.");
-
     // Initial Library Declaration.
 
   });
@@ -936,7 +935,11 @@ function createWindow() {
   // Function to train Intents and exporting it.
   let train_intents = () => new Promise((resolve, reject) => {
 
+    // Showing status.
+    lab_console_message(4, "Collecting Intents.");
+
     // Create intents into json file.
+    // make it as string and then parse it.
     var dataset = {
       "name": "General",
       "locale": "en-US",
@@ -948,8 +951,23 @@ function createWindow() {
         "utterances": lab_intents[i][1]["utterances"],
         "answers": lab_intents[i][1]["answers"]
       }
-      console.log(new_dataset);
     }
+    dataset["data"] = (new_dataset);
+
+    console.log(JSON.parse(JSON.stringify(dataset, null, 2)));
+
+    // Starting to train intents.    
+   /* (async () => {
+      lab_console_message(4, "Training Intents.");
+      const dock = await dockStart({ use: ['Basic']});
+      const nlp = dock.get('nlp');
+      await nlp.addCorpus(dataset);
+      await nlp.train();
+      const response = await nlp.process('When do you born ?');
+      console.log(response);
+      var nlp_trained_data = nlp.export();
+      console.log(nlp_trained_data);
+    })(); */
   });
 
   // Function to install npm modules.

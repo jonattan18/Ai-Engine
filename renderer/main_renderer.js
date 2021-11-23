@@ -710,7 +710,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
     //#endregion
 
-    document.getElementById("side_teach").click();
+    document.getElementById("side_lab").click();
 
 })
 
