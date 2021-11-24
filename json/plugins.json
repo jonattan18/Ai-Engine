@@ -8,7 +8,7 @@
         },
         "Libre Translate":{
             "api_key":"false",
-            "libraries":["Tensor-Flow"],
+            "libraries":["memory-fs"],
             "link":"./assets/plugins/libre_translator-translation.json",
             "description":["Supports less languages", "Second most reliable", "Free to use"]
         }
@@ -22,7 +22,7 @@
         },
         "Duck Duck Go":{
             "api_key":"false",
-            "libraries":["sentiment"],
+            "libraries":["Tenser-Flow"],
             "link":"",
             "description":["Quick response and accurate", "Second most reliable", "Free to use"]
         }

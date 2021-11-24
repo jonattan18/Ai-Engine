@@ -525,7 +525,7 @@ function createWindow() {
   ipcMain.on("load_libraries_database", (event) => {
     var file = fs.readFileSync("./json/libraries.json").toString();
     event.reply("received_load_libraries_database", file);
-    lab_test();
+    //lab_test();
   })
 
   ipcMain.on("load_libraries", (event) => {
@@ -915,9 +915,10 @@ function createWindow() {
 
     // Training the intents.
     await train_intents();
+
     // Create index.js file data.
     await index_file_data_creator();
-    
+
   });
 
   // Function to start writing in Index.js file. [WIP]
@@ -926,7 +927,11 @@ function createWindow() {
     ai_directory = ai_directory == null || undefined ? ai_directory = app.getPath('userData') + "/Test" : ai_directory;
 
     lab_console_message(4, "Writing to Index.js File.");
-    // Initial Library Declaration.
+
+    // Copy and Paste code from plugins.
+    for (var i = 0; i < lab_plugins.length; i++) {
+      
+    }
 
   });
 

@@ -100,7 +100,6 @@ window.addEventListener('DOMContentLoaded', () => {
     })
 
     ipcRenderer.on('load_all_projects', (event, args) => {
-        console.log(args)
     })
 
     ipcRenderer.on('chosenFile', (event, base64) => {
@@ -323,10 +322,10 @@ window.addEventListener('DOMContentLoaded', () => {
         for (i = 0; i < save_file_plugins.length; i++) {
             var plugins_avail = plugins_db[save_file_plugins[i][0]][save_file_plugins[i][1]]["libraries"];
             for (j = 0; j < plugins_avail.length; j++) {
-                if (document.getElementById(plugins_avail[i])) {
-                    document.getElementById(plugins_avail[i]).checked = true;
-                    document.getElementById(plugins_avail[i]).style.opacity = 0.5;
-                    document.getElementById(plugins_avail[i]).addEventListener('click', (event) => {
+                if (document.getElementById(plugins_avail[j])) {
+                    document.getElementById(plugins_avail[j]).checked = true;
+                    document.getElementById(plugins_avail[j]).style.opacity = 0.5;
+                    document.getElementById(plugins_avail[j]).addEventListener('click', (event) => {
                         event.preventDefault();
                         alert("This library is used by a plugin. Please remove that plugin to disable this library.");
                     })
@@ -982,9 +981,9 @@ window.addEventListener('DOMContentLoaded', () => {
             });
         });
 
-        for (i = 0; i < npm_commands.length; i++) {
-            await lab_npm_install(npm_commands[i], i, npm_commands.length);
-            if (i == npm_commands.length - 1) {
+        for (npmcounter = 0; npmcounter < npm_commands.length; npmcounter++) {
+            await lab_npm_install(npm_commands[npmcounter], npmcounter, npm_commands.length);
+            if (npmcounter == npm_commands.length - 1) {
                 document.getElementById("lab_terminal_inner_text").innerHTML += 'Library Installation Completed.' + '\n';
                 ipcRenderer.send('lab_terminal_npm_install_complete');
             }
