@@ -1,1 +1,430 @@
-{"settings":{"tag":"nlp","threshold":0.5,"autoLoad":true,"autoSave":true,"modelFileName":"model.nlp","calculateSentiment":true},"nluManager":{"settings":{"tag":"nlu-manager"},"locales":["en"],"languageNames":{},"domainManagers":{"en":{"settings":{"locale":"en","trainByDomain":false,"tag":"domain-manager-en","nluByDomain":{"default":{"className":"NeuralNlu","settings":{}}},"useStemDict":true},"stemDict":{"hello":{"intent":"greetings.hello","domain":"default"},"are,how,you":{"intent":"greetings.hello","domain":"default"}},"intentDict":{"greetings.hello":"default"},"sentences":[{"domain":"default","utterance":"Hello","intent":"greetings.hello"},{"domain":"default","utterance":"How are you","intent":"greetings.hello"}],"domains":{"master_domain":{"settings":{"locale":"en","tag":"nlu-en","keepStopwords":true,"nonefeatureValue":1,"nonedeltaMultiplier":1.2,"spellCheck":false,"spellCheckDistance":1,"filterZeros":true,"log":true},"features":{"hello":1,"how":1,"are":1,"you":1},"intents":{"greetings.hello":1},"intentFeatures":{"greetings.hello":{"hello":1,"how":1,"are":1,"you":1}},"featuresToIntent":{"hello":["greetings.hello"],"how":["greetings.hello"],"are":["greetings.hello"],"you":["greetings.hello"]},"neuralNetwork":{"settings":{"locale":"en","tag":"nlu-en","keepStopwords":true,"nonefeatureValue":1,"nonedeltaMultiplier":1.2,"spellCheck":false,"spellCheckDistance":1,"filterZeros":true,"log":true},"features":["hello","how","are","you"],"intents":["greetings.hello"],"perceptrons":[[8.487215995788574,2.872195243835449,2.872195243835449,2.872195243835449,5.684821184019125]]}}}}},"intentDomains":{},"extraSentences":[["en","Hello"],["en","How are you"]]},"ner":{"settings":{"tag":"ner"},"rules":{}},"nlgManager":{"settings":{"tag":"nlg-manager"},"responses":{"en":{"greetings.hello":[{"answer":"Hi There"},{"answer":"Welcome"}]}}},"actionManager":{"settings":{"tag":"action-manager"},"actions":{}},"slotManager":{}}
+{
+    "settings": {
+        "tag": "nlp",
+        "threshold": 0.5,
+        "autoLoad": true,
+        "autoSave": true,
+        "modelFileName": "model.nlp",
+        "calculateSentiment": true
+    },
+    "nluManager": {
+        "settings": {
+            "tag": "nlu-manager"
+        },
+        "locales": [
+            "en"
+        ],
+        "languageNames": {},
+        "domainManagers": {
+            "en": {
+                "settings": {
+                    "locale": "en",
+                    "trainByDomain": false,
+                    "tag": "domain-manager-en",
+                    "nluByDomain": {
+                        "default": {
+                            "className": "NeuralNlu",
+                            "settings": {}
+                        }
+                    },
+                    "useStemDict": true
+                },
+                "stemDict": {
+                    "gfgdfg": {
+                        "intent": "sdfsd",
+                        "domain": "default"
+                    },
+                    "fdgdfg": {
+                        "intent": "sdfsd",
+                        "domain": "default"
+                    },
+                    "hello": {
+                        "intent": "greetings.translator",
+                        "domain": "default"
+                    },
+                    "are,how,you": {
+                        "intent": "greetings.hello",
+                        "domain": "default"
+                    },
+                    "welcome": {
+                        "intent": "greetings.translator",
+                        "domain": "default"
+                    },
+                    "hi": {
+                        "intent": "greetings.translator",
+                        "domain": "default"
+                    },
+                    "detect,language,this": {
+                        "intent": "greetings.detect",
+                        "domain": "default"
+                    },
+                    "language,me": {
+                        "intent": "greetings.detect",
+                        "domain": "default"
+                    },
+                    "find,language": {
+                        "intent": "greetings.detect",
+                        "domain": "default"
+                    }
+                },
+                "intentDict": {
+                    "sdfsd": "default",
+                    "greetings.hello": "default",
+                    "greetings.translator": "default",
+                    "greetings.detect": "default"
+                },
+                "sentences": [
+                    {
+                        "domain": "default",
+                        "utterance": "gfgdfg",
+                        "intent": "sdfsd"
+                    },
+                    {
+                        "domain": "default",
+                        "utterance": "fdgdfg",
+                        "intent": "sdfsd"
+                    },
+                    {
+                        "domain": "default",
+                        "utterance": "Hello",
+                        "intent": "greetings.hello"
+                    },
+                    {
+                        "domain": "default",
+                        "utterance": "How are you",
+                        "intent": "greetings.hello"
+                    },
+                    {
+                        "domain": "default",
+                        "utterance": "Welcome",
+                        "intent": "greetings.translator"
+                    },
+                    {
+                        "domain": "default",
+                        "utterance": "Hi",
+                        "intent": "greetings.translator"
+                    },
+                    {
+                        "domain": "default",
+                        "utterance": "Hello",
+                        "intent": "greetings.translator"
+                    },
+                    {
+                        "domain": "default",
+                        "utterance": "Detect this language",
+                        "intent": "greetings.detect"
+                    },
+                    {
+                        "domain": "default",
+                        "utterance": "Language me",
+                        "intent": "greetings.detect"
+                    },
+                    {
+                        "domain": "default",
+                        "utterance": "Find Language",
+                        "intent": "greetings.detect"
+                    }
+                ],
+                "domains": {
+                    "master_domain": {
+                        "settings": {
+                            "locale": "en",
+                            "tag": "nlu-en",
+                            "keepStopwords": true,
+                            "nonefeatureValue": 1,
+                            "nonedeltaMultiplier": 1.2,
+                            "spellCheck": false,
+                            "spellCheckDistance": 1,
+                            "filterZeros": true,
+                            "log": true
+                        },
+                        "features": {
+                            "gfgdfg": 1,
+                            "fdgdfg": 1,
+                            "hello": 1,
+                            "how": 1,
+                            "are": 1,
+                            "you": 1,
+                            "welcome": 1,
+                            "hi": 1,
+                            "detect": 1,
+                            "this": 1,
+                            "language": 1,
+                            "me": 1,
+                            "find": 1
+                        },
+                        "intents": {
+                            "sdfsd": 1,
+                            "greetings.hello": 1,
+                            "greetings.translator": 1,
+                            "greetings.detect": 1
+                        },
+                        "intentFeatures": {
+                            "sdfsd": {
+                                "gfgdfg": 1,
+                                "fdgdfg": 1
+                            },
+                            "greetings.hello": {
+                                "hello": 1,
+                                "how": 1,
+                                "are": 1,
+                                "you": 1
+                            },
+                            "greetings.translator": {
+                                "welcome": 1,
+                                "hi": 1,
+                                "hello": 1
+                            },
+                            "greetings.detect": {
+                                "detect": 1,
+                                "this": 1,
+                                "language": 1,
+                                "me": 1,
+                                "find": 1
+                            }
+                        },
+                        "featuresToIntent": {
+                            "gfgdfg": [
+                                "sdfsd"
+                            ],
+                            "fdgdfg": [
+                                "sdfsd"
+                            ],
+                            "hello": [
+                                "greetings.hello",
+                                "greetings.translator"
+                            ],
+                            "how": [
+                                "greetings.hello"
+                            ],
+                            "are": [
+                                "greetings.hello"
+                            ],
+                            "you": [
+                                "greetings.hello"
+                            ],
+                            "welcome": [
+                                "greetings.translator"
+                            ],
+                            "hi": [
+                                "greetings.translator"
+                            ],
+                            "detect": [
+                                "greetings.detect"
+                            ],
+                            "this": [
+                                "greetings.detect"
+                            ],
+                            "language": [
+                                "greetings.detect"
+                            ],
+                            "me": [
+                                "greetings.detect"
+                            ],
+                            "find": [
+                                "greetings.detect"
+                            ]
+                        },
+                        "neuralNetwork": {
+                            "settings": {
+                                "locale": "en",
+                                "tag": "nlu-en",
+                                "keepStopwords": true,
+                                "nonefeatureValue": 1,
+                                "nonedeltaMultiplier": 1.2,
+                                "spellCheck": false,
+                                "spellCheckDistance": 1,
+                                "filterZeros": true,
+                                "log": true
+                            },
+                            "features": [
+                                "gfgdfg",
+                                "fdgdfg",
+                                "hello",
+                                "how",
+                                "are",
+                                "you",
+                                "welcome",
+                                "hi",
+                                "detect",
+                                "this",
+                                "language",
+                                "me",
+                                "find"
+                            ],
+                            "intents": [
+                                "sdfsd",
+                                "greetings.hello",
+                                "greetings.translator",
+                                "greetings.detect"
+                            ],
+                            "perceptrons": [
+                                [
+                                    10.738645553588867,
+                                    10.738645553588867,
+                                    -3.5471975803375244,
+                                    -1.1832953691482544,
+                                    -1.1832953691482544,
+                                    -1.1832953691482544,
+                                    -3.547065258026123,
+                                    -3.547065258026123,
+                                    -0.5699691772460938,
+                                    -0.5699691772460938,
+                                    -2.558523178100586,
+                                    -0.9889386296272278,
+                                    -0.9885432720184326,
+                                    3.547066836659831
+                                ],
+                                [
+                                    -1.3269932270050049,
+                                    -1.3269636631011963,
+                                    5.627190589904785,
+                                    4.244600772857666,
+                                    4.244600772857666,
+                                    4.244600772857666,
+                                    -1.5993708372116089,
+                                    -1.5978111028671265,
+                                    -0.3392758071422577,
+                                    -0.3392758071422577,
+                                    -1.2095688581466675,
+                                    -0.4253232479095459,
+                                    -0.3864137530326843,
+                                    1.3279412941894195
+                                ],
+                                [
+                                    -4.562796592712402,
+                                    -4.562264919281006,
+                                    2.8113327026367188,
+                                    -1.431705355644226,
+                                    -1.431705355644226,
+                                    -1.431705355644226,
+                                    9.991121292114258,
+                                    9.991145133972168,
+                                    -0.8362741470336914,
+                                    -0.8362741470336914,
+                                    -3.347882032394409,
+                                    -1.2563607692718506,
+                                    -1.2316685914993286,
+                                    4.518784709502075
+                                ],
+                                [
+                                    -1.2346651554107666,
+                                    -1.2264540195465088,
+                                    -1.3838458061218262,
+                                    -0.5678419470787048,
+                                    -0.5678419470787048,
+                                    -0.5678419470787048,
+                                    -1.2203819751739502,
+                                    -1.2201296091079712,
+                                    1.8665130138397217,
+                                    1.8665130138397217,
+                                    9.332557678222656,
+                                    3.733027696609497,
+                                    3.733025312423706,
+                                    1.2201301120836314
+                                ]
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        "intentDomains": {},
+        "extraSentences": [
+            [
+                "en",
+                "gfgdfg"
+            ],
+            [
+                "en",
+                "fdgdfg"
+            ],
+            [
+                "en",
+                "Hello"
+            ],
+            [
+                "en",
+                "How are you"
+            ],
+            [
+                "en",
+                "Welcome"
+            ],
+            [
+                "en",
+                "Hi"
+            ],
+            [
+                "en",
+                "Hello"
+            ],
+            [
+                "en",
+                "Detect this language"
+            ],
+            [
+                "en",
+                "Language me"
+            ],
+            [
+                "en",
+                "Find Language"
+            ]
+        ]
+    },
+    "ner": {
+        "settings": {
+            "tag": "ner"
+        },
+        "rules": {}
+    },
+    "nlgManager": {
+        "settings": {
+            "tag": "nlg-manager"
+        },
+        "responses": {
+            "en": {
+                "sdfsd": [
+                    {
+                        "answer": "dfgfdgf"
+                    },
+                    {
+                        "answer": "dgdfggffd"
+                    }
+                ],
+                "greetings.hello": [
+                    {
+                        "answer": "Hi There"
+                    },
+                    {
+                        "answer": "Welcome"
+                    }
+                ],
+                "greetings.translator": [
+                    {
+                        "answer": "Hello there, I am translator from libre office"
+                    }
+                ],
+                "greetings.detect": [
+                    {
+                        "answer": "Yea sure, Working on it"
+                    },
+                    {
+                        "answer": "Hello find the language"
+                    },
+                    {
+                        "answer": "Please wait for me to research"
+                    }
+                ]
+            }
+        }
+    },
+    "actionManager": {
+        "settings": {
+            "tag": "action-manager"
+        },
+        "actions": {}
+    },
+    "slotManager": {}
+}

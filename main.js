@@ -944,17 +944,18 @@ function createWindow() {
     lab_console_message(4, "Collecting Intents.");
 
     // Create intents into json file.
-
+    var new_dataset = [];
     for (i = 0; i < lab_intents.length; i++) {
-      var new_dataset = {
+      var temp_new_dataset = {
         "intent": lab_intents[i][0],
         "utterances": lab_intents[i][1]["utterances"],
         "answers": lab_intents[i][1]["answers"]
       }
+      new_dataset.push(temp_new_dataset);
     }
 
     // Create corpus dataset.
-    var dataset = '{"name": "General","locale": "en-US","data": [' + JSON.stringify(new_dataset) + ']}';
+    var dataset = '{"name": "General","locale": "en-US","data":' + JSON.stringify(new_dataset) + '}';
 
     // Starting to train intents.    
     (async () => {
@@ -1082,11 +1083,22 @@ function createWindow() {
   //Function to get all intents from the project.
   let ai_get_intents = () => new Promise((resolve, reject) => {
     try {
+
       var intents = [];
       var intents_from_file = JSON.parse(fs.readFileSync(path_for_save).toString())["intent"];
 
+      // To get intents from save file.
+      traverse(intents_from_file);
+
+      // To get intents from plugins.
+      for (var i = 0; i < lab_plugins.length; i++) {
+        if (lab_plugins[i]["link"].length == 0) { continue; }
+        var plugin_data_link = lab_plugins[i]["link"];
+        var plugin_data = JSON.parse(fs.readFileSync(plugin_data_link).toString())["data-set"];
+        traverse(plugin_data);
+      }
+
       //Looping to find all intents.
-      traverse(intents_from_file)
       function traverse(o) {
         for (var i in o) {
           if (!!o[i] && typeof (o[i]) == "object") {
@@ -1103,6 +1115,7 @@ function createWindow() {
 
       resolve(intents);
     } catch (e) {
+      console.log(e);
       lab_console_message(2, "Unable to get intents or Empty intents Found.");
       resolve();
     }
@@ -1167,7 +1180,6 @@ function createWindow() {
         var library_name = Object.keys(library_database)[i];
         var library_default = library_database[library_name][2];
         if (library_default == "true") {
-          console.log(library_name);
           var library_npm_commands = library_database[library_name][3];
           for (j = 0; j < library_npm_commands.length; j++) {
             npm_commands.push(library_npm_commands[j]);
