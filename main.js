@@ -933,7 +933,14 @@ function createWindow() {
   });
 
   // Function to train Intents and exporting it.
-  let train_intents = () => new Promise((resolve, reject) => {
+  let train_intents = (ai_directory) => new Promise((resolve, reject) => {
+
+    if (ai_directory == null || undefined) {
+      var test_directory = app.getPath('userData') + "/Test";
+    }
+    else {
+      var test_directory = ai_directory;
+    }
 
     // Showing status.
     lab_console_message(4, "Collecting Intents.");
@@ -970,9 +977,11 @@ function createWindow() {
       await nlp.addCorpus(JSON.parse(dataset));
       await nlp.train();
       var nlp_trained_data = nlp.export();
-      console.log(nlp_trained_data);
+      fs.writeFileSync(test_directory + "/model.nlp", nlp_trained_data);
+      lab_console_message(3, "Training Completed.");
+      resolve();
     })();
-
+    setTimeout(resolve, 50000);
   });
 
   // Function to install npm modules.
