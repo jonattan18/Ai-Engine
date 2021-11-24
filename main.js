@@ -915,17 +915,15 @@ function createWindow() {
 
     // Training the intents.
     await train_intents();
+    // Create index.js file data.
+    await index_file_data_creator();
+    
   });
 
   // Function to start writing in Index.js file. [WIP]
   let index_file_data_creator = (ai_directory) => new Promise((resolve, reject) => {
     // Get the temp directory or set the given directory.
-    if (ai_directory == null || undefined) {
-      var test_directory = app.getPath('userData') + "/Test";
-    }
-    else {
-      var test_directory = ai_directory;
-    }
+    ai_directory = ai_directory == null || undefined ? ai_directory = app.getPath('userData') + "/Test" : ai_directory;
 
     lab_console_message(4, "Writing to Index.js File.");
     // Initial Library Declaration.
@@ -934,13 +932,8 @@ function createWindow() {
 
   // Function to train Intents and exporting it.
   let train_intents = (ai_directory) => new Promise((resolve, reject) => {
-
-    if (ai_directory == null || undefined) {
-      var test_directory = app.getPath('userData') + "/Test";
-    }
-    else {
-      var test_directory = ai_directory;
-    }
+    // Get the temp directory or set the given directory.
+    ai_directory = ai_directory == null || undefined ? ai_directory = app.getPath('userData') + "/Test" : ai_directory;
 
     // Showing status.
     lab_console_message(4, "Collecting Intents.");
@@ -977,7 +970,7 @@ function createWindow() {
       await nlp.addCorpus(JSON.parse(dataset));
       await nlp.train();
       var nlp_trained_data = nlp.export();
-      fs.writeFileSync(test_directory + "/model.nlp", nlp_trained_data);
+      fs.writeFileSync(ai_directory + "/model.nlp", nlp_trained_data);
       lab_console_message(3, "Training Completed.");
       resolve();
     })();
@@ -987,32 +980,22 @@ function createWindow() {
   // Function to install npm modules.
   let install_npm_modules = (ai_directory, libraries) => new Promise((resolve, reject) => {
     // Get the temp directory or set the given directory.
-    if (ai_directory == null || undefined) {
-      var test_directory = app.getPath('userData') + "/Test";
-    }
-    else {
-      var test_directory = ai_directory;
-    }
+    ai_directory = ai_directory == null || undefined ? ai_directory = app.getPath('userData') + "/Test" : ai_directory;
 
     // Code to install npm modules.
     lab_console_message(4, "Libraries Installation Started.");
-    mainWindow.webContents.send("lab_terminal_npm_install", libraries, test_directory);
+    mainWindow.webContents.send("lab_terminal_npm_install", libraries, ai_directory);
   });
 
   // Function to create index.js file.
   let create_index_file = (ai_directory) => new Promise((resolve, reject) => {
     // Get the temp directory or set the given directory.
-    if (ai_directory == null || undefined) {
-      var test_directory = app.getPath('userData') + "/Test";
-    }
-    else {
-      var test_directory = ai_directory;
-    }
+    ai_directory = ai_directory == null || undefined ? ai_directory = app.getPath('userData') + "/Test" : ai_directory;
 
     try {
       // Create index.js file.
       var index_string = "";
-      fs.writeFileSync(test_directory + "/index.js", index_string);
+      fs.writeFileSync(ai_directory + "/index.js", index_string);
       lab_console_message(3, "Index.js file created.");
       resolve();
     } catch (e) {
@@ -1025,23 +1008,18 @@ function createWindow() {
   // Function to create npm directory.
   let create_npm_directory = (ai_directory) => new Promise((resolve, reject) => {
     // Get the temp directory or set the given directory.
-    if (ai_directory == null || undefined) {
-      var npm_directory = app.getPath('userData') + "/Test";
-    }
-    else {
-      var npm_directory = ai_directory;
-    }
+    ai_directory = ai_directory == null || undefined ? ai_directory = app.getPath('userData') + "/Test" : ai_directory;
 
     // Checking if there is "Test" folder already in temp directory.
-    if (fs.existsSync(npm_directory)) {
+    if (fs.existsSync(ai_directory)) {
       lab_console_message(4, "Already found folder in path.")
       lab_console_message(2, "Deleting the folder.")
     }
 
     // Create "Test" folder in the temp directory or log error.
     try {
-      if (!fs.existsSync(npm_directory)) {
-        fs.mkdirSync(npm_directory);
+      if (!fs.existsSync(ai_directory)) {
+        fs.mkdirSync(ai_directory);
         lab_console_message(3, "Folder created.")
       }
     } catch (e) { lab_console_message(1, "Error in creating npm directory."); resolve(); }
@@ -1059,7 +1037,7 @@ function createWindow() {
         "author": "",
         "license": "ISC"
       }
-      fs.writeFileSync(npm_directory + "/package.json", JSON.stringify(package_json, null, 2));
+      fs.writeFileSync(ai_directory + "/package.json", JSON.stringify(package_json, null, 2));
       lab_console_message(3, "Package.json file created.");
       resolve();
     } catch (e) { lab_console_message(1, "Error in creating package.json file."); resolve(); }
