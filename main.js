@@ -525,7 +525,7 @@ function createWindow() {
   ipcMain.on("load_libraries_database", (event) => {
     var file = fs.readFileSync("./json/libraries.json").toString();
     event.reply("received_load_libraries_database", file);
-    //lab_test();
+    lab_test();
   })
 
   ipcMain.on("load_libraries", (event) => {
@@ -1136,7 +1136,14 @@ function createWindow() {
     try {
       var libraries = JSON.parse(fs.readFileSync(path_for_save).toString())["libraries"];
       var library_database = JSON.parse(fs.readFileSync("./json/libraries.json").toString());
+      var plugins_from_save = JSON.parse(fs.readFileSync(path_for_save).toString())["plugins"];
+      var plugin_link_file = JSON.parse(fs.readFileSync("./json/plugins.json").toString());
       var npm_commands = [];
+      for (var i = 0; i < Object.keys(plugins_from_save).length; i++) {
+        var plugin_libraries_name = Object.keys(plugins_from_save[Object.keys(plugins_from_save)[i]])[0];
+        var plugin_libraries = plugin_link_file[Object.keys(plugins_from_save)[i]][plugin_libraries_name]["libraries"];
+        // add npm commads to npm_commands
+      }
       for (i = 0; i < libraries.length; i++) {
         var library_name = libraries[i];
         var library_npm_commands = library_database[library_name][3];
