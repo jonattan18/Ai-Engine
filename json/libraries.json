@@ -1,5 +1,6 @@
 {
     "Compromise" : ["1.0.0", "link", "false", ["npm install compromise"]],
+    "Express" : ["4.17.1", "link", "true", ["npm install express"]],
     "Tenser-Flow": ["1.0.0", "link", "false", ["npm install @tensorflow/tfjs"]],
     "Keyword": ["1.0.0", "link", "false", []],
     "nlp": ["1.0.0", "link", "true", ["npm install @nlpjs/basic"]],

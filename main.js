@@ -930,7 +930,7 @@ function createWindow() {
 
     // Copy and Paste code from plugins.
     for (var i = 0; i < lab_plugins.length; i++) {
-      
+
     }
 
   });
@@ -1139,11 +1139,21 @@ function createWindow() {
       var plugins_from_save = JSON.parse(fs.readFileSync(path_for_save).toString())["plugins"];
       var plugin_link_file = JSON.parse(fs.readFileSync("./json/plugins.json").toString());
       var npm_commands = [];
+
+      // Code to get npm commands from plugin libraries.
       for (var i = 0; i < Object.keys(plugins_from_save).length; i++) {
         var plugin_libraries_name = Object.keys(plugins_from_save[Object.keys(plugins_from_save)[i]])[0];
         var plugin_libraries = plugin_link_file[Object.keys(plugins_from_save)[i]][plugin_libraries_name]["libraries"];
-        // add npm commads to npm_commands
+        for (var j = 0; j < plugin_libraries.length; j++) {
+          var library_name = plugin_libraries[j];
+          var library_npm_commands = library_database[library_name][3];
+          for (var k = 0; k < library_npm_commands.length; k++) {
+            npm_commands.push(library_npm_commands[k]);
+          }
+        }
       }
+
+      // Code to get npm commands from save file.
       for (i = 0; i < libraries.length; i++) {
         var library_name = libraries[i];
         var library_npm_commands = library_database[library_name][3];
@@ -1151,7 +1161,38 @@ function createWindow() {
           npm_commands.push(library_npm_commands[j]);
         }
       }
+
+      // Code to get npm commands from default libraries.
+      for (i = 0; i < Object.keys(library_database).length; i++) {
+        var library_name = Object.keys(library_database)[i];
+        var library_default = library_database[library_name][2];
+        if (library_default == "true") {
+          console.log(library_name);
+          var library_npm_commands = library_database[library_name][3];
+          for (j = 0; j < library_npm_commands.length; j++) {
+            npm_commands.push(library_npm_commands[j]);
+          }
+        }
+      }
+
+      // Function to remove duplicates from array.
+      function remove_duplicates(a) {
+        var prims = { "boolean": {}, "number": {}, "string": {} }, objs = [];
+
+        return a.filter(function (item) {
+          var type = typeof item;
+          if (type in prims)
+            return prims[type].hasOwnProperty(item) ? false : (prims[type][item] = true);
+          else
+            return objs.indexOf(item) >= 0 ? false : objs.push(item);
+        });
+      }
+
+      // Removing duplicates from npm commands.
+      npm_commands = remove_duplicates(npm_commands);
+
       resolve(npm_commands);
+
     } catch (e) {
       lab_console_message(2, "Unable to get libraries or Empty Libraries Found.");
       resolve();
