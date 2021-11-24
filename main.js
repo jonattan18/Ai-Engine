@@ -939,12 +939,7 @@ function createWindow() {
     lab_console_message(4, "Collecting Intents.");
 
     // Create intents into json file.
-    // make it as string and then parse it.
-    var dataset = {
-      "name": "General",
-      "locale": "en-US",
-      "data": []
-    };
+
     for (i = 0; i < lab_intents.length; i++) {
       var new_dataset = {
         "intent": lab_intents[i][0],
@@ -952,22 +947,32 @@ function createWindow() {
         "answers": lab_intents[i][1]["answers"]
       }
     }
-    dataset["data"] = (new_dataset);
 
-    console.log(JSON.parse(JSON.stringify(dataset, null, 2)));
+    // Create corpus dataset.
+    var dataset = '{"name": "General","locale": "en-US","data": [' + JSON.stringify(new_dataset) + ']}';
 
     // Starting to train intents.    
-   /* (async () => {
+    (async () => {
       lab_console_message(4, "Training Intents.");
-      const dock = await dockStart({ use: ['Basic']});
+
+      /*
+      // Intents trainer to log. Need node-nlp
+      const logfn = (status, time) => lab_console_message(5, "Error: " + status["error"] + " deltaError " + status["deltaError"]);
+      const manager = new NlpManager({ languages: ['en'], nlu: { log: logfn } });
+      manager.addCorpus(JSON.parse(dataset));
+      manager.train();
+      const data = manager.export();
+      console.log(data);
+      */
+
+      const dock = await dockStart({ use: ['Basic'] });
       const nlp = dock.get('nlp');
-      await nlp.addCorpus(dataset);
+      await nlp.addCorpus(JSON.parse(dataset));
       await nlp.train();
-      const response = await nlp.process('When do you born ?');
-      console.log(response);
       var nlp_trained_data = nlp.export();
       console.log(nlp_trained_data);
-    })(); */
+    })();
+
   });
 
   // Function to install npm modules.
