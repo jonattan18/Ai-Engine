@@ -20,7 +20,7 @@
   "dependencies": {
     "@nlpjs/basic": "^4.22.0",
     "detect-installed": "^2.0.4",
-    "docsify": "^4.12.1",
+    "docsify": "^4.13.1",
     "electron-store": "^8.0.0",
     "jquery": "^3.6.0",
     "lockfile": "^1.0.4",
